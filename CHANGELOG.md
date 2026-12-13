@@ -171,6 +171,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   "the scanner says the composite's 2D component was not read" matches it
   with `issue.starts_with(LINKED_COMPOSITE_NOT_READ)`. Same pattern as
   `FNC1_MISSING_HEADER`. Nothing a report serializes changes.
+- **`RetailMode::name` is `const fn`.** Same change for the retail mode's
+  wire name (`off`, `mode1`, `mode2`, `mode3`), so a consumer that
+  switches on the mode can read its serde name in a const:
+  `const MODE_3: &str = RetailMode::Mode3.name();`.
 
 ### Changed
 
