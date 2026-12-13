@@ -153,6 +153,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   vendored, the reader moves with the crate's pin without a repository-wide
   sweep for the previous tag. The error strings the crate writes already
   carry the release; this is the first way to read it without parsing one.
+- **`FNC1_MISSING_HEADER` names the no-FNC1 sniff's issue.** The scanner
+  re-exports the stable sentence that opens the no-FNC1 sniff's issue in
+  every symbology (spec/05), so a consumer that decides "the scanner says
+  FNC1 is missing in first position" matches it with
+  `issue.starts_with(FNC1_MISSING_HEADER)` instead of duplicating the
+  sentence. Nothing a report serializes changes.
 
 ### Changed
 
