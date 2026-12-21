@@ -46,21 +46,25 @@ To make test images with known values, use the [QR code generator](https://qrcod
 
 ## Status
 
-The Actor is built and tested in the engine repository. It is not on the Apify Store yet. Apify
-builds its image from the [`Dockerfile`](Dockerfile) when the Actor is pushed; the engine
-repository's CI builds the same image and runs it on the sample image. The page the Store shows is
-[STORE.md](STORE.md), and [LISTING.md](LISTING.md) holds the listing values and the steps left to
-the owner: the Apify account, the publishing terms, the Git source, the pricing model and the
-publication.
+[Run QR Code & Barcode Scanner on Apify](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner).
+Build 0.1.2 uses engine 0.14.0. Fast, Frame and Full each returned three rows and
+five codes on Apify. The Orbit URL and its private upload each returned a QR link and
+a Code 128 value. The Miro URL returned the mobile app link. See [STORE.md](STORE.md)
+for examples and [LISTING.md](LISTING.md) for the release checklist.
 
 ## Run it
 
-Once the Actor is published, open it in Apify Console, fill in the input and start it. Its input
-is a JSON object:
+[![Orbit pass and parcel read on Apify](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-qr-barcode-scan.gif)](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg)
+
+Scan the badge for the [QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) and the parcel for `STOCK-4827`.
+Add the [café photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg) to check the [QR Code AI mobile scanner](https://qrcode-ai.com/en-US/qr-code-scanner/app).
+
+Open the Actor, keep the example or add your own images, and start the run.
+For an API call, pass a JSON object like this one.
 
 ```json
 {
-  "imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png"],
+  "imageUrls": ["https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg"],
   "profile": "fast",
   "budgetMs": 0
 }
@@ -68,8 +72,8 @@ is a JSON object:
 
 - `imageUrls`: public http or https addresses of PNG, JPEG, WebP or GIF images.
 - `imageFiles`: images you upload in the input form. Console keeps each one in a key-value store
-  of your account and passes its address. The Actor reads such a record with the run's own
-  access, so a private store works too.
+  of your account and passes its address.
+- `imageStores`: select the stores containing private uploads in **Private image stores**. A run can read every record in each selected store. Use a dedicated store. Inspect each output row for access errors even when the run succeeds.
 - `profile`: `fast` (the default) suits uploads and gives a reduced quality score. `frame` gives
   no score. `full` searches deepest and gives the full score; artistic QR codes from a generator
   need it.
@@ -87,7 +91,7 @@ cd integrations/apify
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 mkdir -p storage/key_value_stores/default
-echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png"]}' > storage/key_value_stores/default/INPUT.json
+echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png"]}' > storage/key_value_stores/default/INPUT.json
 .venv/bin/python -m qrscan_actor
 ```
 
@@ -120,7 +124,7 @@ good image, a missing one, a file that is not an image, a refused address, two o
 oversized image, a blank image and a second code: each gets its own item, in order. They also
 check that unusable input fails the run, that the input and dataset schemas match the code, that
 the Store page follows Apify's README guidance, and that the engine notices are the copies of
-v0.13.0. The workflow `integration-python-hosts` of the engine repository runs them.
+v0.14.0. The workflow `integration-python-hosts` of the engine repository runs them.
 
 The workflow `integration-apify` builds the image from the `Dockerfile` and runs it as the platform
 starts an Actor, with a local storage holding the run's input:
@@ -136,8 +140,7 @@ It reads the sample, served from the runner, in the three profiles, then runs th
 prefill the way the Store's daily test does: the run must succeed with a non-empty dataset in
 under five minutes. On a Mac with Docker Desktop, add `--network bridge --url-host
 host.docker.internal`. The workflow also validates the definition files with Apify's CLI
-(`apify validate-schema`) and against the schemas Apify publishes. A run on the Apify platform
-itself has not been tried.
+(`apify validate-schema`) and against the schemas Apify publishes. The Orbit and Miro photos also ran together on Apify. The output held three readings in two rows.
 
 ## How it works
 
@@ -161,17 +164,17 @@ The Actor fetches each image, from its URL or from the key-value store that hold
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
+The picture is a recorded scan of the original test fixture, which holds a QR code and a Code 128 barcode.
 Both come back in one report, each with its format, its exact text and the place where the engine
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 Each dataset item holds `source`, `input` (the field it came from), `ok`, `count`, `texts`, `codes` (each code's format and text), `complete`, `error` and `report`, the engine's full report. `complete` is false when the time budget cut the scan or the image was not read. The dataset's overview table shows the image, the texts and the error.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -223,7 +226,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored Actor source is MIT; see [LICENSE](LICENSE). The Actor's image installs the engine wheel `qrcode-barcode-scanner` 0.13.0 from PyPI. Engine 0.13.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; the image carries them again, with `THIRD-PARTY.md`, in `licenses/engine-0.13.0/`, and its label is `MIT AND Apache-2.0`. Earlier preparations of this Actor installed the MIT engine 0.12.3, then the MIT engine 0.12.0, and before it engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md); [LICENSE-NOTES.md](LICENSE-NOTES.md) lists each part of the image, its license and its source.
+Project-authored Actor source is MIT; see [LICENSE](LICENSE). The Actor's image installs the engine wheel `qrcode-barcode-scanner` 0.14.0 from PyPI. Engine 0.14.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; the image carries them again, with `THIRD-PARTY.md`, in `licenses/engine-0.14.0/`, and its label is `MIT AND Apache-2.0`. Earlier preparations of this Actor installed the MIT engine 0.12.3, then the MIT engine 0.12.0, and before it engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md); [LICENSE-NOTES.md](LICENSE-NOTES.md) lists each part of the image, its license and its source.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

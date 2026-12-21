@@ -40,7 +40,7 @@ def test_the_mixed_sample_by_url_gives_both_codes(run_actor, web, mixed_image, p
     assert item["codes"] == [{"symbology": "qr_code", "text": QR}, {"symbology": "code128", "text": CODE128}]
     report = item["report"]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.13.0"
+    assert report["versions"]["scanner"] == "0.14.0"
     assert (report["score"] is None) == (profile == "frame")
     # The item's report is the engine's, unchanged.
     direct = qrcode_barcode_scanner.scan(mixed_image.read_bytes(), profile, budget_ms=0)
@@ -133,14 +133,12 @@ def test_main_runs_in_process_with_the_documented_local_input_file(tmp_path, mon
 def test_the_input_rules_match_the_input_schema():
     schema = json.loads((ACTOR_ROOT / ".actor" / "input_schema.json").read_text())
     properties = schema["properties"]
-    assert set(properties) == {"imageUrls", "imageFiles", "profile", "budgetMs"}
+    assert set(properties) == {"imageUrls", "imageFiles", "imageStores", "profile", "budgetMs"}
     assert properties["profile"]["enum"] == list(actor.PROFILES) and properties["profile"]["default"] == "fast"
     assert (properties["budgetMs"]["minimum"], properties["budgetMs"]["maximum"]) == (0, actor.MAX_BUDGET_MS)
     assert properties["imageFiles"]["editor"] == "fileupload" and properties["imageUrls"]["editor"] == "stringList"
-    # The prefilled sample is the mixed fixture at the published tag.
-    [prefill] = properties["imageUrls"]["prefill"]
-    assert prefill == ("https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-                       f"v{qrcode_barcode_scanner.__version__}/fixtures/symbology/mixed-code128-qr.png")
+    # The public example uses content pinned to the reviewed asset commit.
+    assert properties["imageUrls"]["prefill"] == [MEDIA + "orbit-labels.jpg"]
     assert actor.read_input({"imageUrls": [" a "], "imageFiles": ["b"]}) == (
         [("imageUrls", "a"), ("imageFiles", "b")], "fast", 0)
     for bad in ({"imageUrls": "a"}, {"imageUrls": [1]}, {"imageUrls": ["a"], "budgetMs": True},
@@ -182,7 +180,7 @@ def test_the_actor_definition_is_consistent():
     assert 'org.opencontainers.image.licenses="MIT AND Apache-2.0"' in dockerfile
     assert 'CMD ["python", "-m", "qrscan_actor"]' in dockerfile
     assert (ACTOR_ROOT / "requirements.txt").read_text().split() == [
-        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.13.0"]
+        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.14.0"]
 
 
 def test_the_definition_files_match_apify_published_schemas():
@@ -212,13 +210,24 @@ def test_the_acceptance_reports_are_written_through_the_actor(run_actor, web, mi
         (pathlib.Path(out_dir) / f"{profile}.json").write_text(json.dumps(item["report"]), encoding="utf-8")
 
 
-# The three links public text may use; anything else in the Store page is an invented address.
-LINKS = {"https://qrcode-ai.com/", "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+# Six canonical destinations, four mobile and creation pages, and four public assets.
+MEDIA = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/"
+WEBSITE_LINKS = {
+    "https://qrcode-ai.com/en-US/" + path
+    for path in (
+        "qr-code-scanner", "barcode-scanner", "qr-code-generator", "barcode-generator",
+        "qr-code-scanner/integrations/apify", "barcode-scanner/integrations/apify",
+        "qr-code-scanner/app", "barcode-scanner/app", "qr-code-generator/link", "barcode-generator/code-128",
+    )
+}
+ASSETS = {MEDIA + name for name in ("orbit-labels.jpg", "apify-miro-mobile.jpg",
+                                    "apify-qr-barcode-scan.gif", "apify-image-to-dataset.gif")}
+LINKS = WEBSITE_LINKS | ASSETS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
          "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"}
 
 
 def test_the_store_page_follows_apify_readme_guidance():
-    """STORE.md is the README Apify shows: H2 and H3 only, the documented sections, the three links."""
+    """STORE.md is the README Apify shows: H2 and H3 only, the documented sections, the six guide, scanner and generator links."""
     definition = json.loads((ACTOR_ROOT / ".actor" / "actor.json").read_text())
     assert definition["readme"] == "../STORE.md" and definition["changelog"] == "../CHANGELOG.md"
     assert 0 < len(definition["description"]) <= 300 and definition["title"] == "QR Code & Barcode Scanner"
@@ -238,18 +247,23 @@ def test_the_store_page_follows_apify_readme_guidance():
                    "How much does it cost?", "FAQ"):
         assert wanted in h2, wanted
     assert len(re.findall(r"[A-Za-z0-9']+", text)) >= 300
-    assert set(re.findall(r"\]\((https?://[^)\s]+)\)", text)) <= LINKS
-    bare = {address for address in re.findall(r"https?://[^\s\"')\]]+", text) if "example.com" not in address}
+    assert set(re.findall(r"\]\((https?://[^)\s]+)\)", text)) == LINKS
+    bare = {address for address in re.findall(r"https?://[^\s\"')\]]+", text)}
     assert bare <= LINKS, bare - LINKS
     assert "<picture" not in text and "qrcode-ai-readme-actions" not in text and "\u2014" not in text
     # The input example is a valid input; the output example has the dataset item's keys.
     blocks = re.findall(r"```json\n(.*?)```", text, re.S)
     sources, profile, budget = actor.read_input(json.loads(blocks[0]))
     assert (len(sources), profile, budget) == (1, "fast", 0)
-    assert set(json.loads(blocks[1])) == ITEM_KEYS
+    assert sources == [("imageUrls", MEDIA + "orbit-labels.jpg")]
+    example = json.loads(blocks[1])
+    assert set(example) == ITEM_KEYS and example["source"] == sources[0][1]
+    assert example["texts"] == ["https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify", CODE128]
+    assert example["texts"] == [entry["text"] for entry in example["codes"]]
+    assert text.count("![") == 3 and "example.com" not in text
 
 
-# The engine notices of tag v0.13.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# The engine notices of tag v0.14.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
 # and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
 ENGINE_NOTICES = {
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
@@ -258,16 +272,62 @@ ENGINE_NOTICES = {
 }
 
 
-def test_the_engine_notices_are_the_v0_13_0_copies():
-    """The image carries the three engine notices of v0.13.0, which LICENSE-NOTES.md names by sha256."""
+def test_the_engine_notices_are_the_v0_14_0_copies():
+    """The image carries the three engine notices of v0.14.0, which LICENSE-NOTES.md names by sha256."""
     notes = (ACTOR_ROOT / "LICENSE-NOTES.md").read_text()
-    assert sorted(path.name for path in (ACTOR_ROOT / "licenses").iterdir()) == ["engine-0.13.0"]
-    folder = ACTOR_ROOT / "licenses" / "engine-0.13.0"
+    assert sorted(path.name for path in (ACTOR_ROOT / "licenses").iterdir()) == ["engine-0.14.0"]
+    folder = ACTOR_ROOT / "licenses" / "engine-0.14.0"
     assert sorted(path.name for path in folder.iterdir()) == sorted(ENGINE_NOTICES)
     for name, expected in ENGINE_NOTICES.items():
         digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
         assert digest == expected and digest in notes, name
     assert "GS1 Barcode Syntax Dictionary" in (folder / "NOTICE").read_text()
-    assert "| 0.13.0 | MIT AND Apache-2.0 |" in notes and "fd5df49c1a10168c867a337c5834b57b718274f0" in notes
+    assert "| 0.14.0 | MIT AND Apache-2.0 |" in notes and "2cf442052d9c0da247a7e80f6f87db4a28c0314a" in notes
     dockerignore = (ACTOR_ROOT / ".dockerignore").read_text().split()
     assert "licenses" not in dockerignore and "LICENSE-NOTES.md" not in dockerignore
+
+
+def test_private_uploads_request_read_only_access_and_explain_denial(monkeypatch):
+    import httpx
+    picker = json.loads((ACTOR_ROOT / ".actor/input_schema.json").read_text())["properties"]["imageStores"]
+    assert (picker["editor"], picker["resourceType"]) == ("resourcePicker", "keyValueStore")
+    assert picker["resourcePermissions"] == ["READ"]
+
+    async def unavailable(url):
+        raise PermissionError()
+
+    monkeypatch.setattr(actor, "read_record", unavailable)
+    source = record_url("uploads", "sample.png")
+
+    async def check():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(403))) as client:
+            result = await actor.scan_one(client, "imageFiles", source + "?signature=test", "fast", 0)
+            assert result["source"] == source
+            assert not result["ok"] and "Private image stores" in result["error"]
+            assert "signature" not in str(result)
+            other = await actor.scan_one(client, "imageUrls", "https://example.org/image", "fast", 0)
+            assert other["error"] == "The server answered HTTP 403."
+
+    asyncio.run(check())
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+def test_http_batch_without_a_listening_socket(profile, mixed_image):
+    import httpx
+    responses = {"/mixed": mixed_image.read_bytes(), "/empty": png(48, 48), "/bad": b"invalid"}
+
+    def get(request):
+        path = request.url.path
+        return httpx.Response(200, content=responses[path]) if path in responses else httpx.Response(404)
+
+    async def batch():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(get)) as client:
+            return [await actor.scan_one(client, "imageUrls", "https://example.org/" + key, profile, 0)
+                    for key in ["missing", "empty", "bad", "mixed"]]
+
+    missing, empty, bad, mixed = asyncio.run(batch())
+    assert not missing["ok"] and "404" in missing["error"]
+    assert empty["ok"] and empty["count"] == 0
+    assert not bad["ok"] and bad["count"] == 0
+    assert mixed["ok"] and mixed["complete"] and mixed["texts"] == [QR, CODE128]
+    assert mixed["report"]["versions"]["scanner"] == "0.14.0"

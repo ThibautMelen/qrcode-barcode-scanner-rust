@@ -7,7 +7,7 @@ The fixture is served over HTTP from this process. For each profile (fast, frame
 runs once with `docker run`, against a fresh local storage whose INPUT record holds the fixture's
 address and an address that answers 404. Each run must end with status 0 and give two dataset
 items in input order: the fixture with the QR code `https://qrc-ai.com/76xMa` and the Code 128
-`STOCK-4827`, in the engine's order and uncut, from engine 0.13.0, a score except in frame; then an
+`STOCK-4827`, in the engine's order and uncut, from engine 0.14.0, a score except in frame; then an
 item with ok false for the missing image. The fixture's report is written to DIR/<profile>.json for
 scripts/destination-acceptance.py.
 
@@ -16,8 +16,8 @@ Desktop on a Mac reaches the host with `--network bridge --url-host host.docker.
 
 With --prefill, one more run does what the Apify Store's daily test does: the input is the prefill
 of the input schema, the image is fetched from its public address, and the run must succeed with a
-non-empty dataset in under five minutes. That prefill is the same fixture, so its codes are
-checked too. Standard library only.
+non-empty dataset in under five minutes. The public Orbit photo has its own expected guide URL and
+shares the fixture’s Code 128 value. Standard library only.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ import time
 
 QR = "https://qrc-ai.com/76xMa"
 CODE128 = "STOCK-4827"
-ENGINE = "0.13.0"
+ENGINE = "0.14.0"
 PROFILES = ("fast", "frame", "full")
 DAILY_TEST_SECONDS = 300
 
@@ -98,7 +98,8 @@ def daily_test(args) -> None:
     items = run_image(args, "prefill", actor_input, [])
     elapsed = time.monotonic() - started
     texts = [item["texts"] for item in items]
-    if not items or not all(item["ok"] for item in items) or texts != [[QR, CODE128]]:
+    if (texts != [["https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify", CODE128]]
+            or not all(item["ok"] and item["complete"] and not item["error"] for item in items)):
         sys.exit(f"prefill: the daily test input gave {[(item['source'], item['ok'], item['error']) for item in items]}"
                  f" and the texts {texts}")
     if elapsed >= DAILY_TEST_SECONDS:
