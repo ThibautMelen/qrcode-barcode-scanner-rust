@@ -45,13 +45,13 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 To prepare a saved image for the installed Arch command, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
 `qrcode-barcode-scanner-bin` installs the upstream `qrscan` executable for
-x86_64 Arch Linux. The recipe verifies the official
-[0.13.0 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.13.0)
+Arch Linux on x86_64 and for Arch Linux ARM on aarch64. The recipe verifies the official
+[0.14.0 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0)
 and keeps the executable bytes unchanged. It conflicts with other packages
 providing `qrscan`, including the unrelated AUR `qrscan-bin`.
 
 Install from the [public AUR package](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin)
-on Arch Linux x86_64.
+on either architecture.
 
 ```sh
 git clone https://aur.archlinux.org/qrcode-barcode-scanner-bin.git
@@ -60,7 +60,7 @@ makepkg -si
 ```
 
 Check `qrscan --version` and scan the
-[mixed QR and Code 128 sample](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png)
+[mixed QR and Code 128 sample](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
 to exercise both formats.
 
 <p align="center">
@@ -77,8 +77,8 @@ and the place where the engine measured it.
 
 The recipe is licensed under [0BSD](LICENSE). The executable retains its
 license (`MIT AND Apache-2.0`), notices and build metadata. The release provides the
-[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-source.tar.gz)
-and [SHA-256 manifest](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-SHA256SUMS).
+[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz)
+and [SHA-256 manifest](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-SHA256SUMS).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
