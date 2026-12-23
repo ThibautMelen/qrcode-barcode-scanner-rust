@@ -1,9 +1,10 @@
 # Firefox Add-ons · QR Code & Barcode Scanner 0.1.8
 
 How to update the public add-on,
-<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. On 21 December 2026 it shows
-version 0.1.2 in 44 languages. No workflow in this repository uploads to Firefox Add-ons: the
-account, the API key, the upload and the submission are the publisher's.
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 23 December 2026 it shows
+version 0.1.8 in 44 languages, with the texts and the pictures of this folder. No workflow in this
+repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
+the publisher's.
 
 ## The packages
 
@@ -12,7 +13,7 @@ account, the API key, the upload and the submission are the publisher's.
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.8.zip` |
 | SHA-256 | `90207ba78ec7aedb5f5f51b36e7acd527fe7a53d1b55b70a3d06fb648412e320` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.8.zip` |
-| SHA-256 | `6fa986aeba8a37d014cbec1d62310c0fd0049e263afb0ef9914f21d2a5cd0496` |
+| SHA-256 | `08ccb266e2aceecc2a8ec2266a7f1788202881d64d672ae6fc4773766bd6e975` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
@@ -20,6 +21,11 @@ account, the API key, the upload and the submission are the publisher's.
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
+
+The source package holds the texts of the listing, so its hash changes with them. Mozilla holds the
+one of commit `512f6bd2`, sent with version 0.1.8; the four store packages are the same bytes since.
+The descriptions became complete in every main language on 23 December 2026: three steps, six points,
+the privacy paragraph and links to the pages of that language.
 
 **Minimum version.** Desktop Firefox reads `data_collection_permissions` from 140 and Firefox
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160
@@ -52,8 +58,10 @@ already gives each language its own, and a field that is left out keeps its valu
 the address of the page stay too. The metadata carries no picture:
 with the same key, `node listing/firefox-pictures.mjs --send` puts the four new ones in place of the
 public ones, with the captions of [firefox-captions.json](firefox-captions.json) in 44 languages.
-Without `--send` it only says what it would do. By hand, use the listing's edit page. Do it with the
-update: the description names the parcel label of the first picture.
+Without `--send` it only says what it would do. By hand, use the listing's edit page: each form holds
+one field per language, `summary_pt-br` for example, so one save sends the 44 languages. Do it once
+the new version is public: the texts describe it, and the description names the parcel label of the
+first picture.
 
 **License.** The extension's own files are MIT, and the bundled engine 0.14.1 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
