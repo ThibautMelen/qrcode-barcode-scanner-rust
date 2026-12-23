@@ -165,11 +165,11 @@ its exact adapter dependency (MCP 0.4.0) through explicit setup. The adapter, sk
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.4.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.4.0)
+The [Official MCP Registry lists adapter 0.4.1](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.4.0. Its separate publication completed in
-[run 50963785305](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50963785305) on 22 December 2026, and on that day its exact-version and
-latest records both named npm 0.4.0 over stdio and matched the `server.json` of `agents-v0.4.0`. Each additional client or catalogue has its own acceptance checks.
+npm package at 0.4.1. Its separate publication completed in
+[run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.1 over stdio and matched the `server.json` of `agents-v0.4.1`. Each additional client or catalogue has its own acceptance checks.
 
 <details>
 <summary><strong>Earlier versions and the checks each one passed</strong></summary>
@@ -308,14 +308,14 @@ the connection, delete `qrscan` from your OpenCode configuration.
 
 ### Install the portable skill from Git in a Codex project
 
-From the project directory, install skill 0.2.7 from the commit tagged
-`skill-v0.2.7`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/22823e912c7833f02f95800fdef4de4ca61714bc/skills/qrcode-barcode-scanner/README.md)
+From the project directory, install skill 0.2.9 from the commit tagged
+`agents-v0.4.1`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/512f6bd27aadf30a32eea1ec3e1f4d78ac7cc717/skills/qrcode-barcode-scanner/README.md)
 shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`,
 and run the helper.
 
 ```sh
 DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 add \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/22823e912c7833f02f95800fdef4de4ca61714bc/skills/qrcode-barcode-scanner \
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/512f6bd27aadf30a32eea1ec3e1f4d78ac7cc717/skills/qrcode-barcode-scanner \
   --skill qrcode-barcode-scanner --agent codex --copy --yes
 ```
 
@@ -325,14 +325,17 @@ To remove the skill from the project, run:
 DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 remove qrcode-barcode-scanner --agent codex --yes
 ```
 
-On 22 December 2026, Skills CLI 1.10.1 ran in an empty project on macOS ARM64
-with Node.js 22.22.2, an empty npm cache and an empty npm configuration. npm
+On 23 December 2026, Skills CLI 1.10.1 ran in an empty project on macOS ARM64
+with Node.js 24.19.0, an empty npm cache and an empty npm configuration. npm
 fetched the CLI from its registry, and the CLI cloned the pinned tree from
 GitHub over HTTPS at the release commit. All five files installed in
 `.agents/skills/qrcode-barcode-scanner` matched the tag byte for byte, and
 `skills-lock.json` recorded that commit. Removal deleted that directory and
-left an empty `.agents/skills` and a `skills-lock.json` listing no skills. On
-4 December 2026, the same CLI installed
+left an empty `.agents/skills` and a `skills-lock.json` listing no skills. The
+helper read the QR payload and Code 128 `STOCK-4827` of one photo together in
+`fast`, `frame` and `full` with engine 0.14.1. Skill 0.2.7 installed the same way
+on 22 December 2026 from the commit of `skill-v0.2.7`. On 4 December 2026, the
+same CLI installed
 [skill 0.2.4](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/077157a44332fd708e0ce53df17e8ceed911932b/skills/qrcode-barcode-scanner)
 from a local repository at the commit of `agents-v0.3.6`, with the same result.
 
@@ -353,9 +356,10 @@ The publisher site serves the current skill to any agent that the Skills CLI kno
 npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
 ```
 
-On 22 December 2026, Skills CLI 1.12.1 installed skill 0.2.6 from it into an empty folder on macOS
-ARM64, for Claude Code. All five files equal the `agents-v0.4.0` release, and the helper read the QR
-payload and Code 128 `STOCK-4827` together in `fast` and `full` with engine 0.14.0.
+On 23 December 2026, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
+ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release, and the helper read the
+five codes of the [market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
+in `full` with engine 0.14.1.
 
 ### Install the portable skill in Hermes
 
@@ -544,7 +548,7 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | openSUSE | [obs](obs/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Tumbleweed, `rpmlint` |
 | Ubuntu PPA | [ppa](ppa/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Ubuntu 24.04 without network, `lintian` |
 | Alpine Linux | [alpine](alpine/README.md) | under review: [merge request](https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/114396) | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on edge, x86_64 and aarch64 |
-| Termux User Repository | [termux](termux/README.md) | [merged: in TUR](https://github.com/termux-user-repository/tur/pull/3114) | the termux-packages linter |
+| Termux User Repository | [termux](termux/README.md) | [merged: 0.14.1 in TUR](https://github.com/termux-user-repository/tur/pull/3378) | the termux-packages linter |
 | MacPorts | [macports](macports/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on macOS 15 |
 | FreeBSD | [freebsd](freebsd/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on FreeBSD 15 |
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
