@@ -1,7 +1,7 @@
 {
 	"name": "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner",
-	"version": "0.1.5",
-	"description": "Read QR codes and barcodes in the images of an n8n workflow: EAN, UPC, Code 128, Data Matrix and more. Runs on your own n8n server, with no API key.",
+	"version": "0.1.6",
+	"description": "QR code scanner and barcode reader for n8n: a workflow reads EAN, UPC, Code 128, Data Matrix and more in its images. Runs on your own n8n server, with no API key.",
 	"license": "MIT",
 	"homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/n8n",
 	"keywords": [
@@ -55,9 +55,9 @@
 		"@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0"
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "0.57.4",
+		"@n8n/node-cli": "1.7.3",
 		"eslint": "9.32.0",
-		"n8n-workflow": "2.48.3",
+		"n8n-workflow": "3.7.2",
 		"prettier": "3.6.2",
 		"typescript": "5.9.2"
 	},

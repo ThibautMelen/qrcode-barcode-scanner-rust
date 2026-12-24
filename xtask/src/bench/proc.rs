@@ -447,6 +447,11 @@ mod sys {
     /// not yet stopped before the harness stops all the same.
     const STOP_LOOKS: u32 = 50;
     const STOP_LOOK_MS: i32 = 2;
+    /// A child counts as stopped after this many looks in a row. On macOS a stop that lands while
+    /// the child execs is reported, then lost: the child runs on. One look believed that report,
+    /// which stood for 0.1 to 0.3 ms on 23 December 2026, in 2 to 3 stops out of 100 sent at
+    /// that moment.
+    const STOP_HOLDS: u32 = 5;
     /// `nfds_t`: `unsigned int` on macOS, `unsigned long` on Linux.
     #[cfg(target_os = "macos")]
     type Nfds = u32;
@@ -683,9 +688,11 @@ mod sys {
     /// Look for children not yet stopped and send each one's group SIGSTOP
     /// again, at most [`STOP_LOOKS`] times [`STOP_LOOK_MS`] apart. A stop
     /// sent to a child's group was seen lost on a hosted macOS runner: the
-    /// child ran on for fifteen seconds while the harness stood stopped.
+    /// child ran on for fifteen seconds while the harness stood stopped. The
+    /// children hold once [`STOP_HOLDS`] looks in a row find them stopped.
     /// False when the stop epoch moved meanwhile. Async-signal-safe.
     pub(super) fn confirm_stopped(epoch: u64) -> bool {
+        let mut held = 0;
         for _ in 0..STOP_LOOKS {
             if super::STOPS.load(super::SeqCst) != epoch {
                 return false;
@@ -697,7 +704,8 @@ mod sys {
                     signal_group_raw(pid, SIGSTOP);
                 }
             });
-            if !running {
+            held = if running { 0 } else { held + 1 };
+            if held == STOP_HOLDS {
                 break;
             }
             // SAFETY: poll(2) with no descriptor only sleeps; a plain
@@ -1159,6 +1167,33 @@ struct Supervised {
     lost: bool,
 }
 
+/// How often a program still open for writing is tried again, and the pause
+/// between two tries: a tenth of a second in all.
+const BUSY_TRIES: u32 = 50;
+const BUSY_PAUSE: Duration = Duration::from_millis(2);
+
+/// Start `command`, with the instant just before the start that succeeded.
+///
+/// Linux refuses to run a file that is open for writing. A program the
+/// harness has just written can be in that state although the harness closed
+/// it: a child another thread started meanwhile holds a copy of the
+/// descriptor until its own `exec`. That lasts an instant, so it is tried
+/// again; any other error, or a file that stays busy, is returned.
+fn start(command: &mut Command) -> std::io::Result<(Instant, Child)> {
+    let mut tries = 1;
+    loop {
+        let base = Instant::now();
+        match command.spawn() {
+            Ok(child) => return Ok((base, child)),
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && tries < BUSY_TRIES => {
+                tries += 1;
+                std::thread::sleep(BUSY_PAUSE);
+            }
+            Err(e) => return Err(e),
+        }
+    }
+}
+
 impl Supervised {
     /// `cpu`: a kernel CPU-time limit (one-shot children).
     fn spawn(command: &mut Command, rss_cap: u64, cpu: Option<Duration>) -> Result<Self, String> {
@@ -1192,13 +1227,12 @@ impl Supervised {
         }
         #[cfg(not(unix))]
         let _ = cpu;
-        let base = Instant::now();
         // the child runs before spawn() returns: a signal meanwhile is held
         // until it is registered (or known never to have started), then
         // acted on with it in the table
         let spawning = live::Spawning::begin();
-        let child = match command.spawn() {
-            Ok(child) => child,
+        let (base, child) = match start(command) {
+            Ok(started) => started,
             Err(e) => {
                 drop(spawning);
                 return Err(format!("spawn: {e}"));
@@ -2267,10 +2301,18 @@ pub(crate) mod tests {
     const PAUSES: [i32; 3] = [18, 21, 22];
     #[cfg(target_os = "macos")]
     const RESUME: i32 = 19;
+    #[cfg(target_os = "macos")]
+    const STOP: i32 = 17;
     #[cfg(not(target_os = "macos"))]
     const PAUSES: [i32; 3] = [20, 21, 22];
     #[cfg(not(target_os = "macos"))]
     const RESUME: i32 = 18;
+    #[cfg(not(target_os = "macos"))]
+    const STOP: i32 = 19;
+
+    /// How many children the exec test stops: with one look, this many on a Mac left at least one
+    /// child running in every run tried.
+    const EXEC_STOPS: u64 = 150;
 
     /// `ps -o stat= -o comm=` of a pid: its state (`T…` stopped, `S…` or `R…` running), then the
     /// command it runs. Empty when the pid is gone.
@@ -2426,6 +2468,54 @@ pub(crate) mod tests {
         assert_eq!((status.code(), went), (Some(143), true));
     }
 
+    /// The helper side of the exec test: one child after the other, each
+    /// stopped at another moment of the exec its shell makes, then the pause's
+    /// confirmation step alone. Prints how many children ran on.
+    #[test]
+    #[ignore = "a helper process of a_stop_that_lands_during_an_exec_holds"]
+    fn exec_helper() {
+        if helper_role().as_deref() != Some("exec") {
+            return;
+        }
+        guard_signals().expect("handlers");
+        let mut ran_on = 0;
+        for step in 0..EXEC_STOPS {
+            let server = Server::spawn(sh("exec sleep 30"), "victim", 64 * MIB).expect("spawn");
+            // A sleep is too coarse for steps of 30 microseconds.
+            let (from, wait) = (Instant::now(), Duration::from_micros(30 * step));
+            while from.elapsed() < wait {
+                std::hint::spin_loop();
+            }
+            sys::signal_group_raw(i32::try_from(server.pid()).expect("pid"), STOP);
+            let confirmed = sys::confirm_stopped(stop_epoch());
+            if !confirmed || !state(server.pid()).starts_with('T') {
+                ran_on += 1;
+            }
+            drop(server);
+        }
+        println!("ran on {ran_on}");
+    }
+
+    /// A stop that lands while a child execs holds too: macOS reports such
+    /// a stop, then the child runs on. That is how the first pause of
+    /// `a_paused_harness_pauses_its_children` missed its child on hosted
+    /// macOS runners: the pid is printed while the shell still turns into
+    /// `sleep`.
+    #[test]
+    fn a_stop_that_lands_during_an_exec_holds() {
+        let done = helper("bench::proc::tests::exec_helper", "exec")
+            .stderr(Stdio::null())
+            .output()
+            .expect("helper");
+        let said = String::from_utf8_lossy(&done.stdout);
+        let ran_on = said.lines().find(|line| line.starts_with("ran on "));
+        assert_eq!(
+            (done.status.code(), ran_on),
+            (Some(0), Some("ran on 0")),
+            "{said}"
+        );
+    }
+
     /// The helper side of the registration test: a child whose spawn
     /// returns only 2 s after it started running — a grandchild forked
     /// before exec holds the pipe std waits on — so a signal can land in
@@ -2459,6 +2549,37 @@ pub(crate) mod tests {
         let server = Server::spawn(command, "window", 64 * MIB).expect("spawn");
         std::thread::sleep(Duration::from_secs(30));
         drop(server);
+    }
+
+    /// A program still open for writing is started as soon as it is closed;
+    /// one that stays open is an error, after a bounded wait. Only Linux
+    /// refuses to run such a file.
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_program_still_being_closed_is_started_once_it_is() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let path = std::env::temp_dir().join(format!("qrscan-busy-test-{}", std::process::id()));
+        std::fs::write(&path, "#!/bin/sh\nexit 7\n").expect("script");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+        let open = || {
+            std::fs::OpenOptions::new()
+                .append(true)
+                .open(&path)
+                .expect("open for writing")
+        };
+
+        let held = open();
+        let refused = start(&mut Command::new(&path)).expect_err("still open");
+        assert_eq!(refused.kind(), std::io::ErrorKind::ExecutableFileBusy);
+
+        let closing = std::thread::spawn(move || {
+            std::thread::sleep(BUSY_PAUSE * 5);
+            drop(held);
+        });
+        let (_, mut child) = start(&mut Command::new(&path)).expect("closed meanwhile");
+        assert_eq!(child.wait().expect("wait").code(), Some(7));
+        closing.join().expect("the thread that closes it");
+        let _ = std::fs::remove_file(&path);
     }
 
     /// With a fake child: SIGTERM lands while the child already runs but

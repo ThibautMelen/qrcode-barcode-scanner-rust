@@ -27,7 +27,7 @@ An image can hold several codes of different kinds; each one comes back once, in
 
 ## The scan service
 
-The module does not read the image itself. It calls the scanner's HTTP service, which runs the same engine on a server: `POST /scan` reads the image in the request body and answers with the scanner's JSON report, and `GET /healthz` answers once the engine is loaded. The service has no authentication of its own, so put it on a network or behind a gateway you control before a Make scenario reaches it. Its image 0.1.7 is public: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, and [its README](../../distribution/http/README.md) shows how to run it. No hosted scan service exists for this app, so it calls the one you run.
+The module does not read the image itself. It calls the scanner's HTTP service, which runs the same engine on a server: `POST /scan` reads the image in the request body and answers with the scanner's JSON report, and `GET /healthz` answers once the engine is loaded. The service has no authentication of its own, so put it on a network or behind a gateway you control before a Make scenario reaches it. Its image 0.1.8 is public: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`, and [its README](../../distribution/http/README.md) shows how to run it. No hosted scan service exists for this app, so it calls the one you run.
 
 ## Without a server, on the Enterprise plan
 
@@ -74,6 +74,8 @@ In a scenario, add the **QR Code AI** app, then the **Scan an Image** module:
 **Make an API call** sends any other request to the same service, with a path relative to the base URL.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -177,7 +179,7 @@ The same engine also runs inside an [n8n community node](../n8n/README.md), a [N
 
 The app's own files are MIT, in [LICENSE](LICENSE). The app holds no engine code: the scan service runs the engine, under the license of the engine version it ships. The tests use the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, under its license `MIT AND Apache-2.0`, and download Make's JSON schemas from the Apps Editor repository, under its own license; neither is part of the app. [LISTING.md](LISTING.md) holds the values and the steps for deploying the app to Make.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

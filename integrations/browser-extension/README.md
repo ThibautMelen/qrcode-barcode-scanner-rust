@@ -36,7 +36,7 @@ To remove the extension, use Remove on the browser's extensions page.
 
 ## Your first scan
 
-1. Right-click [this picture of a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) and choose **Scan this image**.
+1. Right-click [this photo of a parcel with a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) and choose **Scan this image**.
 2. A scanner tab opens next to the page and lists two codes:
 
 | Format | Text |
@@ -49,6 +49,8 @@ Then try it on a code of your own. Make one with the [QR code generator](https:/
 Two guides show the steps with pictures: [scan a QR code with the browser extension](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and [scan a barcode with the browser extension](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension).
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -91,7 +93,7 @@ A new image clears the previous result. An image without a code says so. A file 
 
 The extension speaks 59 languages in Firefox and Safari, and 55 in Chrome and Edge. It follows the language of the browser.
 
-No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US) read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 ## Permissions, and why
 
@@ -182,7 +184,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.8.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.9.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -192,7 +194,7 @@ npm test                    # unit tests, no browser
 npm run inspect             # opens each package as a store reviewer would
 npm run lint:firefox        # Mozilla's add-on linter
 node node_modules/playwright/cli.js install chromium firefox webkit
-npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.8.zip
+npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.9.zip
 npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIREFOX=/path/to/firefox)
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit

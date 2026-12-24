@@ -19,6 +19,13 @@ wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode
 
 Wasmer downloads the package the first time.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+  </picture>
+</p>
+
 The photo holds five codes. The report's `detections` list has them all:
 
 | `symbology` | `content.text` |
@@ -43,12 +50,14 @@ The module sees only the folders you map. `--volume HOST:GUEST` maps a folder of
 
 ```sh
 QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.1 \
-  distribution/wasmer/qrscan-in-wasmer.sh fixtures/symbology/mixed-code128-qr.png --profile full
+  distribution/wasmer/qrscan-in-wasmer.sh docs/assets/scenes/parcel.jpg --profile full
 ```
 
 To run a package you [built](#build-and-check-it), name its folder in `QRSCAN_WASMER_PACKAGE` and leave out `QRSCAN_WASMER_ONLINE`: Wasmer then runs offline.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -113,7 +122,7 @@ The workflow [`wasmer.yml`](../../.github/workflows/wasmer.yml) builds the modul
 
 The module and the package are `MIT AND Apache-2.0`, like the 0.14.1 source: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary, the code made from it, and the reader code derived from rxing. `notices/` in the package holds the texts and notices of every part, and [LICENSE-NOTES.md](LICENSE-NOTES.md) names each one. The files of this folder are [MIT](LICENSE).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -21,7 +21,7 @@ tags:
 
 # Scan a QR code or barcode from an image
 
-The page scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. Every QR code and barcode is outlined on the image, with a card for its format and its exact text. The image stays on your device: a WebAssembly module reads it in your browser.
+The page scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. Every QR code and barcode is outlined on the image, with a card for its format and its exact text. The image stays on your device: a WebAssembly module reads it in your browser. The button at the top of the page changes its language: there are 39, from Afrikaans to Vietnamese, each with photographs of its own country.
 
 The parcel picture holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`.
 
@@ -29,7 +29,7 @@ The parcel picture holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 b
 
 ## Scan with a camera, or make a code to test
 
-To use a camera, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. On a phone, take the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+To use a camera, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US). On a phone, take the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 

@@ -1,7 +1,8 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
-is public. The version tested on 21 December 2026 was build 0.1.2 on engine 0.14.0.
+is public. Build 0.1.3, on engine 0.14.1, is public since 23 December 2026: Apify builds it
+from this folder on `main`, under the tag `latest`.
 Apify marked it as listed on 22 December 2026 (`isListed` in its
 [public record](https://api.apify.com/v2/acts/qrcode-ai-com~qrcode-barcode-scanner)).
 On 23 December the Store's search still did not return it: search is a separate check.
@@ -15,7 +16,7 @@ On 23 December the Store's search still did not return it: search is a separate 
   the title as H1), more than 300 words, and the sections it lists: what the Actor does, how to use
   it, its cost, input and output examples, and a FAQ. Two animations show the scan and
   the input-to-output workflow. Both test photos use the same pinned asset revision.
-  The README links to ten QR Code AI pages, the scanner repository and the online demo.
+  The README links to eleven QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
   0.14.1, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
   `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0`.
@@ -69,6 +70,6 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
 4. Restore example input, remove the test store selection and repeat step 2.
    When the release is approved, tag the tested build as `latest`.
 5. Check the public README, the two integration guides, both scanners and
-   both generators. Check the QR and barcode app pages, the URL generator
+   both generators. Check the home page, the QR and barcode app pages, the URL generator
    and the Code 128 generator too. Open the public URL directly and from the
    changelog to catch stale copies. Confirm search eligibility separately in Console.

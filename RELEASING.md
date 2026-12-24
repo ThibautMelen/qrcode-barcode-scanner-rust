@@ -1267,6 +1267,14 @@ the public release, which qualifies each recipe before its own tag is cut
 ([`distribution/releases/README.md`](distribution/releases/README.md) lists what
 stays by hand).
 
+`destination-acceptance.yml` is one of them. It installs that version from npm,
+PyPI, NuGet, JitPack, jsDelivr, UNPKG, the Homebrew tap and the Scoop bucket, so
+open the pull request once they serve it: the NuGet package is published, the
+JitPack build is `ok`, and the tap and the bucket have merged theirs. The same
+workflow runs each Tuesday on Linux and Windows. The macOS jobs run only when it
+is started by hand with `job=all`. Its job `Report` says which jobs got no machine:
+run those again, and read nothing into them.
+
 ## Package manager recipes
 
 The recipes of `distribution/` follow the public release: `render --engine`
@@ -1528,6 +1536,8 @@ npm then serves.
 10. **Publisher site**, staged from `main` after that merge, as
     `distribution/publisher/REPOSITORY.md` says. Its index serves the skill to
     `npx skills add https://qrcode-ai-com.github.io`, and nothing else moves it.
+    Once the site is public, `python3 scripts/index-now.py --send` tells the search
+    engines that use IndexNow which pages to read again.
 
 ### Files attached to an agents release
 
@@ -1623,17 +1633,18 @@ adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.0 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.1 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.0` (commit `cf39ad40`), whose commit and
+`server.json` from `agents-v0.4.1` (commit `512f6bd2`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 50963785305 listed 0.4.0 on 22 December 2026 as the
-latest version, after run 48722715838 listed 0.3.7 on 11 December 2026; the Registry keeps 0.3.1, 0.3.2, 0.3.3, 0.3.4, 0.3.5 and 0.3.6
-as published beside it. Run 47016829307 listed 0.3.6 on 3 December 2026, in its
-second attempt.
+workflow for review. Run 51273827498 listed 0.4.1 on 23 December 2026 as the
+latest version, in its second attempt: the first met GitHub's anonymous quota. Run
+50963785305 listed 0.4.0 on 22 December 2026 and run 48722715838 listed 0.3.7 on
+11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
+beside it.
 
 Before dispatch, confirm that the reviewed `mcp-registry` environment admits
 only the `main` branch, requires `ThibautMelen` as its sole reviewer and
@@ -2125,7 +2136,8 @@ one pull request here: `MODULE_VERSION` of the `go-module` job of
 `.github/workflows/destination-acceptance.yml` together with
 `MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, an engine release that version
 accepts, and the row of `distribution/README.md`. The job then proves the new
-version from the proxy on three systems.
+version from the proxy on three systems. After a tag of the PHP package, move
+`PACKAGIST_VERSION` of the `packagist-package` job in the same way.
 
 ## OCI container image — unchanged public CLI inputs
 
@@ -2826,6 +2838,23 @@ satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from
 `main` after the change that records this publication; its `SOURCE.json` names
 the commit of its latest stage.
 
+**Published: 0.1.8, 23 December 2026.** The annotated tag `http-v0.1.8` is on
+`512f6bd27aadf30a32eea1ec3e1f4d78ac7cc717`, the merge of pull request #533. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51252942265)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.8`,
+`sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228`,
+with the AMD64 manifest
+`sha256:b2adab67746ff75daf161ae5c768cc67a6760371d6222697220768b798ef29f8`
+(config `sha256:192c186cb31d945196cc5f1830c7fe67193db5926563eb7e687c83c269a75344`)
+and the ARM64 manifest
+`sha256:dae46a70cab33e58522206a47b6b003cff5bc8d062d2efd532c085dbe2ed33a5`
+(config `sha256:1eb955fbb068447268e9619b9c13c579784853481a1231286be80befad8ec320`),
+version label 0.1.8, revision `512f6bd2`, license label `MIT AND Apache-2.0`,
+engine 0.14.1. A signed-out read of `0.1.8` returned that index digest. Its
+index carries the description, so the package page on GitHub shows one.
+
 ## UniFFI library — the generator stays with the bins
 
 `crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
@@ -3129,6 +3158,16 @@ removes a maintained README adds or removes its path in
 `scripts/maintained-readmes.txt` (sorted); both README tests compare that list with
 what the generator finds, so two pull requests adding two READMEs change two lines
 instead of racing on one shared count.
+
+## Links to QR Code AI
+
+Every page that a visitor of a store, a registry or a site reads links nine pages of
+QR Code AI, in the language of its text: the home page, the two scanners, the two phone
+app pages, the two generators, and one guide for QR codes and one for barcodes.
+`python3 scripts/check-site-links.py` refuses a missing one, an address without a
+language, an address that is not in `scripts/site-pages.json`, and a link to a page of
+another language. A page that holds fewer links, because of a platform's limit, has its
+entry and its reason in the lists at the top of that program.
 
 Before freezing any package or archive, review each maintained README separately.
 Its introduction must explain that directory's actual role, prerequisites and

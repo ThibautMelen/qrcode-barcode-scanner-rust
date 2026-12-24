@@ -117,6 +117,8 @@ bash distribution/appimage/build.sh x86_64 /path/to/inputs out
 
 [build.sh](build.sh) checks the SHA-256 of each input and of the program, compiles nothing, and gives the same bytes at each run. [The workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/appimage.yml) builds both architectures twice, validates the desktop entry and the AppStream description, then scans the label with [judge.sh](judge.sh) on the runner and on Alpine, Debian, AlmaLinux 8, Ubuntu 22.04 and Fedora, without network.
 
+The desktop entry and the AppStream description carry the name, a summary, three paragraphs and the search words in 38 languages besides English. A software centre shows the ones of its user. Keep three paragraphs or more in each language: AppStream drops a shorter one, and the workflow fails if that happens.
+
 ## What it reads
 
 <p align="center">
@@ -149,7 +151,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

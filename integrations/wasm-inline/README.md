@@ -17,6 +17,8 @@ The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/e
 
 To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), keep the text you encoded, and compare it with the decoded text character for character.
 
+If your users only need to scan with a phone, you may not have to build a page: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free on iPhone and Android.
+
 ## Why one file
 
 The browser package ships its engine as `qrcode-barcode-scanner_bg.wasm` beside its glue, and the glue's default initializer finds it with `new URL('qrcode-barcode-scanner_bg.wasm', import.meta.url)`. That works on a web page. It does not work where the host takes one script:
@@ -77,6 +79,8 @@ const report = scan_image(pngBytes, 'frame');
 With webpack, alias the package name to the written file. A subpath such as `@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto` is refused by the esbuild plugin, because it would load files beside the script.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -199,7 +203,7 @@ This step starts from the browser package. The Rust, Node.js, browser and Python
 
 The code of this folder is project-authored source under the MIT License of this repository. The module it generates holds the engine of the npm package 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the code derived from rxing. The banner of the generated file states that boundary, and a host that ships the file must also ship the package's `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`, as each integration above does. Engines 0.12.0 to 0.12.3, which this step inlined before, are MIT, with Apache-2.0 notices for the code derived from rxing. Engine 0.11.0 keeps its published license, AGPL-3.0-or-later.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

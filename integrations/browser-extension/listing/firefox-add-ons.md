@@ -1,25 +1,33 @@
-# Firefox Add-ons · QR Code & Barcode Scanner 0.1.8
+# Firefox Add-ons · QR Code & Barcode Scanner 0.1.9
 
 How to update the public add-on,
-<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. On 21 December 2026 it shows
-version 0.1.2 in 44 languages. No workflow in this repository uploads to Firefox Add-ons: the
-account, the API key, the upload and the submission are the publisher's.
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 23 December 2026 it shows
+version 0.1.8 in 44 languages; version 0.1.9 brings the names, the texts and the links of this folder. No workflow in this
+repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
+the publisher's.
 
 ## The packages
 
 | What | Value |
 |---|---|
-| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.8.zip` |
-| SHA-256 | `90207ba78ec7aedb5f5f51b36e7acd527fe7a53d1b55b70a3d06fb648412e320` |
-| Source package | `build/qrcode-barcode-scanner-source-0.1.8.zip` |
-| SHA-256 | `6fa986aeba8a37d014cbec1d62310c0fd0049e263afb0ef9914f21d2a5cd0496` |
+| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.9.zip` |
+| SHA-256 | `fb3e4625cf6ced9ea33859b8d9ab6d938d37818a19e446dff30f479bf721f684` |
+| Source package | `build/qrcode-barcode-scanner-source-0.1.9.zip` |
+| SHA-256 | `9ed916c965b3c3c4a6426189d842ac540c9c2d33d1cf74871532bec8916ae7c2` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.8, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.9, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
+
+The source package holds the texts of the listing, so its hash changes with them.
+
+**What 0.1.9 changes.** The code is the one of 0.1.8. The name and the summary follow the words people
+search in French, German, Spanish, Brazilian Portuguese, Italian and Japanese. Each description says
+what the extension is for, gives an example to try, answers common questions, and links nine pages of
+qrcode-ai.com in the language of the text.
 
 **Minimum version.** Desktop Firefox reads `data_collection_permissions` from 140 and Firefox
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160
@@ -39,7 +47,7 @@ reviewer notes and the texts of the 44 languages:
 ```sh
 node_modules/.bin/web-ext sign --source-dir build/firefox --channel listed \
   --amo-metadata build/amo-metadata.json \
-  --upload-source-code build/qrcode-barcode-scanner-source-0.1.8.zip \
+  --upload-source-code build/qrcode-barcode-scanner-source-0.1.9.zip \
   --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 
@@ -52,8 +60,10 @@ already gives each language its own, and a field that is left out keeps its valu
 the address of the page stay too. The metadata carries no picture:
 with the same key, `node listing/firefox-pictures.mjs --send` puts the four new ones in place of the
 public ones, with the captions of [firefox-captions.json](firefox-captions.json) in 44 languages.
-Without `--send` it only says what it would do. By hand, use the listing's edit page. Do it with the
-update: the description names the parcel label of the first picture.
+Without `--send` it only says what it would do. By hand, use the listing's edit page: each form holds
+one field per language, `summary_pt-br` for example, so one save sends the 44 languages. Do it once
+the new version is public: the texts describe it, and the description names the parcel label of the
+first picture.
 
 **License.** The extension's own files are MIT, and the bundled engine 0.14.1 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks

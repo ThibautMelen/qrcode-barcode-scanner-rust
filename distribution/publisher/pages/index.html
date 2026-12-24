@@ -3,7 +3,7 @@
 <h1 id="title">Scan QR codes and barcodes from an image</h1>
 <p class="lead">Give the scanner a photo, a screenshot or a label. It lists every code it finds, with
 its format and its exact text. It is open source, by QR Code AI, and the engine works offline.</p>
-<p class="actions"><a class="action" href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">Scan an image in your browser</a>
+<p class="actions"><a class="action" {{demo}}>{{demo.button}}</a>
 <a class="action second" href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">Source code on GitHub</a></p>
 <p class="note">Free, with no account. In the browser demo, your image stays on your device.</p>
 </div>
@@ -66,7 +66,7 @@ reads, stores and sends.</p>
 <h3 id="browser">In a browser and on a website</h3>
 <ul class="cards">
 <li class="card">
-<img src="/assets/firefox.webp" width="720" height="450" loading="lazy" alt="The extension popup beside a shop page: a QR code read as https://qrc-ai.com/76xMa and a Code 128 barcode read as STOCK-4827">
+<img src="/assets/firefox.webp" width="720" height="450" loading="lazy" alt="The extension popup beside a concert page: it reads the QR code of the poster as https://qrcode-ai.com/qr-code-scanner">
 <h4>Browser extension</h4>
 <p>Right-click an image on a page, or drop a file in the popup, to read its codes. Public for Firefox. The Chrome and Edge versions are not in their stores yet. The Safari version has no store page planned: you build it and load it yourself.</p>
 <p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/">Firefox Add-ons</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/browser-extension">Extension source</a></p>
@@ -81,17 +81,17 @@ reads, stores and sends.</p>
 <img src="/assets/wordpress.webp" width="720" height="450" loading="lazy" alt="A page with the scanner block: a bag label with a QR code and a barcode, and the two texts it holds">
 <h4>WordPress plugin</h4>
 <p>A block and a shortcode that add the same scanner to a WordPress page.</p>
-<p class="links"><span class="soon">Not in the plugin directory yet</span> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress">Plugin source</a></p>
+<p class="links"><a href="https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress plugin directory</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress">Plugin source</a></p>
 </li>
 </ul>
 
 <h3 id="design">In a design tool, before you print</h3>
 <ul class="cards">
 <li class="card">
-<img src="/assets/canva-panel.webp" width="720" height="450" loading="lazy" alt="The QR Barcode Scanner panel in Canva beside a shipping label: the Code 128 matches STOCK-4827, the QR code differs">
+<img src="/assets/canva-panel.webp" width="720" height="450" loading="lazy" alt="The QR Barcode Scanner panel in Canva beside an orange art print: the Code 128 barcode matches STOCK-4827, the QR code differs">
 <h4>QR Barcode Scanner for Canva</h4>
 <p>Select an image in your design and compare its codes with the text you expect.</p>
-<p class="links"><span class="soon">In review at Canva</span> <a href="/canva-qr-barcode-scanner/">Canva tutorial</a> <a href="/fr/scanner-qr-code-canva/" lang="fr" hreflang="fr">Tutoriel Canva en français</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/canva">App source</a></p>
+<p class="links"><span class="soon">In review at Canva</span> <a href="/canva-qr-barcode-scanner/">Canva tutorial</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/canva">App source</a></p>
 </li>
 <li class="card">
 <img src="/assets/adobe-express.webp" width="720" height="450" loading="lazy" alt="The scanner panel in Adobe Express beside the label of an orange soda: its Code 128 barcode matches the expected number, 48270136">
@@ -145,10 +145,10 @@ reads, stores and sends.</p>
 <div class="split">
 <ul class="cards">
 <li class="card">
-<img src="/assets/agents.webp" width="720" height="450" loading="lazy" alt="A QR code and a barcode in one image, and the two texts an agent gets back from the scan_image tool">
+<img src="/assets/agents.webp" width="720" height="450" loading="lazy" alt="A yellow parcel with a QR code and a barcode, a question about its codes, and the two values the scan_image tool returns">
 <h4>MCP server</h4>
 <p>Your assistant reads the codes of an image file on your computer.</p>
-<p class="links"><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.0">MCP server on npm</a> <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.4.0">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp">Glama</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp">Server source</a></p>
+<p class="links"><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1">MCP server on npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp">Glama</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp">Server source</a></p>
 </li>
 </ul>
 <ul class="rows">
@@ -288,7 +288,8 @@ for code in report["detections"]:
 <li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Command line with Wasmer</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
 </ul>
 <p>On Windows, add the bucket first: <code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code>.
-Other files are on the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases">release page</a>.</p>
+The <a href="/install/">install page</a> has the other commands: Nix, Debian, Fedora, Arch Linux, Termux,
+container images and more. The files are on the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases">release page</a>.</p>
 </section>
 
 <section aria-labelledby="questions">
@@ -320,6 +321,9 @@ and <a href="https://qrcode-ai.com/en-US/barcode-scanner">barcode scanner online
 and <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">barcode scanner app</a></li>
 <li>Make a code: <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a>
 and <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a></li>
+<li>In a tool you already use: the guides
+<a href="https://qrcode-ai.com/en-US/qr-code-scanner/integrations">for QR codes</a>
+and <a href="https://qrcode-ai.com/en-US/barcode-scanner/integrations">for barcodes</a></li>
 <li>Count a stockroom: <a href="https://qrcode-ai-com.github.io/templates/">free barcode inventory count sheet</a>,
 to print or to open in AFFiNE</li>
 </ul>
@@ -328,12 +332,14 @@ to print or to open in AFFiNE</li>
 </section>
 
 <section aria-labelledby="skill">
-<h2 id="skill">Install the agent skill from this site</h2>
+<h2 id="skill">Install the agent skill</h2>
 <p>Run this in the folder of your project. It adds the skill for your coding agent:</p>
-<pre tabindex="0" aria-label="Command that installs the skill"><code>npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner</code></pre>
-<p>This site serves the skill in the
+<pre tabindex="0" aria-label="Command that installs the skill"><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></pre>
+<p>The command takes the skill from the
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">plugin repository</a>. This site serves
+the same skill in the
 <a href="/.well-known/agent-skills/index.json">Agent Skills discovery index</a> and in the
-<a href="/.well-known/skills/index.json">older index layout</a>. The archive is the skill 0.2.7 file
-of the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/skill-v0.2.7">skill-v0.2.7 release</a>, byte for byte, under the MIT
+<a href="/.well-known/skills/index.json">older index layout</a>. The archive is the skill 0.2.9 file
+of the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.1">agents-v0.4.1 release</a>, byte for byte, under the MIT
 licence, and the index carries its SHA-256 digest.</p>
 </section>
