@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/is-IS">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Ein vél, skrifuð í Rust, les QR-kóðann á tónleikaplakati, EAN-13-strikamerkið á gosdós og Aztec-kóðann á brottfararspjaldi, fyrir Rust, Node.js, vafrann, Python, Go, PHP og skipanalínuna" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-is-dark.webp?v=55fbf1607be7">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-is-light.webp?v=445fb8f85fa5" alt="Ein vél, skrifuð í Rust, les QR-kóðann á tónleikaplakati, EAN-13-strikamerkið á gosdós og Aztec-kóðann á brottfararspjaldi, fyrir Rust, Node.js, vafrann, Python, Go, PHP og skipanalínuna" width="100%">
     </picture>
   </a>
 </p>
@@ -239,7 +239,7 @@ Föllin `showCodes` og `showMessage` skrifar þú. Vafrinn opnar myndavélina a�
 
 ## Að kanna gæði QR-kóða
 
-QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` reynir á kóðann: stærð, móða, birtuskil, sjónarhorn, snúningur, lýsing, hvít spássía og varasjóður villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
+QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` reynir á kóðann: stærð, móða, birtuskil, sjónarhorn, snúningur, lýsing, hvít spássía og svigrúm til villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]

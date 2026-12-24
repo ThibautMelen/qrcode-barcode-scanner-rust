@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/no-NO">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Én motor skrevet i Rust leser QR-koden på en konsertplakat, EAN-13-strekkoden på en brusboks og Aztec-koden på et boardingkort, for Rust, Node.js, nettleseren, Python, Go, PHP og kommandolinjen" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-nb-dark.webp?v=d00ac33823a4">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-nb-light.webp?v=251f96ed8512" alt="Én motor skrevet i Rust leser QR-koden på en konsertplakat, EAN-13-strekkoden på en brusboks og Aztec-koden på et boardingkort, for Rust, Node.js, nettleseren, Python, Go, PHP og kommandolinjen" width="100%">
     </picture>
   </a>
 </p>
@@ -29,7 +29,7 @@ Denne strekkodeleseren har åpen kildekode, leser også QR-koder og kjører på 
 ## Dette kan du bruke den til
 
 - **Pakker og lager.** Ett foto av etiketten gir deg både pakkenummeret og varenummeret. Du slipper å taste inn noe på nytt.
-- **Varer i hylla.** EAN-13-nummeret til en vare, eller en GS1 Data Matrix på en eske med GTIN, partinummer og utløpsdato.
+- **Varer i hylla.** EAN-13-nummeret til en vare eller en GS1 Data Matrix på en eske med GTIN, partinummer og utløpsdato.
 - **Billetter og boardingkort.** Teksten i QR-, Aztec- og PDF417-koder. Om billetten er gyldig, avgjør ditt eget system etterpå.
 - **Plakater, menyer og emballasje.** Sjekk før trykking at en QR-kode med logo og farger fortsatt kan leses.
 - **Skjermbilder.** Hent lenken fra en QR-kode på skjermen uten å ta frem telefonen.
@@ -302,6 +302,6 @@ Den detaljerte dokumentasjonen er på engelsk: [veiledningen med øvelser](https
 
 Har du en kode som ikke lar seg lese? Opprett en [sak](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) med fotoet og versjonen du bruker. Sikkerhetshull rapporteres etter [sikkerhetsreglene](../../SECURITY.md) (på engelsk).
 
-Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren har `MIT AND Apache-2.0`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
+Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren, har `MIT AND Apache-2.0`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
 
 <sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i fotoene er oppdiktet.</sub>

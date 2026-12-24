@@ -12,15 +12,15 @@
 <p align="center">
   <a href="https://qrcode-ai.com/bg-BG">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Един двигател, написан на Rust, чете QR кода от концертен плакат, баркода EAN-13 от кутийка безалкохолно и кода Aztec от бордна карта, за Rust, Node.js, браузъра, Python, Go, PHP и командния ред" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-bg-dark.webp?v=b9899c4ca229">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-bg-light.webp?v=18cebee7b350" alt="Един двигател, написан на Rust, чете QR кода от концертен плакат, баркода EAN-13 от кутийка безалкохолно и кода Aztec от бордна карта, за Rust, Node.js, браузъра, Python, Go, PHP и командния ред" width="100%">
     </picture>
   </a>
 </p>
 
 # Сканиране на QR код и баркод с отворен код
 
-Този четец с отворен код е за сканиране на QR код и баркод, на Вашия компютър или във Вашата собствена програма. Дайте му снимка, екранна снимка или кадър от камера и ще получите текста, формата и мястото на всеки QR код и всеки баркод. Използва се чрез командата `qrscan` или като библиотека за JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin и Flutter. Кодовете се четат на Вашето устройство и нито едно изображение не се изпраща никъде.
+Този четец с отворен код е за сканиране на QR код и баркод на Вашия компютър или във Вашата собствена програма. Дайте му снимка, екранна снимка или кадър от камера и ще получите текста, формата и мястото на всеки QR код и всеки баркод. Използва се чрез командата `qrscan` или като библиотека за JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin и Flutter. Кодовете се четат на Вашето устройство и нито едно изображение не се изпраща никъде.
 
 [![Версия](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Лиценз MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7)](../../LICENSING.md)
 

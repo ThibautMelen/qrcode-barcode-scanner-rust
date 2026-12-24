@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/el-GR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Μία μηχανή γραμμένη σε Rust διαβάζει τον κωδικό QR μιας αφίσας συναυλίας, το barcode EAN-13 ενός κουτιού αναψυκτικού και τον κωδικό Aztec μιας κάρτας επιβίβασης, για Rust, Node.js, πρόγραμμα περιήγησης, Python, Go, PHP και γραμμή εντολών" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-el-dark.webp?v=ca69657701ac">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-el-light.webp?v=6afc4943ec21" alt="Μία μηχανή γραμμένη σε Rust διαβάζει τον κωδικό QR μιας αφίσας συναυλίας, το barcode EAN-13 ενός κουτιού αναψυκτικού και τον κωδικό Aztec μιας κάρτας επιβίβασης, για Rust, Node.js, πρόγραμμα περιήγησης, Python, Go, PHP και γραμμή εντολών" width="100%">
     </picture>
   </a>
 </p>
@@ -239,7 +239,7 @@ stopButton.addEventListener('click', () => camera.stop());
 
 ## Έλεγχος ποιότητας ενός κωδικού QR
 
-Ένας κωδικός QR που διαβάζεται στην οθόνη μπορεί να μη διαβάζεται όταν τυπωθεί μικρός. Το προφίλ `full` δοκιμάζει τον κωδικό σε μέγεθος, θόλωμα, αντίθεση, προοπτική, περιστροφή, φωτισμό, λευκό περιθώριο και απόθεμα διόρθωσης σφαλμάτων. Παίρνετε μια βαθμολογία από 0 έως 100 και συμβουλές. Σε ένα σενάριο εντολών, αυτή η γραμμή πετυχαίνει μόνο αν η αφίσα πάρει τουλάχιστον 70:
+Ένας κωδικός QR που διαβάζεται στην οθόνη μπορεί να μη διαβάζεται όταν τυπωθεί μικρός. Το προφίλ `full` ελέγχει τον κωδικό ως προς το μέγεθος, το θόλωμα, την αντίθεση, την προοπτική, την περιστροφή, τον φωτισμό, το λευκό περιθώριο και το απόθεμα διόρθωσης σφαλμάτων. Παίρνετε μια βαθμολογία από 0 έως 100 και συμβουλές. Σε ένα σενάριο εντολών, αυτή η γραμμή πετυχαίνει μόνο αν η αφίσα πάρει τουλάχιστον 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]

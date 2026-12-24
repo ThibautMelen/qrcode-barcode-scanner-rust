@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/hu-HU">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hu-dark.webp?v=ef94dc579538">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hu-light.webp?v=2afecd7e3c3b" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból" width="100%">
     </picture>
   </a>
 </p>
@@ -29,7 +29,7 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 ## Mire jó
 
 - **Csomagok és raktárkészlet.** Egyetlen fénykép a címkéről, és megvan a csomagszám és a cikkszám. Semmit sem kell újra begépelni.
-- **Áruk a polcon.** Egy termék EAN-13 száma, vagy egy dobozon lévő GS1 Data Matrix a GTIN-számmal, a gyártási tételszámmal és a lejárati dátummal.
+- **Áruk a polcon.** Egy termék EAN-13-száma vagy egy dobozon lévő GS1 Data Matrix a GTIN-számmal, a gyártási tételszámmal és a lejárati dátummal.
 - **Jegyek és beszállókártyák.** A QR-, Aztec- és PDF417-kódok szövege. Azt, hogy a jegy érvényes-e, már az Ön rendszere dönti el.
 - **Plakátok, étlapok és csomagolások.** Nyomtatás előtt ellenőrizheti, hogy a QR-kód a logóval és a színekkel együtt is olvasható-e.
 - **Képernyőképek.** Kiolvashatja a képernyőn látható QR-kód hivatkozását anélkül, hogy elővenné a telefonját.
@@ -70,7 +70,7 @@ Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai
       <p>QR-kód: <code>https://qrcode-ai.com/hu-HU</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LADA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>HUF 5500</code>, azaz 5500 forint</p>
     </td>
     <td width="50%" valign="top">
-      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Kifakult plakát egy lila falon: a QR-kódból csak halvány lila maradt a krémszínű alapon" width="100%"></a>
+      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Kifakult plakát egy lila falon: a QR-kódból csak halványlila maradt a krémszínű alapon" width="100%"></a>
       <p><b>Megkopott kód</b><br>Ez a plakát hónapokig állt a napon. A festék kifakult, a QR-kód még olvasható, de a pontszáma 55-re esett a 100-ból. <a href="../assets/samples/poster-clear.jpg">Új korában</a> 92 pontot kapott.</p>
       <p>QR-kód: <code>https://qrcode-ai.com</code></p>
     </td>
@@ -114,7 +114,7 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix és Termux alá is van csomag. Mindegyik
 
 ### JavaScript
 
-Külön csomag készült [Node.js-hez](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) és [böngészőhöz](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), az utóbbi WebAssembly alapú:
+Külön csomag készült [Node.js-hez](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) és [böngészőhöz](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), az utóbbi WebAssembly-alapú:
 
 ```sh
 npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
@@ -176,7 +176,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ### Docker-konténer
 
-A [nyilvános lemezkép](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) hálózat nélkül olvas be egy fényképet az aktuális mappából, AMD64 és ARM64 alapú Linuxon:
+A [nyilvános lemezkép](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) hálózat nélkül olvas be egy fényképet az aktuális mappából, AMD64- és ARM64-alapú Linuxon:
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
