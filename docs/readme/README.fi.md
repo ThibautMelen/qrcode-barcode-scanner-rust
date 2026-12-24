@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/fi-FI">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Yksi Rustilla kirjoitettu moottori lukee konserttijulisteen QR-koodin, limutölkin EAN-13-viivakoodin ja tarkastuskortin Aztec-koodin, ja sen saa Rustille, Node.js:lle, selaimelle, Pythonille, Golle, PHP:lle ja komentoriville" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fi-dark.webp?v=f5498090fa5c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fi-light.webp?v=5deed69721be" alt="Yksi Rustilla kirjoitettu moottori lukee konserttijulisteen QR-koodin, limutölkin EAN-13-viivakoodin ja tarkastuskortin Aztec-koodin, ja sen saa Rustille, Node.js:lle, selaimelle, Pythonille, Golle, PHP:lle ja komentoriville" width="100%">
     </picture>
   </a>
 </p>
@@ -37,7 +37,7 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 ## Pika-aloitus
 
 <p align="center">
-  <a href="../assets/scenes/fi/parcel.jpg"><img src="../assets/scenes/fi/parcel.jpg" alt="Sammalenvihreä paketti mustikoiden ja puolukoiden keskellä. Osoitelapussa on tummansininen QR-koodi vaalean violetilla pohjalla ja sen alla pitkä viivakoodi" width="100%"></a>
+  <a href="../assets/scenes/fi/parcel.jpg"><img src="../assets/scenes/fi/parcel.jpg" alt="Sammalenvihreä paketti mustikoiden ja puolukoiden keskellä. Osoitelapussa on tummansininen QR-koodi vaaleanvioletilla pohjalla ja sen alla pitkä viivakoodi" width="100%"></a>
 </p>
 
 Tämän marjapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
@@ -70,7 +70,7 @@ Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-
       <p>QR-koodi: <code>https://qrcode-ai.com/fi-FI</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LAATIKKO-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 24,00</code> eli 24 euroa</p>
     </td>
     <td width="50%" valign="top">
-      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Haalistunut juliste violetilla seinällä: QR-koodista on jäljellä enää vaalea violetti kermanvärisellä pohjalla" width="100%"></a>
+      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Haalistunut juliste violetilla seinällä: QR-koodista on jäljellä enää vaaleanvioletti kuvio kermanvärisellä pohjalla" width="100%"></a>
       <p><b>Haalistunut koodi</b><br>Juliste on ollut kuukausia auringossa, ja väri on haalistunut. QR-koodi on yhä luettavissa, mutta sen pisteet ovat pudonneet 55:een sadasta. <a href="../assets/samples/poster-clear.jpg">Uutena</a> juliste sai 92 pistettä.</p>
       <p>QR-koodi: <code>https://qrcode-ai.com</code></p>
     </td>
@@ -176,7 +176,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ### Docker-kontti
 
-[Julkinen levykuva](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) lukee nykyisen kansion kuvan ilman verkkoa Linuxissa, AMD64- ja ARM64-koneilla:
+[Julkinen konttikuva](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) lukee nykyisen kansion kuvan ilman verkkoa Linuxissa, AMD64- ja ARM64-koneilla:
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
@@ -262,7 +262,7 @@ Mittaukset noudattavat ISO 15415 -standardin periaatteita eivätkä korvaa serti
 | Kauppa | EAN-13, EAN-8, UPC-A, UPC-E |
 | Muut viivakoodit | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-Kuvan keskeltä sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-koodi voi jäädä löytymättä. Etkö tiedä, minkä niminen koodi edessäsi on? Opas näyttää [jokaisen muodon oikeassa esineessä](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats) (englanniksi).
+Kuvan keskikohdasta sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-koodi voi jäädä löytymättä. Etkö tiedä, minkä niminen koodi edessäsi on? Opas näyttää [jokaisen muodon oikeassa esineessä](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats) (englanniksi).
 
 ## Tavallisia virheitä
 

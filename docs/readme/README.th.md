@@ -12,15 +12,15 @@
 <p align="center">
   <a href="https://qrcode-ai.com/th-TH">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="เอนจินตัวเดียวที่เขียนด้วย Rust อ่านคิวอาร์โค้ดบนโปสเตอร์คอนเสิร์ต บาร์โค้ด EAN-13 บนกระป๋องเครื่องดื่ม และโค้ด Aztec บนบอร์ดดิ้งพาส ใช้ได้กับ Rust, Node.js, เบราว์เซอร์, Python, Go, PHP และบรรทัดคำสั่ง" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-th-dark.webp?v=ec7935a7a2f4">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-th-light.webp?v=cebafadbe164" alt="เอนจินตัวเดียวที่เขียนด้วย Rust อ่านคิวอาร์โค้ดบนโปสเตอร์คอนเสิร์ต บาร์โค้ด EAN-13 บนกระป๋องเครื่องดื่ม และโค้ด Aztec บนบอร์ดดิ้งพาส ใช้ได้กับ Rust, Node.js, เบราว์เซอร์, Python, Go, PHP และบรรทัดคำสั่ง" width="100%">
     </picture>
   </a>
 </p>
 
 # สแกนคิวอาร์โค้ดและบาร์โค้ด แบบโอเพนซอร์ส
 
-สแกนคิวอาร์โค้ดและบาร์โค้ดได้บนคอมพิวเตอร์หรือในโปรแกรมของคุณเอง ด้วยเครื่องมือโอเพนซอร์สตัวนี้ แค่ส่งรูปถ่าย ภาพหน้าจอ หรือภาพจากกล้องให้ คุณจะได้ข้อความ รูปแบบ และตำแหน่งของคิวอาร์โค้ดและบาร์โค้ดทุกตัวในภาพ มีทั้งคำสั่ง `qrscan` และไลบรารีสำหรับ JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin และ Flutter การอ่านเกิดขึ้นในเครื่องของคุณ ไม่มีการส่งภาพออกไปที่ไหน
+สแกนคิวอาร์โค้ดและบาร์โค้ดได้บนคอมพิวเตอร์หรือในโปรแกรมของคุณเอง ด้วยเครื่องมือโอเพนซอร์สตัวนี้ แค่ส่งรูปถ่าย ภาพหน้าจอ หรือภาพจากกล้องเข้าไป คุณจะได้ข้อความ รูปแบบ และตำแหน่งของคิวอาร์โค้ดและบาร์โค้ดทุกตัวในภาพ มีทั้งคำสั่ง `qrscan` และไลบรารีสำหรับ JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin และ Flutter การอ่านเกิดขึ้นในเครื่องของคุณ ไม่มีการส่งภาพออกไปที่ไหน
 
 [![เวอร์ชัน](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![สัญญาอนุญาต MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=)](../../LICENSING.md)
 

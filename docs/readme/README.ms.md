@@ -12,13 +12,13 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ms-MY">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Satu enjin yang ditulis dalam Rust membaca kod QR pada poster konsert, kod bar EAN-13 pada tin minuman dan kod Aztec pada pas masuk pesawat, untuk Rust, Node.js, pelayar, Python, Go, PHP dan baris perintah" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ms-dark.webp?v=c380f178d0ec">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ms-light.webp?v=307245ab26cb" alt="Satu enjin yang ditulis dalam Rust membaca kod QR pada poster konsert, kod bar EAN-13 pada tin minuman dan kod Aztec pada pas masuk pesawat, untuk Rust, Node.js, pelayar, Python, Go, PHP dan baris perintah" width="100%">
     </picture>
   </a>
 </p>
 
-# Imbas kod QR dan kod bar dengan sumber terbuka
+# Imbas kod QR dan kod bar dengan pengimbas sumber terbuka
 
 Imbas kod QR dan kod bar pada komputer anda sendiri atau di dalam program anda, dengan pengimbas sumber terbuka ini. Berikan gambar, tangkapan skrin atau imej daripada kamera, dan anda mendapat teks, format serta kedudukan setiap kod QR dan setiap kod bar. Ia tersedia sebagai perintah `qrscan` dan sebagai pustaka untuk JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin dan Flutter. Kod dibaca pada peranti anda sendiri dan tiada imej dihantar ke mana-mana.
 

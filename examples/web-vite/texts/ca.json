@@ -79,7 +79,7 @@
       "label": "Concert",
       "name": "la foto del cartell del concert",
       "alt": "Cartell de concert emmarcat en una paret rosa, il·luminat per un llum: una lluna vermell taronja entre onades de ceràmica trencada blaves, turquesa, grogues i blanques, el nom Ondaluna i un codi QR gran per a les entrades. A la dreta, geranis, una falguera, una buguenvíl·lea i una cadira de boga.",
-      "about": "Un cartell de concert en un pati rosa. El codi QR del costat de «Entrades aquí» obre el web de QR Code AI."
+      "about": "Un cartell de concert en un pati rosa. El codi QR del costat d'«Entrades aquí» obre el web de QR Code AI."
     },
     "drink": {
       "label": "Refresc",
@@ -252,7 +252,7 @@
     "title": "Pregunta-ho a una IA",
     "text": "ChatGPT, Claude, Grok i Perplexity s'obren amb una pregunta sobre aquesta pàgina. Per a Gemini, Copilot, DeepSeek, Meta AI i Qwen, enganxa-hi el text de sota. Potser hauràs d'iniciar sessió. Compara la resposta amb la documentació.",
     "copy": "Copia la pregunta com a text sense format",
-    "select": "Selecciona tot el text i enganxa'l al teu assistent.",
+    "select": "Selecciona i copia tot el text, i enganxa'l al teu assistent.",
     "prompt": "Com afegeixo a la meva pàgina web aquest lector de codis QR i codis de barres que funciona al navegador? Es tracta de la pàgina de demostració de QR Code & Barcode Scanner, un projecte de codi obert publicat per QR Code AI. Context proporcionat (verifica'l amb les fonts): la pàgina escaneja al navegador un codi QR o un codi de barres d'una imatge. Un mòdul WebAssembly descodifica la imatge al dispositiu i no es puja mai. Els enllaços descodificats es mostren com a text i no s'obren sols. Llegeix primer les pàgines públiques de sota i cita-les; si una pàgina no està disponible o una dada no es pot comprovar, digues-ho. Dona'm l'exemple més curt que funcioni i la sortida que hauria de veure, i després els límits i la llicència. No t'inventis ordres d'instal·lació, resultats de mesures ni comparacions. Respon en català. Fonts públiques:"
   },
   "runs": {
@@ -435,7 +435,7 @@
     "pictureUnreadHint": "No s'ha escanejat res perquè {cause}. Torna a carregar la pàgina o tria la teva pròpia imatge.",
     "causes": {
       "unreachable": "l'adreça de la foto no respon",
-      "status": "el servidor ha respost HTTP {status}",
+      "status": "el servidor ha respost amb el codi HTTP {status}",
       "type": "el servidor no ha enviat la foto",
       "changed": "el servidor ha enviat un altre fitxer"
     },
