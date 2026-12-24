@@ -50,6 +50,8 @@ Two guides show the steps with pictures: [scan a QR code with the browser extens
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
+
 ### Ask AI
 
 [![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20a%20QR%20code%20or%20a%20barcode%20I%20see%20on%20a%20web%20page%2C%20and%20what%20does%20the%20extension%20have%20access%20to%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Chrome%2C%20Edge%2C%20Firefox%20and%20Safari%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20the%20QR%20codes%20and%20barcodes%20in%20any%20image%20you%20see%20in%20your%20browser.%20Right-click%20the%20image%20and%20choose%20Scan%20this%20image%2C%20or%20drop%2C%20paste%20or%20choose%20a%20file%20in%20the%20toolbar%20popup.%20You%20get%20the%20format%20and%20the%20exact%20text%20of%20each%20code%2C%20with%20a%20button%20to%20copy%20it.%20The%20image%20stays%20in%20your%20browser%2C%20and%20a%20link%20is%20never%20opened%20for%20you.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fbrowser-extension%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fbrowser-extension%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fbrowser-extension%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
@@ -91,7 +93,7 @@ A new image clears the previous result. An image without a code says so. A file 
 
 The extension speaks 59 languages in Firefox and Safari, and 55 in Chrome and Edge. It follows the language of the browser.
 
-No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US) read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 ## Permissions, and why
 
@@ -182,7 +184,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.8.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.9.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -192,7 +194,7 @@ npm test                    # unit tests, no browser
 npm run inspect             # opens each package as a store reviewer would
 npm run lint:firefox        # Mozilla's add-on linter
 node node_modules/playwright/cli.js install chromium firefox webkit
-npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.8.zip
+npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.9.zip
 npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIREFOX=/path/to/firefox)
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit

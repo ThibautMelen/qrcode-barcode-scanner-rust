@@ -1,6 +1,6 @@
 // The plugin zip on a new WordPress site, installed and removed the way a site owner does it.
 //
-//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.5.zip] [--wp latest]
+//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.6.zip] [--wp latest]
 //       [--php 8.3] [--out build/acceptance] [--port 9400] [--screenshots DIR] [--headed]
 //
 // It starts WordPress Playground (WordPress on PHP compiled to WebAssembly, with SQLite) with
@@ -269,8 +269,11 @@ try {
   // -------------------------------------------------------------- sign in
   // Playground's administrator account.
   await adminTab(`${base}/wp-login.php`);
-  await page.locator('#user_login').fill('admin');
-  await page.locator('#user_pass').fill('password');
+  // WordPress moves the cursor to the first field a moment later, and would take a typed password there.
+  await page.evaluate(() => {
+    document.querySelector('#user_login').value = 'admin';
+    document.querySelector('#user_pass').value = 'password';
+  });
   await page.locator('#wp-submit').click();
   // The dashboard is enough once it is there: its news boxes can hold the page's load event.
   await page.waitForURL(/\/wp-admin\/?$/, { waitUntil: 'commit' });

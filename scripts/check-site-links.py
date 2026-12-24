@@ -5,8 +5,9 @@ Three rules, on the files git tracks:
 
   language  A link leads to a page in the language of the text. An English text links /en-US/, a
             French one /fr-FR/, and so on. A page that exists in English only may be linked from any
-            text. The language comes from the file: README_ja_JP.md, the folder of a language file, the
-            keys of a translations JSON, the `lang` of an HTML page, the region of regions-data.js.
+            text. The language comes from the file: README_ja_JP.md, texts/ja.json, the folder of a
+            language file, the keys of a translations JSON, the `lang` of an HTML page, the region of
+            regions-data.js.
   address   A link is a page of scripts/site-pages.json, with its language: https://qrcode-ai.com
             alone, or without /en-US, redirects. Code samples and the text of a QR code are not
             links: in Markdown and HTML, neither what is written as code nor the description of a
@@ -15,7 +16,8 @@ Three rules, on the files git tracks:
   complete  A page that a visitor of a store, a registry or a site reads links nine pages: the home
             page, the two scanners, the two phone app pages, the two generators, and one guide for
             QR codes and one for barcodes. SHORTER names each page that holds fewer, with the
-            links it leaves out and why.
+            links it leaves out and why. A translation into a language that the site does not have
+            is not asked for them.
 
 Every Markdown, MDX, HTML, notebook and NuGet page is a public page, unless NOT_A_PAGE says what it
 is: a new page is therefore checked from its first commit.
@@ -57,7 +59,7 @@ HOME = {"home"}
 ALL = set(NINE)
 
 # Another task works on these files: what they need is printed, and does not fail the check.
-REPORT_ONLY = ("integrations/browser-extension/**",)
+REPORT_ONLY = ()
 
 # ------------------------------------------------------------------------- what is a public page
 
@@ -70,6 +72,8 @@ OTHER_PAGES = (
     "integrations/browser-extension/listing/chromium-translations.json",
     "integrations/browser-extension/listing/firefox-translations.json",
     "integrations/wordpress/plugin/readme.txt",
+    "examples/web-vite/texts/*.json",            # the browser demo, one file for each language
+    "examples/streamlit/texts/*.json",           # the page of the online demo, in each language
 )
 # distribution/releases/pins.toml freezes the folder of each container image. The newest one still
 # holds the page of the public image, and is checked.
@@ -99,6 +103,7 @@ NOT_A_PAGE = {
         "integrations/adobe-express/src/**", "integrations/photoshop-uxp/src/**",
         "integrations/browser-extension/src/**", "docs/python-site/_templates/**"),
     "written by a script from pages that are checked": ("examples/codepen/prefill.html",),
+    "a page without its words, which are checked in one file for each language": ("examples/web-vite/index.html",),
     "copied from another project": ("bindings/flutter/cargokit/**",),
     # An owner's sheet: the fields of a form and the steps to publish. The text a visitor reads is
     # another file, a README or a PAGE.md, which is checked.
@@ -128,6 +133,7 @@ SHORTER = {
         ALL - GUIDES - HOME, "Zapier refuses a link in the description of an integration"),
     "integrations/agent-plugin/claude-directory/skills/qrcode-barcode-scanner/SKILL.md": (
         ALL - SCANNERS, "the directory takes no promotion in the instructions of a plugin"),
+    "integrations/comfyui/web/docs/QRCodeAIScanCodes/fa.md": (ALL - HOME, "QR Code AI has no page in Persian"),
     "distribution/publisher/pages/privacy.html": (ALL - HOME, "a privacy statement"),
     "distribution/publisher/pages/terms.html": (ALL - HOME, "the licences of the software"),
 }
@@ -141,15 +147,19 @@ AROUND = {"distribution/publisher/pages/*": HOME}
 SEVERAL = {
     "integrations/canva/examples/packing-label/GALLERY.md": ("en-US", "fr-FR"),
     "integrations/dify/template/LISTING.md": ("en-US", "ja-JP", "zh-CN"),
+    "docs/python-site/LISTING.md": ("en-US", "fr-FR", "de-DE", "es-ES", "pt-BR", "it-IT", "ja-JP"),
 }
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
-BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "integrations/joomla/listing/*.md")
+BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json",
+           "examples/streamlit/texts/*.json", "integrations/joomla/listing/*.md",
+           "integrations/comfyui/web/docs/QRCodeAIScanCodes/*.md")
 # A folder where each language has its own folder.
-BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
+             "docs/python-site/*/*.md")
 # Codes that name a language the site has under another code.
-SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
+SAME = {"pt-br": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
 # ------------------------------------------------------------------ which files hold public links
 
@@ -163,6 +173,9 @@ NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml"
            "**/package-lock.json", "**/CHANGELOG.md",
            # Written by a script from pages that are checked.
            "examples/codepen/prefill.html",
+           # What the photos of the browser demo hold, written by examples/build-demos.py from docs/assets/scenes.
+           # scripts/check-demo-page.py --languages checks that each one opens the site in its language.
+           "examples/web-vite/pictures.json",
            # The recipe of the first image, kept as its record.
            "distribution/docker/Dockerfile",
            # The record of the published Joomla package. Its address of the publisher takes its language
@@ -225,6 +238,11 @@ class Site:
             return {code}
         same = {language for language in self.languages if language.split("-")[0] == code.split("-")[0]}
         return same or {ENGLISH}
+
+    def speaks(self, code):
+        """Whether the site has pages in the language of CODE. A store text in Amharic has none to link."""
+        languages = self.serve(code)
+        return languages != {ENGLISH} or code.replace("_", "-").split("-")[0] == ENGLISH.split("-")[0]
 
     def held(self, languages, addresses, others=frozenset()):
         """Which of the nine pages the ADDRESSES of a text in one of LANGUAGES reach. OTHERS are the
@@ -369,7 +387,7 @@ def check(site, files, read, frozen=()):
         kept = path == newest
         if matches(path, frozen) and not kept:
             continue
-        page = kept or path in OTHER_PAGES or matches(path, PAGE_NAMES) and not matches(path, set_aside)
+        page = kept or matches(path, OTHER_PAGES) or matches(path, PAGE_NAMES) and not matches(path, set_aside)
         if not page and path not in BY_REGION and (not matches(path, LINKING) or matches(path, NO_LINK)):
             continue
         try:
@@ -398,7 +416,7 @@ def check(site, files, read, frozen=()):
                 elif language not in (spoken or languages) and english not in site.english_only:
                     problems.append((path, f"language{where}: {link} is in {language}, the text is for "
                                            f"{' or '.join(sorted(spoken or languages))}"))
-            if not page:
+            if not page or label and not site.speaks(label):
                 continue
             around = set().union(*(keys for pattern, keys in AROUND.items() if matches(path, [pattern])))
             missing = ALL - site.held(languages, map(page_address, links), spoken - languages) - around

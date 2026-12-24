@@ -3,7 +3,7 @@
  * Plugin Name:       QR Code AI – QR & Barcode Scanner
  * Plugin URI:        https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress
  * Description:       Let visitors read a QR code or a barcode from a photo or an image, on any page. A block and a shortcode. The image stays in their browser.
- * Version:           0.1.5
+ * Version:           0.1.6
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            QR Code AI
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.5' );
+define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.6' );
 define( 'QRCODE_BARCODE_SCANNER_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/languages.php';
@@ -45,8 +45,9 @@ function qrcode_barcode_scanner_register() {
 		array(),
 		QRCODE_BARCODE_SCANNER_VERSION
 	);
-	// Japanese has no spaces: where the browser can, a line ends between phrases, not inside a word.
-	wp_add_inline_style( 'qrcode-barcode-scanner', '.qrbs:lang(ja){word-break:auto-phrase}' );
+	// Browsers break Japanese and Korean lines inside words. Japanese has no spaces, so its lines end
+	// between phrases where the browser can; the lines of Korean end at its spaces.
+	wp_add_inline_style( 'qrcode-barcode-scanner', '.qrbs:lang(ja){word-break:auto-phrase}.qrbs:lang(ko){word-break:keep-all}' );
 	register_block_type( __DIR__ . '/build/scanner' );
 	add_shortcode( 'qrcode_barcode_scanner', 'qrcode_barcode_scanner_shortcode' );
 }
