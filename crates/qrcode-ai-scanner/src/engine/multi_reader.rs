@@ -54,6 +54,18 @@
 //!    of pixels instead, which it shares with others and which holds whatever
 //!    the time ([`Ends::shared`]). What was read until then is kept. Upstream
 //!    asks nothing of the scan.
+//! 9. **A reader that panics loses its own read, no other.** Each reader of
+//!    the dispatch, and each read of a region, is caught where it is called
+//!    ([`Reach::caught`]) and counted: the readers after it still run, and
+//!    the walk keeps what it had read. The linear readers run together, row
+//!    by row, so a panic among them reads the region again one format at a
+//!    time, each time asked of the pass first, as a region is (change 8).
+//!    Upstream lost every read of the pass.
+//! 10. **A linear read the caller refuses gives way to the next row.** The
+//!     rows of the linear readers are the scanner's own loop
+//!     (`linear_rows`), which goes on past a read the caller's `keep` does
+//!     not keep and measures where a Codabar and a Telepen lie. `keep` is
+//!     told of a read made on the inverted image, as the caller is.
 
 /*
  * Copyright 2009 ZXing authors
@@ -81,7 +93,6 @@ use rxing::aztec::AztecReader;
 use rxing::common::Result;
 use rxing::datamatrix::DataMatrixReader;
 use rxing::maxicode::MaxiCodeReader;
-use rxing::oned::MultiFormatOneDReader;
 use rxing::pdf417::PDF417Reader;
 use rxing::qrcode::QRCodeReader;
 use rxing::qrcode::cpp_port::QrReader;
@@ -90,6 +101,7 @@ use rxing::{
     Reader, point,
 };
 
+use super::linear_rows::{self, Word};
 use super::{Ends, occurrence};
 use crate::input::LumaImage;
 use crate::report::Point;
@@ -124,6 +136,8 @@ pub(super) struct Reach<'a> {
     left: Cell<Option<u64>>,
     /// A region was left unread.
     cut: Cell<bool>,
+    /// The panics caught in the pass (change 9).
+    panics: Cell<u8>,
 }
 
 impl<'a> Reach<'a> {
@@ -132,7 +146,27 @@ impl<'a> Reach<'a> {
             ends,
             left: Cell::new(None),
             cut: Cell::new(false),
+            panics: Cell::new(0),
         }
+    }
+
+    /// What `read` gave, or `None` when it panicked, which is counted
+    /// (change 9).
+    fn caught<T>(&self, read: impl FnOnce() -> T) -> Option<T> {
+        let mut panics = self.panics.get();
+        let made = super::run_engine(&mut panics, read);
+        self.panics.set(panics);
+        made
+    }
+
+    /// Count the panics a reader caught itself.
+    pub(super) fn count(&self, panics: u8) {
+        self.panics.set(self.panics.get().saturating_add(panics));
+    }
+
+    /// The panics caught in the pass so far.
+    pub(super) fn panics(&self) -> u8 {
+        self.panics.get()
     }
 
     /// Whether a region of `width` × `height` pixels may be read. The first
@@ -188,7 +222,7 @@ const MAX_PASSED: usize = 8;
 const MAX_FILTER_BRIDGES: u32 = 256;
 
 /// The formats rxing reads along scan lines.
-const LINEAR: [BarcodeFormat; 14] = [
+pub(super) const LINEAR: [BarcodeFormat; 14] = [
     F::UPC_A,
     F::UPC_E,
     F::EAN_13,
@@ -216,6 +250,10 @@ pub(super) trait NodeReader: Reader {
     fn pass_over(&mut self, _format: BarcodeFormat) -> bool {
         false
     }
+
+    /// Where the next reads' crop starts in the image: what a reader that
+    /// asks something of a read in the image's frame needs.
+    fn placed(&mut self, _offset: (u32, u32)) {}
 
     /// Read `format` again.
     fn readmit(&mut self, _format: BarcodeFormat) {}
@@ -252,10 +290,24 @@ impl NodeReader for super::databar_expanded::RSSExpandedReader {
 /// `AlsoInverted`. A format set restricts the readers exactly as upstream's
 /// does: a QR-family set runs the QR readers, a set with any linear format
 /// runs the linear readers (restricted to the set by their own hints), and
-/// rMQR has no reader here (`decode_rmqr`).
-#[derive(Default)]
-pub(super) struct FormatReader {
+/// rMQR has no reader here (`decode_rmqr`). A reader that panics reads
+/// nothing, and the next one runs (change 9).
+pub(super) struct FormatReader<'k> {
+    /// Asked of each linear read, in the image's frame (change 10).
+    keep: &'k dyn Fn(&RXingResult) -> Word,
+    /// The refused reads its pass still makes before one ends its rows
+    /// ([`linear_rows::MOST_REFUSED`]).
+    refusals: Cell<usize>,
+    /// Where the node being read starts in the image.
+    offset: (u32, u32),
+    /// The image being read is the inverted one (`AlsoInverted`).
+    inverted: bool,
     passed_over: Vec<BarcodeFormat>,
+    /// How far its pass may go: asked again before each linear format read
+    /// alone (change 9). None is refused when there is none.
+    reach: Option<&'k Reach<'k>>,
+    /// The panics of its readers, all caught.
+    panics: u8,
     qr_port: QrReader,
     qr_lineage: QRCodeReader,
     data_matrix: DataMatrixReader,
@@ -264,7 +316,163 @@ pub(super) struct FormatReader {
     maxicode: MaxiCodeReader,
 }
 
-impl FormatReader {
+/// Upstream's reader: no read refused.
+#[cfg(test)]
+impl Default for FormatReader<'_> {
+    fn default() -> Self {
+        Self::keeping(&|_| Word::Kept)
+    }
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Test-only: while `Some`, the reader of that format panics on every
+    /// read, inside the boundary each reader has (change 9).
+    static BROKEN: Cell<Option<BarcodeFormat>> = const { Cell::new(None) };
+}
+
+/// Test-only: what `run` gives while the reader of `format` is broken.
+#[cfg(test)]
+pub(super) fn while_broken<T>(format: BarcodeFormat, run: impl FnOnce() -> T) -> T {
+    BROKEN.set(Some(format));
+    let given = run();
+    BROKEN.set(None);
+    given
+}
+
+/// Test-only: the panic of [`BROKEN`], where a reader of `formats` runs.
+#[cfg(test)]
+fn break_down(formats: &dyn Fn(BarcodeFormat) -> bool) {
+    assert!(
+        !BROKEN.get().is_some_and(formats),
+        "a reader broken by the test"
+    );
+}
+
+/// What the reader of `format` reads, a panic being nothing read (change 9):
+/// the reader is then made anew, whatever the panic left in it.
+fn read_by<R: Reader + Default, B: Binarizer>(
+    (reader, format): (&mut R, BarcodeFormat),
+    panics: &mut u8,
+    image: &mut BinaryBitmap<B>,
+    hints: &DecodeHints,
+) -> Option<RXingResult> {
+    let made = super::run_engine(panics, || {
+        #[cfg(test)]
+        break_down(&|broken| broken == format);
+        #[cfg(not(test))]
+        let _ = format;
+        reader.decode_with_hints(image, hints)
+    });
+    if made.is_none() {
+        *reader = R::default();
+    }
+    made?.ok()
+}
+
+impl<'k> FormatReader<'k> {
+    /// A reader whose linear rows go on past a read `keep` refuses.
+    pub(super) fn keeping(keep: &'k dyn Fn(&RXingResult) -> Word) -> Self {
+        Self {
+            keep,
+            refusals: Cell::new(linear_rows::MOST_REFUSED),
+            offset: (0, 0),
+            inverted: false,
+            passed_over: Vec::new(),
+            reach: None,
+            panics: 0,
+            qr_port: QrReader,
+            qr_lineage: QRCodeReader,
+            data_matrix: DataMatrixReader,
+            aztec: AztecReader,
+            pdf417: PDF417Reader,
+            maxicode: MaxiCodeReader::default(),
+        }
+    }
+
+    /// The reader of one pass, which may go as far as `reach`.
+    pub(super) fn within(mut self, reach: &'k Reach<'k>) -> Self {
+        self.reach = Some(reach);
+        self
+    }
+
+    /// The panics its readers made so far, each caught and counted.
+    pub(super) fn panics(&self) -> u8 {
+        self.panics
+    }
+
+    /// The linear readers of `hints` together, as upstream runs them: the
+    /// first read of the first row that holds one. A panic among them loses
+    /// the rows after it, for all of them: each format is then read alone,
+    /// in the order of [`LINEAR`], and only the one that panics reads
+    /// nothing (change 9). Each of these is a read of the whole region more,
+    /// so the pass is asked first. One format has been read alone already.
+    ///
+    /// Of the reads the caller does not keep, the first it held comes back,
+    /// or else the first one made (change 10).
+    fn read_linear<B: Binarizer>(
+        &mut self,
+        image: &mut BinaryBitmap<B>,
+        hints: &DecodeHints,
+    ) -> Option<RXingResult> {
+        let asked = |format: &BarcodeFormat| {
+            hints
+                .PossibleFormats
+                .as_ref()
+                .is_none_or(|set| set.is_empty() || set.contains(format))
+        };
+        let (width, height) = (image.get_width(), image.get_height());
+        let (keep, offset, reach) = (self.keep, self.offset, self.reach);
+        let inverted = self.inverted;
+        let keep = |result: &RXingResult| {
+            let (mut result, _) = normalized(result.clone(), width, height);
+            if inverted {
+                result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));
+            }
+            keep(&translated(result, offset.0, offset.1))
+        };
+        let refusals = &self.refusals;
+        let panics = &mut self.panics;
+        let mut read = |formats: &[BarcodeFormat], hints: &DecodeHints| {
+            super::run_engine(panics, || {
+                #[cfg(test)]
+                break_down(&|broken| formats.contains(&broken));
+                #[cfg(not(test))]
+                let _ = formats;
+                linear_rows::read(image, hints, &keep, refusals)
+            })
+        };
+        if let Some(read) = read(&LINEAR, hints) {
+            return read.ok();
+        }
+        let formats: Vec<_> = LINEAR.into_iter().filter(asked).collect();
+        if formats.len() < 2 {
+            return None;
+        }
+        let mut refused: Option<(RXingResult, Word)> = None;
+        for format in formats {
+            if reach.is_some_and(|reach| !reach.admits(width, height)) {
+                break;
+            }
+            let alone = DecodeHints {
+                PossibleFormats: Some(std::collections::HashSet::from([format])),
+                ..hints.clone()
+            };
+            let Some(Ok(result)) = read(&[format], &alone) else {
+                continue;
+            };
+            let word = keep(&result);
+            if word == Word::Kept {
+                return Some(result);
+            }
+            let before = refused.as_ref().map(|(_, word)| *word);
+            if before.is_none() || word == Word::Held && before == Some(Word::Refused) {
+                refused = Some((result, word));
+            }
+        }
+        refused.map(|(result, _)| result)
+    }
+
     fn decode_formats<B: Binarizer>(
         &mut self,
         image: &mut BinaryBitmap<B>,
@@ -288,38 +496,55 @@ impl FormatReader {
         let try_harder = matches!(hints.TryHarder, Some(true));
         if one_d
             && !try_harder
-            && let Ok(result) = MultiFormatOneDReader::new(hints).decode_with_hints(image, hints)
+            && let Some(result) = self.read_linear(image, hints)
         {
             return Ok(result);
         }
-        if qr || micro {
-            if let Ok(result) = self.qr_port.decode_with_hints(image, hints) {
-                return Ok(result);
-            }
-            if qr && let Ok(result) = self.qr_lineage.decode_with_hints(image, hints) {
-                return Ok(result);
-            }
-        }
-        if data_matrix && let Ok(result) = self.data_matrix.decode_with_hints(image, hints) {
+        let panics = &mut self.panics;
+        if (qr || micro)
+            && let Some(result) = read_by((&mut self.qr_port, F::QR_CODE), panics, image, hints)
+        {
             return Ok(result);
         }
-        if aztec && let Ok(result) = self.aztec.decode_with_hints(image, hints) {
+        if qr
+            && let Some(result) = read_by((&mut self.qr_lineage, F::QR_CODE), panics, image, hints)
+        {
             return Ok(result);
         }
-        if pdf417 && let Ok(result) = self.pdf417.decode_with_hints(image, hints) {
+        if data_matrix
+            && let Some(result) = read_by(
+                (&mut self.data_matrix, F::DATA_MATRIX),
+                panics,
+                image,
+                hints,
+            )
+        {
             return Ok(result);
         }
-        if maxicode && let Ok(result) = self.maxicode.decode_with_hints(image, hints) {
+        if aztec && let Some(result) = read_by((&mut self.aztec, F::AZTEC), panics, image, hints) {
             return Ok(result);
         }
-        if one_d && try_harder {
-            return MultiFormatOneDReader::new(hints).decode_with_hints(image, hints);
+        if pdf417
+            && let Some(result) = read_by((&mut self.pdf417, F::PDF_417), panics, image, hints)
+        {
+            return Ok(result);
+        }
+        if maxicode
+            && let Some(result) = read_by((&mut self.maxicode, F::MAXICODE), panics, image, hints)
+        {
+            return Ok(result);
+        }
+        if one_d
+            && try_harder
+            && let Some(result) = self.read_linear(image, hints)
+        {
+            return Ok(result);
         }
         Err(Exceptions::NOT_FOUND)
     }
 }
 
-impl Reader for FormatReader {
+impl Reader for FormatReader<'_> {
     fn decode<B: Binarizer>(&mut self, image: &mut BinaryBitmap<B>) -> Result<RXingResult> {
         self.decode_with_hints(image, &DecodeHints::default())
     }
@@ -335,7 +560,9 @@ impl Reader for FormatReader {
         if matches!(hints.AlsoInverted, Some(true)) {
             // restored afterwards: the caller's bitmap is unchanged
             image.invert();
+            self.inverted = true;
             let inverted = self.decode_formats(image, hints);
+            self.inverted = false;
             image.invert();
             if let Ok(mut result) = inverted {
                 result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));
@@ -355,7 +582,11 @@ impl Reader for FormatReader {
     }
 }
 
-impl NodeReader for FormatReader {
+impl NodeReader for FormatReader<'_> {
+    fn placed(&mut self, offset: (u32, u32)) {
+        self.offset = offset;
+    }
+
     fn pass_over(&mut self, format: BarcodeFormat) -> bool {
         // a linear read always has points: only the matrix readers are
         // passed over
@@ -430,8 +661,10 @@ fn supersedes(
         linear(*other.getBarcodeFormat()),
     );
     let (mine, theirs) = (own.getPoints(), other.getPoints());
-    if mine.is_empty() || theirs.is_empty() {
-        // a read without points cannot be told apart: upstream
+    let unplaced = matches!(own.getBarcodeFormat(), F::CODABAR | F::TELEPEN);
+    if mine.is_empty() || theirs.is_empty() || unplaced {
+        // a read without points, or whose place the report does not state,
+        // is not told apart: upstream
         return later && same_content();
     }
     match (own_linear, other_linear) {
@@ -548,12 +781,15 @@ fn recurse<R: NodeReader, B: Binarizer>(
     let width = image.get_width();
     let height = image.get_height();
     let mut passed = Vec::new();
+    reader.placed((x_offset, y_offset));
     let extent = loop {
         if !reach.admits(width, height) {
             break Err(End::Cut);
         }
         reader.reset();
-        let Ok(result) = reader.decode_with_hints(image, hints) else {
+        // a reader that catches its own panics hands none here (change 9)
+        let made = reach.caught(|| reader.decode_with_hints(image, hints));
+        let Some(Ok(result)) = made else {
             break Ok(None);
         };
         let format = *result.getBarcodeFormat();
@@ -664,10 +900,6 @@ fn normalized(
     let format = *result.getBarcodeFormat();
     let points = match format {
         F::PDF_417 => pdf417_points(&raw, orientation, (w, h)),
-        // measured from the row's first light pixel, and past the stop
-        // character on the right (rxing 0.9.3 `coda_bar_reader.rs`,
-        // `telepen_reader.rs`): no point of the image
-        F::CODABAR | F::TELEPEN => Vec::new(),
         _ if linear(format) => linear_points(format, orientation, &raw, (w, h)),
         _ => return (result, raw),
     };
@@ -756,7 +988,7 @@ fn linear_points(
 }
 
 /// `result` with other points, everything else kept.
-fn with_points(result: &RXingResult, points: Vec<rxing::Point>) -> RXingResult {
+pub(super) fn with_points(result: &RXingResult, points: Vec<rxing::Point>) -> RXingResult {
     let mut rebuilt = RXingResult::new_complex(
         result.getText(),
         result.getRawBytes().to_vec(),
@@ -798,6 +1030,7 @@ mod tests {
     use super::*;
     use rxing::Luma8LuminanceSource;
     use rxing::common::{BitArray, BitMatrix, HybridBinarizer, LineOrientation};
+    use rxing::oned::MultiFormatOneDReader;
     use std::borrow::Cow;
     use std::cell::Cell;
     use std::rc::Rc;
@@ -1075,6 +1308,36 @@ mod tests {
             shared: None,
         });
         assert_eq!((ended, reads, cut), (ControlFlow::Break(End::Cut), 0, true));
+    }
+
+    #[test]
+    fn a_walk_keeps_what_it_read_when_a_region_makes_a_reader_panic() {
+        // the image, then the region above its symbol, which panics, then
+        // the one below, which still reads
+        let mut reader = scripted(|n, width, height| {
+            assert!(n != 1, "a reader broken by the test");
+            let (w, h) = (width as f32, height as f32);
+            let symbol = corners(1.0, h * 0.45, w - 1.0, h * 0.55);
+            Some(read(F::CODE_128, &format!("code {n}"), &symbol))
+        });
+        let reach = Reach::new(Ends::NEVER);
+        let mut results = Vec::new();
+        let ended = recurse(
+            &mut reader,
+            &mut blank(90, 300),
+            &DecodeHints::default(),
+            &mut results,
+            (0, 0),
+            0,
+            &|_| false,
+            &reach,
+        );
+        assert_eq!(ended, ControlFlow::Continue(()));
+        let texts = results.iter().map(RXingResult::getText);
+        assert_eq!(texts.collect::<Vec<_>>(), ["code 0", "code 2"]);
+        assert_eq!((reader.reads, reach.panics()), (3, 1));
+        reach.count(u8::MAX);
+        assert_eq!(reach.panics(), u8::MAX, "a count that is full stays so");
     }
 
     #[test]
@@ -1869,13 +2132,21 @@ mod tests {
             normalized(pdf417, 200, 150),
             (expected.clone(), expected.getPoints().to_vec())
         );
-        // Codabar and Telepen measure no point of the image: none is
-        // published, and the walk crops around rxing's own
+        // Codabar and Telepen come with the edges the row loop measured
+        // (`linear_rows`), in the same convention, or with none: the walk
+        // then crops around nothing
         for format in [F::CODABAR, F::TELEPEN] {
-            let own = oriented(format, &[(5.0, 12.0), (180.0, 12.0)], 0);
-            let (published, extent) = normalized(own.clone(), 200, 150);
-            assert_eq!(published, oriented(format, &[], 0));
-            assert_eq!(extent, own.getPoints());
+            let own = oriented(format, &[(159.0, 12.0), (39.0, 12.0)], 180);
+            let expected = oriented(format, &[(160.0, 12.5), (40.0, 12.5)], 180);
+            assert_eq!(
+                normalized(own, 200, 150),
+                (expected.clone(), expected.getPoints().to_vec())
+            );
+            let unmeasured = oriented(format, &[], 0);
+            assert_eq!(
+                normalized(unmeasured.clone(), 200, 150),
+                (unmeasured, Vec::new())
+            );
         }
     }
 
@@ -1993,6 +2264,110 @@ mod tests {
         assert_eq!(read_with(&mut reader, &aztec, &only(F::AZTEC)), None);
         reader.readmit(F::AZTEC);
         assert_eq!(read_with(&mut reader, &aztec, &only(F::AZTEC)), found);
+    }
+
+    #[test]
+    fn a_reader_that_panics_loses_its_own_reads_only() {
+        // each reader of the dispatch in turn, under the general pass's
+        // hints: the others read what they read without it
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let symbols = [
+            (F::QR_CODE, qr_plane("others")),
+            (F::DATA_MATRIX, fixture("datamatrix.png")),
+            (F::AZTEC, fixture("aztec.png")),
+            (F::PDF_417, fixture("pdf417.png")),
+            (F::MAXICODE, fixture("sid-maxicode-mode2.png")),
+            (F::EAN_13, fixture("ean13.png")),
+            (F::CODE_128, fixture("code128.png")),
+            (F::TELEPEN, fixture("telepen.png")),
+        ];
+        let sound = symbols.each_ref().map(|(format, luma)| {
+            let read = read_with(&mut FormatReader::default(), luma, &hints);
+            assert_eq!(read.as_ref().map(|(format, _)| *format), Some(*format));
+            read
+        });
+        for (broken, _) in &symbols {
+            for ((format, luma), sound) in symbols.iter().zip(&sound) {
+                let mut reader = FormatReader::default();
+                let read = while_broken(*broken, || read_with(&mut reader, luma, &hints));
+                if format == broken {
+                    assert_eq!(read, None, "{broken:?} reads nothing");
+                    assert!(reader.panics() > 0, "{broken:?}: caught and counted");
+                } else {
+                    assert_eq!(&read, sound, "{format:?} while {broken:?} panics");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_linear_reader_that_panics_is_read_around_within_the_set_asked() {
+        // the readers after the broken one run alone, those of the set only
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            PossibleFormats: Some(std::collections::HashSet::from([F::CODE_128, F::TELEPEN])),
+            ..DecodeHints::default()
+        };
+        let read = |name: &str| {
+            let mut reader = FormatReader::default();
+            let luma = fixture(name);
+            let read = while_broken(F::TELEPEN, || read_with(&mut reader, &luma, &hints));
+            (read.map(|(format, _)| format), reader.panics())
+        };
+        assert_eq!(read("code128.png"), (Some(F::CODE_128), 1));
+        assert_eq!(read("ean13.png"), (None, 2), "together, then alone");
+        // one format asked was read alone already: no second try
+        let hints = DecodeHints {
+            PossibleFormats: Some(std::collections::HashSet::from([F::TELEPEN])),
+            ..hints
+        };
+        let mut reader = FormatReader::default();
+        let luma = fixture("telepen.png");
+        let read = while_broken(F::TELEPEN, || read_with(&mut reader, &luma, &hints));
+        assert_eq!((read, reader.panics()), (None, 1));
+    }
+
+    #[test]
+    fn the_scan_ends_the_linear_formats_read_alone() {
+        // a Code 128 is the eighth format read alone. In time it is read. A
+        // late pass reads the picture three times more, which its fixed part
+        // holds, and a cancelled one no more: neither gets that far
+        let luma = fixture("code128.png");
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let pixels = u64::from(luma.width()) * u64::from(luma.height());
+        let asked = Cell::new(0);
+        let read = |cancelled_at: u32, late: bool| {
+            asked.set(0);
+            let cancelled = || {
+                asked.set(asked.get() + 1);
+                asked.get() >= cancelled_at
+            };
+            let late = || late;
+            let reach = Reach::new(Ends {
+                cancelled: &cancelled,
+                late: &late,
+                shared: None,
+            });
+            let before = READ_IN_A_TEST.replace(4 * pixels);
+            let mut reader = FormatReader::default().within(&reach);
+            let mut image = bitmap(&luma);
+            let found = while_broken(F::TELEPEN, || {
+                decode_multiple(&mut reader, &mut image, &hints, &luma, &|_| true, &reach)
+            });
+            READ_IN_A_TEST.set(before);
+            let found = found.unwrap_or_default();
+            let formats: Vec<_> = found.iter().map(|read| *read.getBarcodeFormat()).collect();
+            (formats, reach.cut(), asked.get())
+        };
+        assert_eq!(read(u32::MAX, false), (vec![F::CODE_128], false, 9));
+        assert_eq!(read(u32::MAX, true), (vec![], true, 5));
+        assert_eq!(read(2, false), (vec![], true, 2));
     }
 
     /// The engine's binarizer, counting the rows the linear readers ask of

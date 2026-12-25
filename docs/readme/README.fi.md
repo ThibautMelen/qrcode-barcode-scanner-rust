@@ -24,7 +24,7 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 
 [![Versio](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versio&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisenssi](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisenssi)](../../LICENSING.md)
 
-[Pika-aloitus](#pika-aloitus) · [Esimerkkejä](#esimerkkejä-valokuvista) · [Asennus](#asennus) · [Kamera](#lukeminen-kameralla) · [Muodot](#tuetut-muodot) · [Virheet](#tavallisia-virheitä) · [Kysymyksiä](#usein-kysyttyä)
+[Pika-aloitus](#pika-aloitus) · [Esimerkkejä](#esimerkkejä-kuvista) · [Asennus](#asennus) · [Kamera](#lukeminen-kameralla) · [Muodot](#tuetut-muodot) · [Virheet](#tavallisia-virheitä) · [Kysymyksiä](#usein-kysyttyä)
 
 ## Mihin siitä on apua
 
@@ -43,7 +43,7 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 Tämän marjapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -60,12 +60,12 @@ Tässä [`jq`](https://jqlang.org) poimii raportista kaksi kenttää. Ilman sit�
 
 Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) lukee kuvasi suoraan selaimessa samalla moottorilla.
 
-## Esimerkkejä valokuvista
+## Esimerkkejä kuvista
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/fi/market.jpg"><img src="../assets/scenes/fi/market.jpg" alt="Toripöytä ylhäältä kuvattuna: mansikoita, tilliä, uusia perunoita, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
+      <a href="../assets/scenes/fi/market.jpg"><img src="../assets/scenes/fi/market.jpg" alt="Toripöytä ylhäältä nähtynä: mansikoita, tilliä, uusia perunoita, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
       <p><b>Monta koodia kerralla</b><br>Kolme lappua ja kuitti, viisi koodia, viisi muotoa:</p>
       <p>QR-koodi: <code>https://qrcode-ai.com/fi-FI</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LAATIKKO-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 24,00</code> eli 24 euroa</p>
     </td>
@@ -117,13 +117,17 @@ Paketteja on myös Debianille, Ubuntulle, Fedoralle, Arch Linuxille, Nixille ja 
 Yksi paketti on tehty [Node.js:lle](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) ja toinen [selaimelle](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm). Selainpaketti perustuu WebAssemblyyn:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # selain
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Näin luet paketin kuvan Node.js:llä:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Verkkosivulla `file` on kävijän valitsema tiedosto. Tiedosto ei lähde hänen selaimestaan:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Itse moottori on [kirjasto crates.io-palvelussa](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-kontti
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobiilisovellukset ja muut kielet
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS ja macOS, Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS ja macOS, Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ja .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |

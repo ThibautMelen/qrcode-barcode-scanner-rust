@@ -14,7 +14,7 @@ Scan QR codes and barcodes in the images next to your notebooks. Right-click a P
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel-dark.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="A QR code and barcode scanner in JupyterLab: a notebook shows the photo of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="A QR code and barcode scanner in JupyterLab: a notebook shows the sample picture of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up" width="100%">
   </picture>
 </p>
 
@@ -32,7 +32,7 @@ There is nothing to build and no Node.js to install. `jupyter labextension list`
 
 ## Scan your first image
 
-1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in the folder that JupyterLab shows. Its label holds one QR code and one Code 128 barcode.
+1. Save [this sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in the folder that JupyterLab shows. Its label holds one QR code and one Code 128 barcode.
 2. Right-click it in the file browser and choose **Scan for QR codes and barcodes**.
 3. The panel opens and lists both codes, character for character:
 
@@ -163,7 +163,7 @@ python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
 deactivate
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.6-py3-none-any.whl
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.7-py3-none-any.whl
 ```
 
 `npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.

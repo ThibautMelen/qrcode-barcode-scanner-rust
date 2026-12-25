@@ -24,7 +24,7 @@ Tato čtečka QR kódů a čárových kódů má otevřený zdrojový kód a bě
 
 [![Verze](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verze&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licence MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licence)](../../LICENSING.md)
 
-[Rychlý start](#rychlý-start) · [Příklady](#příklady-na-fotkách) · [Instalace](#instalace) · [Kamera](#skenování-kamerou) · [Formáty](#podporované-formáty) · [Chyby](#časté-chyby) · [Otázky](#časté-otázky)
+[Rychlý start](#rychlý-start) · [Příklady](#příklady-na-obrázcích) · [Instalace](#instalace) · [Kamera](#skenování-kamerou) · [Formáty](#podporované-formáty) · [Chyby](#časté-chyby) · [Otázky](#časté-otázky)
 
 ## K čemu se hodí
 
@@ -40,10 +40,10 @@ Tato čtečka QR kódů a čárových kódů má otevřený zdrojový kód a bě
   <a href="../assets/scenes/cs/parcel.jpg"><img src="../assets/scenes/cs/parcel.jpg" alt="Levandulově modrý balík mezi meruňkami a levandulí. Na štítku je tmavě fialový QR kód na světle fialovém podkladu a pod ním dlouhý čárový kód" width="100%"></a>
 </p>
 
-Na štítku tohoto balíku s meruňkami je jeden QR kód a jeden čárový kód. Nainstalujte `qrscan` přes Homebrew na macOS nebo Linuxu ([Windows a další systémy](#příkazový-řádek)) a pak přečtěte fotku:
+Na štítku tohoto balíku s meruňkami je jeden QR kód a jeden čárový kód. Nainstalujte `qrscan` přes Homebrew na macOS nebo Linuxu ([Windows a další systémy](#příkazový-řádek)) a pak přečtěte obrázek:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/cs/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Jedno skenování vrátí oba kódy: odkaz z QR kódu a kód zboží z čárové
 ["code128","STOCK-4827"]
 ```
 
-[`jq`](https://jqlang.org) tu ze zprávy vybírá dvě pole. Bez něj vypíše `qrscan parcel.jpg` celou zprávu ve formátu JSON včetně polohy každého kódu na fotce a `qrscan parcel.jpg --pretty` ukáže přehledné shrnutí.
+[`jq`](https://jqlang.org) tu ze zprávy vybírá dvě pole. Bez něj vypíše `qrscan parcel.jpg` celou zprávu ve formátu JSON včetně polohy každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže přehledné shrnutí.
 
 Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/cs/) čte vaše obrázky přímo v prohlížeči stejným jádrem.
 
-## Příklady na fotkách
+## Příklady na obrázcích
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com
   </tr>
 </table>
 
-Chcete si fotku z trhu přečíst sami? Zrušte časový limit volbou `--budget-ms 0`:
+Chcete si obrázek z trhu přečíst sami? Zrušte časový limit volbou `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/cs/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Osm [zkušebních fotek](../assets/scenes/README.md) a přesný text každého kódu najdete v repozitáři (anglicky).
+Osm [ukázkových obrázků](../assets/scenes/README.md) a přesný text každého kódu najdete v repozitáři (anglicky).
 
 ## Instalace
 
@@ -117,13 +117,17 @@ Balíčky jsou i pro Debian, Ubuntu, Fedoru, Arch Linux, Nix a Termux. Příkaz 
 Jeden balíček je [pro Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), druhý [pro prohlížeč](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), postavený na WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # prohlížeč
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Takto přečtete fotku balíku v Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Takto přečtete obrázek balíku v Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Na webové stránce je `file` soubor, který vybere návštěvník. Ten soubor nikdy neopustí jeho prohlížeč:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Samotné jádro je [knihovna na crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Kontejner Docker
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobilní aplikace a další jazyky
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Kód Aztec mimo střed snímku, případně hodně nakloněný Aztec nebo PDF417
 
 ## Časté otázky
 
-**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Osm příčin na fotkách: [proč QR kód nefunguje](https://qrcode-ai-com.github.io/cs/qr-kod-nefunguje/).
+**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Osm příčin na obrázcích: [proč QR kód nefunguje](https://qrcode-ai-com.github.io/cs/qr-kod-nefunguje/).
 
 **Přečte víc kódů z jedné fotky?**<br>Ano. Jedno skenování hledá všechny formáty a vrátí každý kód s jeho polohou. Pokud čekáte jen některé formáty, vyjmenujte je: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Máte kód, který nejde přečíst? Založte [hlášení](https://github.com/qr
 
 Zdrojový kód projektu má [licenci MIT](../../LICENSE), balíčky, které obsahují jádro, mají `MIT AND Apache-2.0`. Můžete je používat, upravovat i šířit dál, a to i v placeném produktu, pokud zachováte texty licencí. [Průvodce licencemi](../../LICENSING.md) (anglicky) probírá každý balíček.
 
-<sub>Názvy a loga jazyků a nástrojů patří jejich vlastníkům. Tady jen označují daný nástroj a neznamenají partnerství. Značky, akce a ceny na fotkách jsou vymyšlené.</sub>
+<sub>Názvy a loga jazyků a nástrojů patří jejich vlastníkům. Tady jen označují daný nástroj a neznamenají partnerství. Značky, akce a ceny na obrázcích jsou vymyšlené.</sub>

@@ -8,7 +8,7 @@ the owner's steps to publish it. PyPI has served version 0.1.0 (MIT engine 0.12.
 `jupyterlab-v0.1.3`. Version 0.1.4, bundling the engine 0.14.1 under the same licence, followed the
 same day from the tag `jupyterlab-v0.1.4`. Version 0.1.5, on the same engine, is
 there since 23 December 2026, from the tag `jupyterlab-v0.1.5`. Version 0.1.6, bundling the engine
-0.14.2, goes to PyPI from the tag `jupyterlab-v0.1.6`; PyPI shows no version before its upload.
+0.14.2, is there since 25 December 2026, from the tag `jupyterlab-v0.1.6`.
 [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
 Since JupyterLab 4, the Extension Manager installs with pip from PyPI; the `install.json` of the
@@ -110,7 +110,12 @@ c51d01b55a6c44cbb47bc070c1b0f15fcafca9dcb477035c72f1c8d5f11b44c8  jupyterlab_qrc
 c568ff1415cad7b22f4023697ff3b896889234a5bf4136f70436b7a275dbbf53  jupyterlab_qrcode_barcode_scanner-0.1.5.tar.gz
 ```
 
-The run of the tag `jupyterlab-v0.1.6` prints the two digests of 0.1.6 the same way.
+For 0.1.6, on the engine 0.14.2:
+
+```text
+c8a4b93e009abdd1448d13bc84ca6dd6e6b061eb7bcdaabd2e160e647fe6a007  jupyterlab_qrcode_barcode_scanner-0.1.6-py3-none-any.whl
+eee25fa7a12a51d9db4ea41337b3130048412c6a54c286a52c6d1216337b25c3  jupyterlab_qrcode_barcode_scanner-0.1.6.tar.gz
+```
 
 ## What the listing reads
 
@@ -138,12 +143,12 @@ of a PyPI release cannot change after its upload.
 
 ## Screenshot
 
-![A QR code and barcode scanner in JupyterLab: a notebook shows the photo of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
+![A QR code and barcode scanner in JupyterLab: a notebook shows the sample picture of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
 
 `media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chrome with the published version 0.1.4,
 1440 by 920 at device scale 2; `media/scanner-panel-dark.png` is the same page in JupyterLab Dark,
-which the README shows to readers in a dark page. The photo is the scene `market` of
-`docs/assets/scenes`. `tests/capture_notebook.py` runs the notebook, right-clicks the photo in the
+which the README shows to readers in a dark page. The picture is the scene `market` of
+`docs/assets/scenes`. `tests/capture_notebook.py` runs the notebook, right-clicks the picture in the
 file browser, chooses **Scan for QR codes and barcodes**, switches the profile to `full`, checks the
 five codes and moves the panel beside the notebook. To take both again, in an environment with
 JupyterLab, pandas and the extension, after `npm ci` in `tests/wasm-browser`:

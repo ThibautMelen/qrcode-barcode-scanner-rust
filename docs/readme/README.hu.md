@@ -24,7 +24,7 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 
 [![Verzió](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verzi%C3%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-licenc](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenc)](../../LICENSING.md)
 
-[Gyors kezdés](#gyors-kezdés) · [Példák](#példák-fényképeken) · [Telepítés](#telepítés) · [Kamera](#beolvasás-kamerával) · [Formátumok](#támogatott-formátumok) · [Hibák](#gyakori-hibák) · [Kérdések](#gyakori-kérdések)
+[Gyors kezdés](#gyors-kezdés) · [Példák](#példák-képeken) · [Telepítés](#telepítés) · [Kamera](#beolvasás-kamerával) · [Formátumok](#támogatott-formátumok) · [Hibák](#gyakori-hibák) · [Kérdések](#gyakori-kérdések)
 
 ## Mire jó
 
@@ -40,10 +40,10 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
   <a href="../assets/scenes/hu/parcel.jpg"><img src="../assets/scenes/hu/parcel.jpg" alt="Levendulakék csomag sárgabarackok és levendula között. A címkéjén sötétbarna QR-kód látható barackszínű alapon, alatta egy hosszú vonalkód" width="100%"></a>
 </p>
 
-Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a fényképet:
+Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a képet:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -60,7 +60,7 @@ Itt a [`jq`](https://jqlang.org) két mezőt választ ki a jelentésből. Nélk�
 
 Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
 
-## Példák fényképeken
+## Példák képeken
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai
   </tr>
 </table>
 
-Ha Ön is be szeretné olvasni a piaci fényképet, kapcsolja ki az időkorlátot a `--budget-ms 0` kapcsolóval:
+Ha Ön is be szeretné olvasni a piaci képet, kapcsolja ki az időkorlátot a `--budget-ms 0` kapcsolóval:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-A nyolc [próbafénykép](../assets/scenes/README.md) és a kódjaik pontos szövege a tárolóban található (angolul).
+A nyolc [mintakép](../assets/scenes/README.md) és a kódjaik pontos szövege a tárolóban található (angolul).
 
 ## Telepítés
 
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix és Termux alá is van csomag. Mindegyik
 Külön csomag készült [Node.js-hez](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) és [böngészőhöz](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), az utóbbi WebAssembly-alapú:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # böngésző
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Így olvassa be a csomag fényképét Node.js alatt:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Így olvassa be a csomag képét Node.js alatt:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Egy weboldalon a `file` az a fájl, amelyet a látogató kiválaszt. Ez a fájl nem hagyja el a böngészőjét:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Maga a motor egy [programkönyvtár a crates.io oldalon](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-konténer
@@ -180,7 +206,7 @@ A [nyilvános lemezkép](https://github.com/qrcode-ai-com/qrcode-barcode-scanner
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobilalkalmazások és más nyelvek
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# és .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ A nem középen lévő Aztec-kód, illetve az erősen megdöntött Aztec vagy PD
 
 ## Gyakori kérdések
 
-**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Nyolc ok fotókkal: [miért nem olvassa be a telefon a QR-kódot](https://qrcode-ai-com.github.io/hu/nem-olvassa-be-a-qr-kodot/).
+**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Nyolc ok képekkel: [miért nem olvassa be a telefon a QR-kódot](https://qrcode-ai-com.github.io/hu/nem-olvassa-be-a-qr-kodot/).
 
 **Több kódot is be tud olvasni egy fényképről?**<br>Igen. Egy beolvasás minden formátumot keres, és minden kódot a helyével együtt ad vissza. Ha csak bizonyos formátumokra számít, nevezze meg őket: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Nem olvasható egy kód? Nyisson egy [hibajegyet](https://github.com/qrcode-ai-c
 
 A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
 
-<sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A fényképeken látható márkák, az esemény és az árak kitaláltak.</sub>
+<sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A képeken látható márkák, az esemény és az árak kitaláltak.</sub>

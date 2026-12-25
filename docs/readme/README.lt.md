@@ -24,7 +24,7 @@
 
 [![Versija](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versija&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT licencija](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licencija)](../../LICENSING.md)
 
-[Greita pradžia](#greita-pradžia) · [Pavyzdžiai](#pavyzdžiai-su-nuotraukomis) · [Diegimas](#diegimas) · [Kamera](#nuskaitymas-kamera) · [Formatai](#palaikomi-formatai) · [Klaidos](#dažnos-klaidos) · [Klausimai](#dažni-klausimai)
+[Greita pradžia](#greita-pradžia) · [Pavyzdžiai](#pavyzdžiai-su-vaizdais) · [Diegimas](#diegimas) · [Kamera](#nuskaitymas-kamera) · [Formatai](#palaikomi-formatai) · [Klaidos](#dažnos-klaidos) · [Klausimai](#dažni-klausimai)
 
 ## Kam jis praverčia
 
@@ -40,10 +40,10 @@
   <a href="../assets/scenes/lt/parcel.jpg"><img src="../assets/scenes/lt/parcel.jpg" alt="Violetinė siunta tarp slyvų ir medaus. Etiketėje yra tamsiai rudas QR kodas gintariniame fone, o po juo ilgas brūkšninis kodas" width="100%"></a>
 </p>
 
-Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite nuotrauką:
+Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite vaizdą:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Vienas nuskaitymas grąžina abu kodus: QR kodo nuorodą ir brūkšninio kodo pr
 ["code128","STOCK-4827"]
 ```
 
-Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta nuotraukoje, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
+Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta vaizde, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
 
 Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
 
-## Pavyzdžiai su nuotraukomis
+## Pavyzdžiai su vaizdais
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcod
   </tr>
 </table>
 
-Kad patys nuskaitytumėte turgaus nuotrauką, panaikinkite laiko ribą su `--budget-ms 0`:
+Kad patys nuskaitytumėte turgaus vaizdą, panaikinkite laiko ribą su `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Aštuonios [bandomosios nuotraukos](../assets/scenes/README.md) ir tikslus kiekvieno kodo tekstas yra saugykloje (anglų kalba).
+Aštuoni [pavyzdiniai vaizdai](../assets/scenes/README.md) ir tikslus kiekvieno kodo tekstas yra saugykloje (anglų kalba).
 
 ## Diegimas
 
@@ -117,13 +117,17 @@ Yra ir paketų, skirtų Debian, Ubuntu, Fedora, Arch Linux, Nix ir Termux. Kiekv
 Vienas paketas skirtas [Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), kitas [naršyklei](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), jis pagrįstas WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # naršyklė
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Taip siuntos nuotrauka nuskaitoma su Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Taip siuntos vaizdas nuskaitomas su Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Tinklalapyje `file` yra lankytojo pasirinktas failas. Jis nepalieka lankytojo naršyklės:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Pats variklis yra [biblioteka svetainėje crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker konteineris
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobiliosios programos ir kitos kalbos
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ir .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 ## Dažni klausimai
 
-**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su nuotraukomis: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
+**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su vaizdais: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
 
 **Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei tikitės tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Turite kodą, kurio nepavyksta nuskaityti? Sukurkite [pranešimą apie problemą
 
 Projekto kodui taikoma [MIT licencija](../../LICENSE), o paketams, kuriuose yra variklis, `MIT AND Apache-2.0`. Galite juos naudoti, keisti ir platinti, taip pat ir mokamame produkte, jei išsaugote licencijų tekstus. [Licencijų vadove](../../LICENSING.md) (anglų kalba) aptartas kiekvienas paketas.
 
-<sub>Kalbų ir įrankių pavadinimai bei logotipai priklauso jų savininkams. Čia jie tik nurodo įrankį ir nereiškia partnerystės. Nuotraukose matomi prekių ženklai, renginys ir kainos yra išgalvoti.</sub>
+<sub>Kalbų ir įrankių pavadinimai bei logotipai priklauso jų savininkams. Čia jie tik nurodo įrankį ir nereiškia partnerystės. Vaizduose matomi prekių ženklai, renginys ir kainos yra išgalvoti.</sub>

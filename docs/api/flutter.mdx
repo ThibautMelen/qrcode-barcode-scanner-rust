@@ -29,7 +29,7 @@ In an existing Flutter project:
 flutter pub add qr_barcode_scanner
 ```
 
-<Frame caption="The photo that opens the example app, and the five codes the scanner finds in it">
+<Frame caption="The picture that opens the example app, and the five codes the scanner finds in it">
   <img className="block dark:hidden" src="/images/five-codes-light.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
   <img className="hidden dark:block" src="/images/five-codes-dark.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
 </Frame>
@@ -83,6 +83,22 @@ available), the building machine needs the **Rust toolchain (≥1.95)** and, for
 Android, the **NDK (r28+)**, which aligns the native library for 16 KB memory
 pages. A one-time `rustup` install; no Rust knowledge required.
 </Warning>
+
+## CocoaPods on iOS
+
+On iOS the plugin is a CocoaPods pod: its build phase runs cargokit. Keep
+CocoaPods installed on the Mac that builds, even in an app that uses Swift
+Package Manager for its other plugins; `flutter build` runs both. The plugin does
+not support Swift Package Manager yet, and Flutter 3.50.1 says so when it builds:
+
+```text
+The following plugins do not support Swift Package Manager for ios:
+  - qr_barcode_scanner
+This will become an error in a future version of Flutter.
+```
+
+The app of the evidence below was made with that version of Flutter. It built
+and scanned with that line.
 
 ## Native consumer evidence
 

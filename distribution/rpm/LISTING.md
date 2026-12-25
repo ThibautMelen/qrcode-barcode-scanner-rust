@@ -13,14 +13,14 @@ The values and the steps of the [COPR project](https://copr.fedorainfracloud.org
 | Contact | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Internet access during builds | off |
 | Generate AppStream metadata | off: the package is a command, not a desktop application |
-| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
+| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the two pictures are the 680-pixel copies, and the commands download the full ones. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
 
 ### Description
 
 ```markdown
 Read every QR code and barcode in an image file, on your own computer. **qrscan** prints a JSON report with the text, the format and the position of each code. No account, no upload, no network.
 
-![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
+![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel-680.jpg)
 
 One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
@@ -65,9 +65,9 @@ https://qrc-ai.com/76xMa
 STOCK-4827
 ```
 
-## Read five codes in one photo
+## Read five codes in one picture
 
-![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market-680.jpg)
 
 ```bash
 curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -88,7 +88,7 @@ code128 48120612
 
 ![A cup of coffee and a croissant on a table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg)
 
-For this photo the `detections` list is empty and the command ends with 1. That is an answer, not an error.
+For this picture the `detections` list is empty and the command ends with 1. That is an answer, not an error.
 
 ## In a script
 
@@ -117,4 +117,4 @@ No token is involved. COPR keeps the newest build of the package and removes the
 
 In a new Fedora container, run the commands of the instructions: they must print the two texts.
 
-Build [11585162](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/build/11585162/) of 23 December 2026 succeeded in the twelve chroots. The same day, a new Fedora 44 aarch64 container installed 0.14.2-2 from the project, read both codes of the parcel and removed the package. Its `qrscan` is the program of the 0.14.2 release, byte for byte.
+Build [11585162](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/build/11585162/) of 23 December 2026 succeeded in the twelve chroots. The same day, a new Fedora 44 aarch64 container installed the package from the project, read both codes of the parcel and removed the package. Its `qrscan` was the program of the current release, byte for byte.

@@ -24,7 +24,7 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 
 [![Phiên bản](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Phi%C3%AAn%20b%E1%BA%A3n&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Giấy phép MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Gi%E1%BA%A5y%20ph%C3%A9p)](../../LICENSING.md)
 
-[Bắt đầu nhanh](#bắt-đầu-nhanh) · [Ví dụ](#ví-dụ-qua-ảnh-chụp) · [Cài đặt](#cài-đặt) · [Camera](#quét-mã-bằng-camera) · [Định dạng](#các-định-dạng-đọc-được) · [Lỗi](#lỗi-thường-gặp) · [Câu hỏi](#câu-hỏi-thường-gặp)
+[Bắt đầu nhanh](#bắt-đầu-nhanh) · [Ví dụ](#ví-dụ-qua-hình-ảnh) · [Cài đặt](#cài-đặt) · [Camera](#quét-mã-bằng-camera) · [Định dạng](#các-định-dạng-đọc-được) · [Lỗi](#lỗi-thường-gặp) · [Câu hỏi](#câu-hỏi-thường-gặp)
 
 ## Dùng để làm gì
 
@@ -43,7 +43,7 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 Nhãn của kiện chôm chôm và măng cụt này có một mã QR và một mã vạch. Cài `qrscan` bằng Homebrew trên macOS hoặc Linux ([Windows và hệ thống khác](#dòng-lệnh)), rồi đọc ảnh:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -60,7 +60,7 @@ Chỉ một lần quét đã cho cả hai mã, gồm liên kết trong mã QR v�
 
 Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) này đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
 
-## Ví dụ qua ảnh chụp
+## Ví dụ qua hình ảnh
 
 <table>
   <tr>
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix và Termux cũng có gói riêng. [Trang
 Có một gói [cho Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) và một gói [cho trình duyệt](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) chạy bằng WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # trình duyệt
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Đọc ảnh kiện hàng bằng Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Trên trang web, `file` là tệp mà người truy cập chọn. Tệp này không rời khỏi trình duyệt của họ:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Bản thân bộ giải mã là một [thư viện trên crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Container Docker
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Ứng dụng di động và ngôn ngữ khác
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# và .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |

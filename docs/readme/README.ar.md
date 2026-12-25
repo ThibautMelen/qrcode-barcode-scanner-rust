@@ -50,7 +50,7 @@
 <div dir="ltr">
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ar/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -140,8 +140,15 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 <div dir="ltr">
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # المتصفح
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+</div>
+
+<div dir="ltr">
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 </div>
@@ -151,6 +158,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # المتصفح
 <div dir="ltr">
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -158,6 +166,14 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+</div>
+
+<div dir="ltr">
+
+```sh
+node scan.mjs
 ```
 
 </div>
@@ -190,12 +206,21 @@ pip install qrcode-barcode-scanner
 <div dir="ltr">
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
 report = qr.scan(Path("parcel.jpg").read_bytes(), "fast")
 for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
+```
+
+</div>
+
+<div dir="ltr">
+
+```sh
+python scan.py
 ```
 
 </div>
@@ -207,6 +232,7 @@ for detection in report["detections"]:
 <div dir="ltr">
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
@@ -215,10 +241,26 @@ cargo add qrcode-barcode-scanner
 <div dir="ltr">
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+</div>
+
+<div dir="ltr">
+
+```sh
+cargo run --release
 ```
 
 </div>
@@ -231,7 +273,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 </div>
@@ -242,7 +284,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
 | Android بلغة Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`</span> |
-| iOS وmacOS بلغة Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")`</span> |
+| iOS وmacOS بلغة Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")`</span> |
 | <span dir="ltr">C#</span> و<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`composer require qrcode-ai-com/qrcode-barcode-scanner`</span> |

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
@@ -13,14 +13,14 @@ Send an image to `POST /scan` and get back every QR code and barcode it holds, a
 
 ```sh
 docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8
+  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9
 ```
 
-The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228`, the index of 0.1.8.
+The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1`, the index of 0.1.9.
 
 ## Scan your first image
 
-Download the photograph above, a market table with five codes on its labels, and send it:
+Download the picture above, a market table with five codes on its labels, and send it:
 
 ```sh
 curl -fsSL -o market.jpg \

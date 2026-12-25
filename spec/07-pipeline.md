@@ -6,7 +6,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → alpha flatten (pipeline v2 — 01-report § Alpha): transparent pixels
     composite over the declared background BEFORE luma/RGB extraction;
     opaque inputs take the historical path bit for bit
-  → BT.601 luma (+ lazy RGB planes)
+  → luma (+ lazy RGB planes): BT.601 weights for Rgba8 pixels and for a
+    picture with transparency, BT.709 weights for an opaque picture file
   → cap to max_engine_side (engines never see larger; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
   → S2 direct    full-resolution luma
@@ -14,6 +15,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → S4 deep      15 rungs (12 contrast boosts + 3 morphological closes)
                  + size × stretch × {otsu, invert} grid
   → S5 rescue    errors-and-erasures RS over undecoded grids (below)
+  → small copy   ≤224px downscale, QR family alone, where the walk found no
+                 matrix code (property 9)
   → (alpha auto only, zero detections) re-flatten over the OPPOSITE
     background → one more ladder walk within the same budget — both
     walks stay in the trace; `alpha.fallback_used` marks a rescue
@@ -81,18 +84,25 @@ Normative properties:
    **Under a `formats` restriction** (02-profiles.md § Formats) every stage
    reads the listed symbologies only, and a stage that exists for the
    others is not planned: the complementary non-QR pass above runs only
-   when a listed symbology is outside the QR family, and S4 only when one
-   is inside it. The stages keep their order and their attempts, and the
-   exit rule above reads what the listed readers found: a restricted walk
-   can go further than an unrestricted one that stopped on a symbology the
-   restriction leaves out.
+   when a listed symbology is outside the QR family, and S4 and the small
+   copy (property 9) only when one is inside it. The stages keep their order
+   and their attempts, and the exit rule above reads what the listed readers
+   found: a restricted walk can go further than an unrestricted one that
+   stopped on a symbology the restriction leaves out.
 3. **Budget + cancel checked between attempts**, and between the regions
    the general engine reads inside one: a cancelled scan reads no other, and
    one past its deadline no other once the attempt has read a fixed number of
    pixels (02-profiles.md § Budget semantics) — one reading is not
    interruptible; inputs are size-capped instead.
-4. **Engines are panic-isolated** — a third-party decoder panic increments
-   `trace.engine_panics` and the ladder continues.
+4. **Engines are panic-isolated, and each reader inside one** — a panic of
+   a third-party decoder increments `trace.engine_panics` and loses what
+   that reader was reading in that image, or that region of it: the other
+   readers still run, their reads stand and the ladder continues. The
+   linear readers share their rows, so where one of them panics the image is
+   read again one linear format at a time, each asked of the budget and of
+   the cancellation first, and each panic met there counts. All of it needs
+   panics that unwind: in a build whose panics abort, WebAssembly among
+   them, a reader that panics ends the scan, and none of this applies.
 5. **Photometric polarity travels with geometry** — a grid decoded on an
    INVERTED attempt is sampled/scored in that polarity and reports
    `meta.inverted: true`.
@@ -174,13 +184,15 @@ Normative properties:
    grid it re-derived, in the same attempt carries the same content (same
    bytes, a matching account) where the read lies (the read lies inside
    it), or a recorded refusal withholds the read (below). At most 16
-   re-reads per scan.
+   re-reads per scan, those of a small copy's reads (property 9) apart: they
+   have what their walk left of the 16 and take nothing from the next walk.
 
    It also runs, for its correction margin only, for a QR Code port read
    at EC level L or M that no other read of its content measured with a
    margin of zero or more (§ Acceptance): candidates are versions 1 and 2
    only (at most 12 format probes and 12 error-correction attempts), once
-   per content in a walk, within the 16 re-reads per scan. Such a re-read
+   per content in a walk and once more in its small copy (property 9),
+   within the 16 re-reads per scan. Such a re-read
    changes nothing else of the read; a re-read that locates a read records
    the margin of the word it read.
    - The scanner samples the attempt image at the four outer symbol
@@ -298,12 +310,8 @@ Normative properties:
    passes.
 8. **What reads no QR-family symbol is left out where nothing else can be
    read.** Two rules, both exact for the QR family: every QR-family read the
-   whole pass makes, the attempt makes too, and no other, but in one case
-   that only gains reads. The general pass and the DataBar Expanded reader's
-   own pass run under one panic guard, so where that reader panics on an
-   attempt the whole pass discards every `rxing` read of it, QR-family reads
-   included; with its pass left out, those reads stand. No set showed such
-   a panic.
+   whole pass makes, the attempt makes too, and no other. A reader left out
+   takes its panics with it and no read (property 4).
    - *A node of one value is not read.* The recursion of the `rxing` pass
      (the root image, and each crop a read opens around it) reads nothing
      and opens nothing at a node whose pixels all have one value. Each crop
@@ -359,10 +367,7 @@ Normative properties:
    left-out part would have made are not counted in
    `trace.stages[].detections_found`, nor its panics in
    `trace.engine_panics`, nor its reads towards `trace.saturation.reads`,
-   and `trace.stages[].ms` and `trace.total_ms` are shorter. Where the
-   DataBar Expanded reader would have panicked, the `rxing` reads its panic
-   discarded stand: a detection's `engines` can list `rxing`, and a grid
-   `rqrr` only located or refused there can be read in that attempt. Under
+   and `trace.stages[].ms` and `trace.total_ms` are shorter. Under
    a time budget the time saved can let later attempts and stages run, so
    `trace.stages`, `trace.stages[].transforms_tried`,
    `trace.budget_exhausted` and the detections can differ, as with any
@@ -370,6 +375,40 @@ Normative properties:
    the pass made over it, and with it the answer that pass had. Score
    cells, envelope probes and confirmation decodes read one symbology and
    leave nothing out.
+
+9. **A walk that finds no matrix code reads a small copy last.** After the
+   last stage that ran, S5 included, a walk with no matrix code to publish
+   reads a copy of the image of 224 pixels a side at most, for the QR-family
+   symbologies the scan looks for and for no other. Averaged down that far,
+   the texture drawn into the modules of an artistic code is gone and the
+   modules stay. It is the `small` stage of the trace, one transform. Its
+   reads join the walk's (property 6, with the same refusals and the same
+   acceptance): a QR-family symbol then comes before the linear ones, as
+   always. Their correction margins are measured on the copy: a content that
+   a stage read past the reserve, and that the walk therefore refuses, is
+   published when the copy reads it within. No linear reader sees the copy: a
+   number that only so small a copy gives is too often wrong.
+
+   It is not planned when the image is no larger than 224 pixels, when
+   `pyramid` is off, when `pyramid_side` is 224 or less, or under a `formats`
+   list without a QR-family symbology. Nor is it read by a walk that never
+   started, or by one its first stage ended (it read a barcode at once).
+
+   A transparent input's walk over the opposite background comes before what
+   the first walk's small copy read, and publishes instead of it when it finds
+   anything.
+
+   A walk whose stages read a matrix code has no `small` stage: what it
+   publishes, the score of it and its time are what they are without one. For
+   the others the pass is one more, over at most 262,144 pixels, counted and
+   not timed: it takes no time from a stage before it, runs in a scan whose
+   deadline has passed (02-profiles.md § Budget semantics) and stops when the
+   scan is cancelled.
+
+   The copy is often readable long before S3 or S4 reads the same code, and
+   is still read last: the geometry, and with it the correction margin and
+   the score, would come from the copy instead (measured: another score for
+   14 of 126 such pictures, another margin for 30).
 
 ## Acceptance
 
@@ -416,19 +455,34 @@ protects reads it agrees with and keeps re-derivation running.
    The pinned decoder (`qrcode-ai-rxing` 0.10.1, like rxing 0.9.4 before
    it) permits this bounded confirmation for DataBar (RSS-14), including
    images below 640 px that the old pipeline could not confirm. A read still waiting when the walk ends is refused.
-3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13 or UPC-A is
-   collected only when its bytes read again on a second line. rxing reads
+3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13, UPC-A, ITF,
+   Codabar, Code 128 or Telepen, a Code 39 read of up to four characters
+   and a Code 93 read of one is collected only when its bytes read again
+   on a second line. A longer Code 39 or Code 93 is collected as it is
+   read: each of its characters is one pattern out of few, between a start
+   and a stop character of their own, and none was read on the pages
+   measured below that hold no code. rxing reads
    a linear symbol along one row of the attempt's image or of its quarter
    turn; the first two points of such a read lie on that row, in the
    middle of the start guard and of the end pattern: 46.5 modules apart
    for a UPC-E, 64 for an EAN-8, 92 for an EAN-13 or a UPC-A, which gives
    the module (counted as one pixel at least); the two points of an
-   add-on, when rxing reads one, follow them. The scanner decodes the
+   add-on, when rxing reads one, follow them. The points of the others lie
+   about as many modules apart as their content takes: 8 a digit for an
+   ITF, 11.5 a character and 22 for a Codabar, 11 a character (5.5 a digit
+   when it holds digits alone) and 22 for a Code 128, 15.5 and 22 for a
+   Code 39, 9 and 27 for a Code 93, 16 and 48 for a Telepen; those of a
+   Codabar or of a Telepen are the edges of its bars, measured on the row
+   and not published. The scanner decodes the
    read's symbology alone on up to four second lines, in this order, each
    pass ended at the first read of the same bytes, and stops at the first
-   line that gives one:
+   line that gives one. The lines of a read made on the inverted view of
+   the image (light bars on a dark ground) are photometrically inverted and
+   decoded; one that does not give the same bytes so is decoded once more
+   on the view that made the read:
    - the two bands beside the row, one on each side: along it, from
-     fourteen modules before the first point to fourteen modules past the
+     fourteen modules (twenty-four for a symbol of any length) before the
+     first point to as many past the
      second; across it, the rows from three to eight modules away;
    - the row turned about the middle of its two points, one way then the
      other, by 0.105 pixel across per pixel along (six degrees): the
@@ -488,10 +542,93 @@ protects reads it agrees with and keeps re-derivation running.
    read. Those 29 renders of each symbology are the only ones lost: every
    other render read without the rule is read with it. Measured the same
    way at 4 to 12 px per module, a UPC-E loses bars five modules tall or
-   less at mid-height and three or less at its edge. The rule also refuses
+   less at mid-height and three or less at its edge. An ITF, a Codabar, a
+   Code 128 or a Telepen, a Code 39 of up to four characters and a Code 93
+   of one lose such bars too: it follows from the bands, and was not measured
+   on them. The rule also refuses
    a wrong read: 18 renders of the UPC-A, turned about ten degrees, that
    the build without it read as an EAN-8 of other digits read as nothing.
-   Blurred, compressed and noisy captures were not measured.
+   Blurred, compressed and noisy captures were not measured with these
+   renders; the pages measured below hold them.
+
+   Four more things belong to the rule.
+
+   **Small bars.** Under three pixels a module, a row often reads by the
+   luck of where its pixels fall, and no row beside it does. When none of
+   the four lines reads anything in the symbology of the read, two more
+   rows are read: the mean of the rows of each band, laid with the turn
+   that makes it the most alike to the scan line (from −0.32 to 0.32 pixel
+   along per pixel across, by steps of 0.04). Where these read nothing
+   either, a Codabar of more than three characters, a Code 39, a Code 93
+   or a Code 128 of more than one is kept all the same when the attempt's
+   image is no reduction of the scanned one and one of the two means is the
+   light of its own row: a correlation of 0.85 or more, 0.9 for a Code 39
+   of up to four characters and for a Code 93 of one, from ten modules
+   before the first point to ten past the second. A Code 128 of one
+   character is not asked: the second character of a longer symbol can be
+   the check character of the first, and a row that leaves the bars by
+   their edge there reads the first alone. Nor are the other symbologies:
+   their false reads are true bars read wrong, which lie beside the row as
+   those of a true read do.
+
+   **The rows that follow.** rxing returns the first row that reads. The
+   scanner goes on past a read the rule refuses, on the same row without
+   that symbology and then on the next rows, so that a false read does not
+   hide the symbol beside it. The 32nd refused read of one pass over an
+   image, its regions counted together, ends the rows it was made on, and
+   so does every read after it, as rxing's does. On the pages measured
+   below, on 938 pictures, 598 of them photographs, and on 100 pages of
+   many small codes, a count of 23 or more loses no code that is read
+   without one. A row that reads the content of a refused one again, along
+   the same bars (turned at most 0.5 pixel along per pixel across), is a
+   second line of it when it lies three modules or more from the first
+   refused one, and says nothing new when it lies nearer; a content of up
+   to three characters (four for a Code 39, one for a Code 93 or a Code
+   128) is not kept on the word of another row. Its own second lines are
+   looked for again on a row eight modules or more from those already
+   asked, three times in all: a damaged row does not speak for the whole
+   symbol. In one pass of the reader, second lines are looked for of eight
+   refused contents of a symbology at most; past them the rows alone
+   answer, and a short content is refused. When no row gives a read the
+   rule keeps, the read whose light lies on beside its row comes back
+   before one the rule refuses, whichever row came first.
+
+   **The light of the row.** An EAN-13, a UPC-A, an EAN-8 or a UPC-E can be
+   read wrong on every one of its rows: the digits 1 and 7, and 2 and 8,
+   have the same four widths but for one module moved from each bar to the
+   space beside it, and two or three such changes can leave the check digit
+   right. The scanner lays the modules of the number read along its row and
+   explains the light of each by an even light, an even dark, a slope, and
+   what a module takes from a neighbour of the other colour. When the digit
+   that explains each seven modules best makes another number with a right
+   check digit, and that number leaves less than half of the light the
+   number read leaves unexplained, the read is refused. After sixteen rows
+   that read one number along the same bars and are refused so, the others
+   that read it there are refused without being looked at. Refused too is
+   an EAN-8 or a UPC-E whose own modules leave more than 30 % of its row's
+   variation unexplained: eight digits found in the middle of a longer
+   symbol, or in the bars of a DataBar, which give the same ones on every
+   row and at every size. The other number is not published.
+
+   **What it was measured on.** Synthetic pages in random settings (one or
+   two linear symbols of the symbologies above but Telepen, 1.25 to 6 px
+   per module, turned up to 15 degrees or a quarter or half turn, blurred,
+   noisy, low contrast, alone or on a textured page), none of which was
+   used to choose a value, but the count of refused reads: 8,000 pages that
+   hold 11,930 codes, and 3,000 that hold none. Against a build without
+   these additions, codes nobody drew went from 142 to 8 on the first and
+   from 74 to 0 on the second, and codes read from 8,135 to 8,295: 226
+   newly read and 66 (0.8 %) no longer read. The loss is of small bars,
+   9.6 % of the codes read at 1.25 px per module, 1.6 % at 1.5 and 1.75,
+   1.0 % at 2 and 2.25, 0.4 % from 2.5 up, and of ITF first: 2.6 % of them,
+   0.8 % of the Code 128 and of the EAN-8, 0.7 % of the Codabar and of the
+   Code 39, 0.6 % of the EAN-13 and UPC-A, 0.4 % of the UPC-E, 0.1 % of the
+   Code 93. On 4,000 of these pages photometrically inverted, 5,930 codes,
+   the `frame` profile went from 2,908 codes read to 3,108, 19 no longer
+   read, and `fast` from 3,862 to 3,983, 43 no longer read; codes nobody
+   drew went from 51 to 3 and from 88 to 4. The light beside the row cannot give the ITF back: a part of one,
+   cut where the row leaves its bars, lies beside its row as a whole one
+   does, and the reader checks no digit that would tell them apart.
    Score cells and envelope probes (property 7) ask whether a published
    content still reads, and do not apply this rule.
 

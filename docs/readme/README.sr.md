@@ -24,7 +24,7 @@ Ovaj bar kod čitač i QR skener otvorenog koda radi na vašem računaru ili u v
 
 [![Verzija](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verzija&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licenca MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenca)](../../LICENSING.md)
 
-[Brzi početak](#brzi-početak) · [Primeri](#primeri-na-fotografijama) · [Instalacija](#instalacija) · [Kamera](#skeniranje-kamerom) · [Formati](#podržani-formati) · [Greške](#česte-greške) · [Pitanja](#česta-pitanja)
+[Brzi početak](#brzi-početak) · [Primeri](#primeri-na-slikama) · [Instalacija](#instalacija) · [Kamera](#skeniranje-kamerom) · [Formati](#podržani-formati) · [Greške](#česte-greške) · [Pitanja](#česta-pitanja)
 
 ## Čemu služi
 
@@ -40,10 +40,10 @@ Ovaj bar kod čitač i QR skener otvorenog koda radi na vašem računaru ili u v
   <a href="../assets/scenes/sr/parcel.jpg"><img src="../assets/scenes/sr/parcel.jpg" alt="Žuti paket među orasima i medom. Na nalepnici je tamnoplavi QR kod na svetloplavoj podlozi, a ispod njega dugačak bar-kod" width="100%"></a>
 </p>
 
-Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću alata Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte fotografiju:
+Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću alata Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte sliku:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Jedno skeniranje daje oba koda: vezu iz QR koda i šifru artikla iz bar-koda.
 ["code128","STOCK-4827"]
 ```
 
-Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan parcel.jpg` ispisuje ceo izveštaj u formatu JSON, sa položajem svakog koda na fotografiji, a `qrscan parcel.jpg --pretty` prikazuje pregledan sažetak.
+Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan parcel.jpg` ispisuje ceo izveštaj u formatu JSON, sa položajem svakog koda na slici, a `qrscan parcel.jpg --pretty` prikazuje pregledan sažetak.
 
 Želite da probate bez instalacije? Ova [demo stranica](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/) čita vaše slike direktno u pregledaču, istim mehanizmom.
 
-## Primeri na fotografijama
+## Primeri na slikama
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan 
   </tr>
 </table>
 
-Da biste sami pročitali fotografiju sa pijace, uklonite vremensko ograničenje pomoću `--budget-ms 0`:
+Da biste sami pročitali sliku sa pijace, uklonite vremensko ograničenje pomoću `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Osam [probnih fotografija](../assets/scenes/README.md) i tačan tekst svakog koda nalaze se u repozitorijumu (na engleskom).
+Osam [oglednih slika](../assets/scenes/README.md) i tačan tekst svakog koda nalaze se u repozitorijumu (na engleskom).
 
 ## Instalacija
 
@@ -117,13 +117,17 @@ Postoje i paketi za Debian, Ubuntu, Fedoru, Arch Linux, Nix i Termux. Komanda za
 Jedan paket je [za Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), a drugi [za pregledač](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) i zasniva se na WebAssembly tehnologiji:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # pregledač
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Ovako se fotografija paketa čita u okruženju Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Ovako se slika paketa čita u okruženju Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Na veb-stranici je `file` datoteka koju bira posetilac. Ta datoteka ne napušta njegov pregledač:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Sam mehanizam je [biblioteka na sajtu crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker kontejner
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobilne aplikacije i drugi jezici
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, jezik Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS i macOS, jezik Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS i macOS, jezik Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# i .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Kod Aztec koji nije u sredini slike, kao i veoma nagnut Aztec ili PDF417, poneka
 
 ## Česta pitanja
 
-**Vidim kod, zašto ga skener ne nalazi?**<br>Najčešće je kod premali, zamućen, odsečen ili odštampan bez bele margine. Fotografišite ponovo izbliza i pravo spreda, pa probajte sa `--budget-ms 0`. Osam uzroka sa fotografijama: [zašto QR kod ne radi](https://qrcode-ai-com.github.io/sr/qr-kod-ne-radi/).
+**Vidim kod, zašto ga skener ne nalazi?**<br>Najčešće je kod premali, zamućen, odsečen ili odštampan bez bele margine. Fotografišite ponovo izbliza i pravo spreda, pa probajte sa `--budget-ms 0`. Osam uzroka sa slikama: [zašto QR kod ne radi](https://qrcode-ai-com.github.io/sr/qr-kod-ne-radi/).
 
 **Može li da pročita više kodova sa jedne fotografije?**<br>Da. Jedno skeniranje traži sve formate i vraća svaki kod sa njegovim položajem. Ako očekujete samo određene formate, navedite ih: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Imate kod koji ne može da se pročita? Otvorite [prijavu](https://github.com/qr
 
 Kod projekta je pod [licencom MIT](../../LICENSE), a paketi koji sadrže mehanizam pod `MIT AND Apache-2.0`. Možete da ih koristite, menjate i delite, i u proizvodu koji se plaća, ako sačuvate tekstove licenci. [Vodič kroz licence](../../LICENSING.md) (na engleskom) obrađuje svaki paket.
 
-<sub>Nazivi i logotipi jezika i alata pripadaju njihovim vlasnicima. Ovde samo označavaju alat i ne znače partnerstvo. Brendovi, događaj i cene na fotografijama su izmišljeni.</sub>
+<sub>Nazivi i logotipi jezika i alata pripadaju njihovim vlasnicima. Ovde samo označavaju alat i ne znače partnerstvo. Brendovi, događaj i cene na slikama su izmišljeni.</sub>

@@ -24,7 +24,7 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
 
 [![Sürüm](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=S%C3%BCr%C3%BCm&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT lisansı](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisans)](../../LICENSING.md)
 
-[Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#fotoğraflarla-örnekler) · [Kurulum](#kurulum) · [Kamera](#kamerayla-okuma) · [Biçimler](#okunan-biçimler) · [Hatalar](#sık-karşılaşılan-hatalar) · [Sorular](#sık-sorulan-sorular)
+[Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#görsellerle-örnekler) · [Kurulum](#kurulum) · [Kamera](#kamerayla-okuma) · [Biçimler](#okunan-biçimler) · [Hatalar](#sık-karşılaşılan-hatalar) · [Sorular](#sık-sorulan-sorular)
 
 ## Ne işe yarar
 
@@ -40,10 +40,10 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
   <a href="../assets/scenes/tr/parcel.jpg"><img src="../assets/scenes/tr/parcel.jpg" alt="Mandalinalar ve bademler arasında turuncu bir koli. Etiketinde açık mavi zemin üzerine lacivert bir QR kod, altında da uzun bir barkod var" width="100%"></a>
 </p>
 
-Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra fotoğrafı okutun:
+Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra görseli okutun:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,16 +56,16 @@ Tek okumada iki kod da gelir: QR koddaki bağlantı ve barkoddaki ürün kodu.
 ["code128","STOCK-4827"]
 ```
 
-Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun fotoğraftaki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
+Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun görseldeki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
 
 Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) görsellerinizi aynı motorla tarayıcınızda okur.
 
-## Fotoğraflarla örnekler
+## Görsellerle örnekler
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/tr/market.jpg"><img src="../assets/scenes/tr/market.jpg" alt="Yukarıdan çekilmiş bir pazar tezgâhı: domates, yeşil biber, biberiye, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
+      <a href="../assets/scenes/tr/market.jpg"><img src="../assets/scenes/tr/market.jpg" alt="Yukarıdan görünen bir pazar tezgâhı: domates, yeşil biber, biberiye, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
       <p><b>Aynı anda birden çok kod</b><br>Üç etiket ve bir kasa fişi, beş kod, beş biçim:</p>
       <p>QR kod: <code>https://qrcode-ai.com/tr-TR</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KASA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>TRY 520,00</code>, yani “520 lira”</p>
     </td>
@@ -88,14 +88,14 @@ Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-
   </tr>
 </table>
 
-Pazar fotoğrafını kendiniz okutmak için süre sınırını `--budget-ms 0` ile kaldırın:
+Pazar görselini kendiniz okutmak için süre sınırını `--budget-ms 0` ile kaldırın:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Sekiz [deneme fotoğrafı](../assets/scenes/README.md) ve kodlarının tam metinleri depoda duruyor (İngilizce).
+Sekiz [örnek görsel](../assets/scenes/README.md) ve kodlarının tam metinleri depoda duruyor (İngilizce).
 
 ## Kurulum
 
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix ve Termux için de paket var. Her birini
 [Node.js için](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) bir paket, [tarayıcı için](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) de WebAssembly ile çalışan ayrı bir paket var:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # tarayıcı
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Koli fotoğrafını Node.js ile okuyun:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Koli görselini Node.js ile okuyun:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Bir web sayfasında `file`, ziyaretçinin seçtiği dosyadır. Dosya onun tarayıcısından dışarı çıkmaz:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Motorun kendisi, [crates.io’da yayımlanan bir kütüphanedir](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker konteyneri
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobil uygulamalar ve diğer diller
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ve .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Görselin ortasında olmayan bir Aztec kodu ya da çok eğik duran bir Aztec vey
 
 ## Sık sorulan sorular
 
-**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Fotoğraflarla sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
+**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Görsellerle sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
 
 **Tek fotoğraftan birden çok kod okunabilir mi?**<br>Evet. Tek okumada bütün biçimler aranır ve her kod konumuyla birlikte verilir. Yalnızca belirli biçimleri bekliyorsanız adlarını yazın: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Okunmayan bir kod mu var? Fotoğrafı ve kullandığınız sürümü ekleyerek b
 
 Projenin kaynak kodu [MIT lisansı](../../LICENSE) ile, motoru içeren paketler `MIT AND Apache-2.0` ile sunulur. Lisans metinlerini koruduğunuz sürece ücretli ürünler dâhil her yerde kullanabilir, değiştirebilir ve yeniden dağıtabilirsiniz. [Lisans kılavuzu](../../LICENSING.md) (İngilizce) her paketi ayrı ayrı açıklar.
 
-<sub>Dillerin ve araçların adları ile logoları sahiplerine aittir. Yalnızca ilgili aracı belirtir, bir ortaklık anlamına gelmez. Fotoğraflardaki markalar, etkinlik ve fiyatlar uydurmadır.</sub>
+<sub>Dillerin ve araçların adları ile logoları sahiplerine aittir. Yalnızca ilgili aracı belirtir, bir ortaklık anlamına gelmez. Görsellerdeki markalar, etkinlik ve fiyatlar uydurmadır.</sub>

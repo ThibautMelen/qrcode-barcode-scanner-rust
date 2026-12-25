@@ -11,13 +11,15 @@
 
 Read QR codes and barcodes from an image or a camera frame in Rust. One scan returns the text, the format and the position of each code it finds: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is Rust code inside your program and makes no network request.
 
+Add it to your project. For a new one, run `cargo new first-scan` and `cd first-scan` first:
+
 ```sh
 cargo add qrcode-barcode-scanner
 ```
 
 ## Scan an image
 
-Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fsSL -o label.jpg \
@@ -48,7 +50,8 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-An image without a code is not an error: `scan` returns `Ok` with an empty `detections` list.
+An image without a code is not an error: `scan` returns `Ok` with an empty `detections` list, so this
+program prints nothing.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -81,19 +84,19 @@ How do I read QR codes and barcodes from an image in Rust, and what does the sca
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Read five codes in one photo
+## Read five codes in one picture
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
 One call reads every code of an image, whatever their formats. Download the
-[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) under the name the program above reads, and run it again:
+[market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) under the name the program above reads, and run it again:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -108,13 +111,13 @@ ean13 2400612002405
 code128 48120612
 ```
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `scan` returns `Ok`, `report.detections` is empty, and the report says
+This picture has nothing to read. `scan` returns `Ok`, `report.detections` is empty, and the report says
 whether the search was finished:
 
 ```rust
@@ -173,7 +176,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Do you already hold an image of the [`image`](https://crates.io/crates/image) crate? Pass its pixels, without encoding it again:
+Do you already hold an image of the [`image`](https://crates.io/crates/image) crate (`cargo add image`)? Pass its pixels, without
+encoding it again:
 
 ```rust,no_run
 use qrcode_barcode_scanner::{ImageInput, Scanner};
@@ -299,11 +303,12 @@ for iPhone and Android. The [QR code guide for Rust](https://qrcode-ai.com/en-US
 
 | What you see | Why | What to do |
 |---|---|---|
-| `unsupported or corrupt image` (`QRS-001`) | The bytes are not a PNG, JPEG, WebP or GIF: a PDF, a HEIC photo, or a web page saved as `.png` | Convert the file, or decode it yourself and pass its pixels with `ImageInput::rgba8` |
+| `unsupported or corrupt image` (`QRS-001`), printed as `Error: InvalidImage` by a `main` that returns the error | The bytes are not a PNG, JPEG, WebP or GIF: a PDF, a HEIC photo, or a web page saved as `.png` | Convert the file, or decode it yourself and pass its pixels with `ImageInput::rgba8` |
 | `image 12000x9000 exceeds limit 10000` (`QRS-002`), or the pixel count (`QRS-003`) | The image is larger than the default `Limits`: 10,000 pixels a side, 64 million in all | Make it smaller, or raise `Limits` in the builder for files you trust |
 | `buffer length … does not match expected …` (`QRS-004`) | A camera frame with padding at the end of each row, or RGB where RGBA is expected | Send exactly `width * height * 4` bytes to `rgba8`, or `width * height` to `luma8` |
 | An empty report, and `budget_exhausted` is `Some(true)` | The time budget ended first. A debug build is much slower than a release build | Run with `--release`, or give more time with `.budget_ms(Some(10_000))` |
-| `requires rustc 1.95` | Your toolchain is older than the crate supports | `rustup update stable` |
+| `could not find Cargo.toml` | The folder holds no Rust project | `cargo new first-scan`, then `cd first-scan` |
+| `requires rustc 1.95`, or ``feature `edition2024` is required`` | Your toolchain is older than the crate supports, as the one of `apt` often is | `rustup update stable`, with Rust from [rustup.rs](https://rustup.rs) |
 
 ## Questions
 

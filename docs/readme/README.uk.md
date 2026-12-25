@@ -24,7 +24,7 @@
 
 [![Версія](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%D0%92%D0%B5%D1%80%D1%81%D1%96%D1%8F&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Ліцензія MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%D0%9B%D1%96%D1%86%D0%B5%D0%BD%D0%B7%D1%96%D1%8F)](../../LICENSING.md)
 
-[Швидкий старт](#швидкий-старт) · [Приклади](#приклади-на-фотографіях) · [Встановлення](#встановлення) · [Камера](#сканування-камерою) · [Формати](#підтримувані-формати) · [Помилки](#поширені-помилки) · [Запитання](#часті-запитання)
+[Швидкий старт](#швидкий-старт) · [Приклади](#приклади-на-зображеннях) · [Встановлення](#встановлення) · [Камера](#сканування-камерою) · [Формати](#підтримувані-формати) · [Помилки](#поширені-помилки) · [Запитання](#часті-запитання)
 
 ## Для чого він потрібен
 
@@ -40,10 +40,10 @@
   <a href="../assets/scenes/uk/parcel.jpg"><img src="../assets/scenes/uk/parcel.jpg" alt="Жовта посилка серед волоських горіхів і меду. На етикетці темно-зелений QR-код на світло-зеленому тлі, а під ним довгий штрихкод" width="100%"></a>
 </p>
 
-На етикетці цієї посилки з медом і горіхами є QR-код і штрихкод. Встановіть `qrscan` через Homebrew на macOS або Linux ([Windows та інші системи](#командний-рядок)), а потім прочитайте фото:
+На етикетці цієї посилки з медом і горіхами є QR-код і штрихкод. Встановіть `qrscan` через Homebrew на macOS або Linux ([Windows та інші системи](#командний-рядок)), а потім прочитайте зображення:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/uk/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-Тут [`jq`](https://jqlang.org) вибирає зі звіту два поля. Без нього `qrscan parcel.jpg` виводить увесь звіт у форматі JSON із розташуванням кожного коду на фото, а `qrscan parcel.jpg --pretty` показує короткий підсумок, який легко прочитати.
+Тут [`jq`](https://jqlang.org) вибирає зі звіту два поля. Без нього `qrscan parcel.jpg` виводить увесь звіт у форматі JSON із розташуванням кожного коду на зображенні, а `qrscan parcel.jpg --pretty` показує короткий підсумок, який легко прочитати.
 
 Хочете спробувати без встановлення? Ця [демосторінка](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/uk/) читає ваші зображення просто в браузері тим самим рушієм.
 
-## Приклади на фотографіях
+## Приклади на зображеннях
 
 <table>
   <tr>
@@ -82,20 +82,20 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
       <p>EAN-13: <code>2400482700159</code></p>
     </td>
     <td width="50%" valign="top">
-      <a href="../assets/readme/objects/coffee-without-code.jpg"><img src="../assets/readme/objects/coffee-without-code.jpg" alt="Чашка кави й круасан на столику кав’ярні, залитому сонцем, жодного коду на фото немає" width="100%"></a>
+      <a href="../assets/readme/objects/coffee-without-code.jpg"><img src="../assets/readme/objects/coffee-without-code.jpg" alt="Чашка кави й круасан на столику кав’ярні, залитому сонцем, жодного коду на зображенні немає" width="100%"></a>
       <p><b>Коду немає</b><br>Кава, круасан і нічого сканувати. Список <code>detections</code> порожній, а <code>qrscan</code> завершується з кодом <code>1</code>. Це відповідь, а не збій.</p>
     </td>
   </tr>
 </table>
 
-Щоб самостійно прочитати фото з ринку, приберіть обмеження часу параметром `--budget-ms 0`:
+Щоб самостійно прочитати зображення з ринку, приберіть обмеження часу параметром `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/uk/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Вісім [тестових фотографій](../assets/scenes/README.md) і точний текст кожного коду лежать у репозиторії (англійською).
+Вісім [зображень-прикладів](../assets/scenes/README.md) і точний текст кожного коду лежать у репозиторії (англійською).
 
 ## Встановлення
 
@@ -117,13 +117,17 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 Є окремий пакет [для Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) і окремий [для браузера](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), на основі WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # браузер
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Ось як прочитати фото посилки в Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Ось як прочитати зображення посилки в Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 На вебсторінці змінна `file` містить файл, який вибрав відвідувач. Цей файл не залишає його браузера:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Сам рушій доступний як [бібліотека на crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Контейнер Docker
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Мобільні застосунки та інші мови
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, мовою Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS і macOS, мовою Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS і macOS, мовою Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# і .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Часті запитання
 
-**Я бачу код, чому сканер його не знаходить?**<br>Найчастіше код замалий, розмитий, обрізаний або надрукований без білого поля. Зніміть його ще раз ближче й прямо спереду, а потім спробуйте з `--budget-ms 0`. Вісім причин із фотографіями: [чому не сканується QR-код](https://qrcode-ai-com.github.io/uk/chomu-ne-skanuietsia-qr-kod/).
+**Я бачу код, чому сканер його не знаходить?**<br>Найчастіше код замалий, розмитий, обрізаний або надрукований без білого поля. Зніміть його ще раз ближче й прямо спереду, а потім спробуйте з `--budget-ms 0`. Вісім причин із зображеннями: [чому не сканується QR-код](https://qrcode-ai-com.github.io/uk/chomu-ne-skanuietsia-qr-kod/).
 
 **Чи можна прочитати кілька кодів з одного фото?**<br>Так. Одне сканування шукає всі формати й повертає кожен код із його розташуванням. Якщо вам потрібні лише певні формати, назвіть їх: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 Код проєкту поширюється за [ліцензією MIT](../../LICENSE), а пакети з рушієм за `MIT AND Apache-2.0`. Ви можете користуватися ними, змінювати й поширювати їх, зокрема в платних продуктах, якщо зберігаєте тексти ліцензій. [Посібник із ліцензій](../../LICENSING.md) (англійською) описує кожен пакет.
 
-<sub>Назви й логотипи мов та інструментів належать їхнім власникам. Тут вони лише позначають інструмент і не означають партнерства. Бренди, подія та ціни на фотографіях вигадані.</sub>
+<sub>Назви й логотипи мов та інструментів належать їхнім власникам. Тут вони лише позначають інструмент і не означають партнерства. Бренди, подія та ціни на зображеннях вигадані.</sub>

@@ -60,10 +60,13 @@ on:
       - scripts/ios-simulator-drive.py
       - scripts/pubdev-resolution.py
       - distribution/acceptance/**
+      # No job reads these two guides.
+      - "!distribution/acceptance/README.md"
       - scripts/packed-cli-consumer.py
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - tests/consumers/jitpack-android/**
+      - "!tests/consumers/jitpack-android/README.md"
 
 permissions:
   contents: read
@@ -102,7 +105,7 @@ jobs:
       ${{ fromJSON('{
       "x86_64-unknown-linux-gnu": "ubuntu-24.04",
       "aarch64-unknown-linux-gnu": "ubuntu-24.04-arm",
-      "aarch64-apple-darwin": "macos-26",
+      "aarch64-apple-darwin": "macos-latest",
       "x86_64-pc-windows-msvc": "windows-2025"
       }')[matrix.target] }}
     timeout-minutes: 10
@@ -251,21 +254,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, macos-26]
+        runner: [ubuntu-24.04, macos-latest]
         node: ["22", "24"]
         exclude:
-          - runner: macos-26
+          - runner: macos-latest
             node: "22"
           # Not in the weekly run: a machine with macOS is scarce.
-          - runner: ${{ (github.event_name == 'schedule' || inputs.job == 'weekly') && 'macos-26' || 'none' }}
+          - runner: ${{ (github.event_name == 'schedule' || inputs.job == 'weekly') && 'macos-latest' || 'none' }}
     env:
       # The public adapter and the launch entry of bundles and install links: npx, an exact
       # version, no install script.
       ADAPTER: "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-      ADAPTER_VERSION: 0.4.1
+      ADAPTER_VERSION: 0.4.2
       # The engine that adapter runs, which its reports name: it moves with the adapter's own
       # release, not with the engine release above.
-      ADAPTER_ENGINE: 0.14.1
+      ADAPTER_ENGINE: 0.14.2
       NAME: mcp-npx-node${{ matrix.node }}-${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -385,7 +388,7 @@ jobs:
     runs-on: >-
       ${{ fromJSON('{
       "x86_64-unknown-linux-gnu": "ubuntu-24.04",
-      "aarch64-apple-darwin": "macos-26",
+      "aarch64-apple-darwin": "macos-latest",
       "x86_64-pc-windows-msvc": "windows-2025"
       }')[matrix.target] }}
     timeout-minutes: 10
@@ -511,11 +514,11 @@ jobs:
             platform: linux/arm64
             machine: arm64
     env:
-      # The verified multi-platform index of distribution/docker/v0.14.1/README.md.
-      QRSCAN_IMAGE: ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3
+      # The verified multi-platform index of distribution/docker/v0.14.2/README.md.
+      QRSCAN_IMAGE: ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682
       # The engine inside that image, which its reports name: it moves with the image's own tag,
       # not with the engine release above.
-      IMAGE_ENGINE: 0.14.1
+      IMAGE_ENGINE: 0.14.2
       MACHINE: ${{ matrix.machine }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -833,7 +836,7 @@ jobs:
     name: pub.dev package · Flutter 3.50.1 · iOS simulator
     needs: self-test
     if: ${{ github.event_name != 'schedule' && (!inputs.job || inputs.job == 'all' || inputs.job == 'pubdev-package-ios') }}
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 60
     env:
       PACKAGE: qr_barcode_scanner

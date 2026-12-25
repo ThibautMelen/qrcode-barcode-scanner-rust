@@ -17,7 +17,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 
 ## Scan an image
 
-Download a photo of a market table that shows five codes:
+Download a sample picture of a market table that shows five codes:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -51,12 +51,13 @@ code128 '48120612'
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
-`budgetMs: 0` removes the time limit, so the same picture always gives the same codes. Keep the text
+`budgetMs: 0` removes the time limit, so the same picture always gives the same codes. A picture without
+a code prints nothing. Keep the text
 as a string: a product number can start with a zero. TypeScript types are included, and CommonJS
 `require` works too.
 
@@ -91,13 +92,13 @@ How do I read QR codes and barcodes from an uploaded image in Node.js without bl
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `scan` does not reject: `detections` is empty, and `trace` says
+This picture has nothing to read. `scan` does not reject: `detections` is empty, and `trace` says
 whether the search was finished.
 
 ```js
@@ -114,7 +115,8 @@ cause by cause.
 
 ## Scan an upload on a server
 
-Lower the limits for files you do not control. This is a whole [Express](https://www.npmjs.com/package/express) server:
+Lower the limits for files you do not control. This is a whole [Express](https://www.npmjs.com/package/express) server. After
+`npm install express`, save it as `server.mjs` and run `node server.mjs`:
 
 ```js
 import express from 'express';
@@ -137,6 +139,8 @@ app.post('/scan', express.raw({ type: 'image/*', limit: '10mb' }), async (reques
 
 app.listen(3000);
 ```
+
+In a second terminal, send it the picture:
 
 ```sh
 curl --data-binary @market.jpg -H 'Content-Type: image/jpeg' http://localhost:3000/scan
@@ -200,7 +204,7 @@ declarations, never display text alone.
 
 ## What it returns
 
-One entry of `detections`, from the market photo and shortened:
+One entry of `detections`, from the market picture and shortened:
 
 ```json
 {
@@ -291,6 +295,8 @@ A fault of the scanner ends its message with a code such as `[QRS-001]`. Read it
 export default { serverExternalPackages: ['@qrcode-ai-com/qrcode-barcode-scanner'] };
 ```
 
+In a project that has a `next.config.ts`, add the same `serverExternalPackages` line to the object of that file.
+
 ```js
 // app/api/scan/route.js
 import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
@@ -303,24 +309,39 @@ export async function POST(request) {
 ```
 
 **How do I read a QR code from a PDF in Node.js?** Turn each page into an image, here with
-[`pdf-to-img`](https://www.npmjs.com/package/pdf-to-img):
+[`pdf-to-img`](https://www.npmjs.com/package/pdf-to-img), after `npm install pdf-to-img`:
 
 ```js
 import { pdf } from 'pdf-to-img';
+import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
 
 for await (const page of await pdf('invoice.pdf', { scale: 3 })) {
-  const report = await scan(page);
+  const { detections } = await scan(page);
+  for (const { content } of detections) console.log('%o', content.text);
 }
 ```
 
 **And an AVIF or a TIFF file?** [`sharp`](https://www.npmjs.com/package/sharp) converts it in memory:
 `await scan(await sharp('photo.avif').png().toBuffer())`.
 
+**And a HEIC photo, as an iPhone takes them?** `sharp` from npm does not decode it. [`heic-convert`](https://www.npmjs.com/package/heic-convert)
+does, after `npm install heic-convert`:
+
+```js
+import { readFile } from 'node:fs/promises';
+import convert from 'heic-convert';
+import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
+
+const jpeg = await convert({ buffer: await readFile('photo.heic'), format: 'JPEG', quality: 1 });
+const report = await scan(Buffer.from(jpeg));
+```
+
 **How do I scan a folder of pictures?** Start the scans together. Node.js runs four at a time, and
 the environment variable `UV_THREADPOOL_SIZE` changes that number:
 
 ```js
 import { readdir, readFile } from 'node:fs/promises';
+import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
 
 const names = (await readdir('photos')).filter((name) => /\.(png|jpe?g|webp|gif)$/i.test(name));
 const reports = await Promise.all(

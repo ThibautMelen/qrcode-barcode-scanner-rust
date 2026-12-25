@@ -286,8 +286,8 @@ gh workflow run crates-publish.yml --ref "$(git branch --show-current)"
 gh workflow run npm-publish.yml --ref "$(git branch --show-current)"
 ```
 
-`cli-archives.yml` (§ CLI archives) runs on pull requests that touch its
-inputs and on every push to main, never on a push to a release branch. On the
+`cli-archives.yml` (§ CLI archives) runs on pull requests and on pushes to
+main that touch its inputs, never on a push to a release branch. On the
 tag it attaches only what a run of that tag built and qualified, and a tag
 never moves: a defect of the tagged commit that first shows on the tag keeps
 the CLI archives off this version (§ 6). So, for the CLI, the owner's step
@@ -349,8 +349,10 @@ before the gates of § 4.
 
 The CLI assets carry the corresponding source,
 `qrcode-barcode-scanner-cli-X.Y.Z-source.tar.gz`, a `git archive` of the tagged
-commit (`SOURCE_ASSET` in `scripts/cli-release.py`). A published release takes
-no later asset, so that choice, and the `LICENSING.md` wording that describes
+commit without the pictures of the documentation and of the store listings
+(`SOURCE_ASSET` and `SOURCE_PATHS` in `scripts/cli-release.py`): with them it weighed
+322 MB in December 2026, and every package that builds from source downloads it. A published
+release takes no later asset, so that choice, and the `LICENSING.md` wording that describes
 it, are settled before the tag, never after.
 
 ## 6 · What fires, and what to expect (state: 2026-11-02)
@@ -568,7 +570,8 @@ PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
 [Python plugin packages](#python-plugin-packages). The ruleset also covers
 `automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
-packages ([Automation packages on npm](#automation-packages-on-npm)).
+packages ([Automation packages on npm](#automation-packages-on-npm)), and `jsr-v*`, the tag that
+publishes [the JSR package](#the-jsr-package).
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -625,6 +628,10 @@ check reads each point):
   arrive without a repository change, and the action and its version manifest
   are first-party; a step after the setup prints the resolved versions before
   anything is uploaded, and for npm asserts npm ≥ 11.5.1;
+- no cache, on a tag or not: what comes back from a cache was written by another
+  run. A setup action that caches by default is told not to, as
+  `dart-lang/setup-dart` is in flutter › publish (`cache: false`: since 1.9.0 it
+  restores the Dart SDK unless told not to);
 - no secret: no workflow references the `secrets` context at all;
 - one publish per workflow and tag at a time (the concurrency group
   `publish-<workflow>-<ref>`, never cancelling);
@@ -720,6 +727,12 @@ remote SwiftPM consumer readiness.
   `macos-latest` and `windows-latest`). GitHub updates these images weekly,
   so the image, Xcode, SDK and MSVC versions are recorded in each archive's
   `build-info.json`, not pinned.
+- A job that only tries a finished file on an Apple Silicon Mac asks for
+  `macos-latest`, and a job that builds a published file keeps the label it
+  names. GitHub refuses many macOS jobs for want of a machine: on 23 and 24
+  December 2026, 32 % of the jobs that asked for `macos-latest`, 42 % for
+  `macos-15` and 55 % for `macos-26`. Rerun the failed jobs of the same run.
+  Intel Macs are `macos-15-intel`, 2 jobs of 81.
 - The `qrscan` binaries are not code-signed or notarized: there is no Apple
   Developer ID or Windows code-signing certificate to sign with. The macOS
   arm64 binary carries only the linker's ad-hoc signature, which names no
@@ -986,7 +999,8 @@ assets, all named `qrcode-barcode-scanner-cli-X.Y.Z-…`:
   directory named like the archive, with `qrscan` (`qrscan.exe`), its license
   material, `SOURCE.md` and `build-info.json`;
 - `…-source.tar.gz`, the corresponding source: a `git archive` of the tagged
-  commit, which holds the workflow and the script that build the archives;
+  commit without the pictures of the pages, which holds the workflow and the script
+  that build the archives;
 - `…-SHA256SUMS`, one line for each of the eight other assets.
 
 The musl archives first ship with engine 0.12. They keep the current allocator
@@ -1214,8 +1228,8 @@ protected environment (the owner's decision 1 of 11 November 2026), can
 therefore run the same `publish` with no code change. No such lane exists
 yet.
 
-No tag ruleset covers the tags `precompiled_*`: both rulesets cover only `v*`
-and the distribution tags. Adding one is the owner's call.
+The ruleset `distribution-tags-maintainer-only` covers the tags
+`precompiled_*`: only the owner creates, moves or deletes one.
 
 ## Release manifest — every public hash in one file
 
@@ -1284,7 +1298,7 @@ request builds each one with its own package manager
 (`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
 `chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
 publish only what its green run built. Each step below is the owner's, with the
-owner's account. The first publication on COPR, FreeBSD, JSR, Launchpad, the
+owner's account. The first publication on COPR, FreeBSD, Launchpad, the
 openSUSE Build Service and the Snap Store follows the `LISTING.md` of its folder
 in `distribution/`: the account, the values to type and the check.
 
@@ -1296,7 +1310,7 @@ in `distribution/`: the account, the values to type and the check.
 | Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
 | Fedora COPR | In the project, **New Build**, **From URLs**, with the raw address of `distribution/rpm/qrcode-barcode-scanner.spec` at a commit of `main`. |
 | FreeBSD | A report in FreeBSD Bugzilla with the patch of the port, in the owner's own words. |
-| JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
+| JSR | The tag `jsr-vX.Y.Z` on the merge commit: see [the JSR package](#the-jsr-package). |
 | Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
 | openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
 | Launchpad PPA | `prepare-source.sh noble DIR`, `debsign` on the `_source.changes` file, `dput ppa:OWNER/qrcode-barcode-scanner` on it, then the same for `resolute`. |
@@ -1320,6 +1334,53 @@ the latest release of this repository is the engine, which holds no AppImage.
 4. Start `appimage.yml` with `release_tag=appimage-vX.Y.Z`: it judges the public
    files. Then move the download command of `distribution/appimage/README.md`.
 
+### The JSR package
+
+`@qrcode-ai-com/qrcode-barcode-scanner` on [JSR](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner)
+is the npm browser package of the same version, repacked by `distribution/jsr/stage-jsr-package.py`:
+nothing is compiled. `jsr-publish.yml` publishes it from its own tag, `jsr-vX.Y.Z`. The tag `vX.Y.Z`
+cannot serve: at that commit the staging script still pins the previous npm version, whose tarball
+and hashes are known only once npm serves the new one. So the order is:
+
+1. The release `vX.Y.Z` is published, and npm serves `@qrcode-ai-com/qrcode-barcode-scanner-wasm`
+   X.Y.Z.
+2. The pull request of `release-fanout.py render --engine vX.Y.Z.json` moves the pins of
+   `distribution/jsr`. `jsr-publish.yml` runs on it, without publishing.
+3. After its merge, tag the commit of `main` that holds those pins:
+
+   ```bash
+   python3 scripts/test-jsr-release.py
+   python3 scripts/check-publish-guards.py
+   git tag -a jsr-vX.Y.Z <commit> -m 'jsr package X.Y.Z'
+   git push origin jsr-vX.Y.Z
+   ```
+
+4. When the job `stage` is green, approve the job `publish`. A tag pushed by mistake publishes nothing
+   without that approval.
+
+`stage` holds no permission to publish. It compares the tag with the pinned version, requires the
+protected environment, makes the package folder once from the public npm tarball, runs JSR's dry run,
+prints the share of documented symbols, and reads both codes of
+`fixtures/symbology/mixed-code128-qr.png` with Deno from the staged files, then from the example of the
+page. `publish` runs in the environment `jsr` with `contents: read` and `id-token: write` only. It
+checks the tag and the environment again, takes one Deno pinned by its SHA-256, downloads the folder,
+makes it a second time from npm and compares every byte, then reads JSR: a version already there with the
+same files uploads nothing, one with other files stops the job, and a missing one goes up with
+`deno publish`, through OIDC. The job then reads the version back until JSR lists the same files, hash by
+hash, and shows a signature, for five minutes at most. `consume` downloads each public file, compares
+it, and reads both codes with the exact public version.
+
+JSR takes a version once. When the upload succeeds and its signature does not, the job fails, and a rerun
+finds the files there and uploads nothing: that version stays without a signature, and the next one gets
+its own. A dispatch in its default `inspect` mode runs `stage` alone. On the tag, `mode: publish` starts
+the publication again.
+
+**Owner steps, once.** The environment `jsr` allows the tag pattern `jsr-v*` only, with `ThibautMelen` as
+its sole required reviewer, no administrator bypass and no secret, and `jsr-v*` is in the ruleset
+`distribution-tags-maintainer-only`. Both are in place since 25 December 2026. One setting is left, on
+jsr.io: [`distribution/jsr/LISTING.md`](distribution/jsr/LISTING.md#settings-once) names the page and
+the choice.
+
 ## Independent MCP npm releases
 
 The MCP adapter has its own SemVer in `integrations/mcp/package.json`, its lock
@@ -1329,8 +1390,9 @@ adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
 adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
-skill 0.2.7, released alone, uses the published scanner `0.14.2`;
-adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`. There is no
+skill 0.2.7, released alone, uses the published scanner `0.14.1`;
+adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`;
+adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
@@ -1633,17 +1695,17 @@ adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.1 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.2 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.1` (commit `512f6bd2`), whose commit and
+`server.json` from `agents-v0.4.2` (commit `f6750d52`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 51273827498 listed 0.4.1 on 23 December 2026 as the
-latest version, in its second attempt: the first met GitHub's anonymous quota. Run
-50963785305 listed 0.4.0 on 22 December 2026 and run 48722715838 listed 0.3.7 on
-11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
+workflow for review. Run 51795904177 listed 0.4.2 on 25 December 2026 as the
+latest version. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
+attempt: the first met GitHub's anonymous quota. Run 50963785305 listed 0.4.0 on
+22 December 2026 and run 48722715838 listed 0.3.7 on 11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
 beside it.
 
 Before dispatch, confirm that the reviewed `mcp-registry` environment admits
@@ -2177,7 +2239,26 @@ Linux CLI archives of an engine release without recompilation, under its own
    `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
    tag to the repository in the Artifact Hub control panel.
 
-### OCI 0.14.1 — the current image
+### OCI 0.14.2 — the current image
+
+The [0.14.2 recipe](distribution/docker/v0.14.2/README.md) repackages the public
+`v0.14.2` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
+Its C library packages are `glibc` 2.44-r39. It carries the three published crates as its source,
+and no archive of the repository. The build on `main` at
+`1fcdcabd` ran 52 commands and 40 profile runs per
+architecture and found no known vulnerability: run `51685879212`, AMD64 artifact
+`17808699834`, ARM64 artifact `17809121285`. The
+[record](distribution/docker/v0.14.2/release-0.14.2.json) names them.
+
+Published on 25 December 2026: the `oci-v0.14.2` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51699491047)
+pushed index `sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682`
+(AMD64 manifest `sha256:6dffd5410b7a3b95be101e6591aea2bbe39ef9941a290e5252c315530f36ebfd`, ARM64 manifest
+`sha256:b22b88a6e88fa0711dc0ea52bbf41520a795116d46225380285192792cbec595`) under the tag `0.14.2`.
+The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51700052216) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
+### OCI 0.14.1 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.14.1 recipe](distribution/docker/v0.14.1/README.md) repackages the public
 `v0.14.1` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
@@ -2190,10 +2271,10 @@ architecture and found no known vulnerability: run `51018343314`, AMD64 artifact
 Published on 22 December 2026: the `oci-v0.14.1` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51034629361)
 pushed index `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`
 (AMD64 manifest `sha256:4d73e78187523a7d576ebb0fc39350085d1974b2dd6733ad9b8e71db75b0669f`, ARM64 manifest
-`sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.2`.
+`sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.1`.
 The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633) passed on both
-native architectures. `published.json` records the index, and the weekly `image-advisories` job
-scans this image through this recipe folder.
+native architectures. `published.json` records the index. The weekly `image-advisories` job
+scanned this image until 25 December 2026, and scans the image above since.
 
 ### OCI 0.14.0 — the previous MIT AND Apache-2.0 image, retained
 
@@ -2569,10 +2650,12 @@ engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.1`
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.2`
 and its packages stay as published.
-Service 0.1.8 runs the engine 0.14.1, under
+Service 0.1.9 runs the engine 0.14.2, under
 `MIT AND Apache-2.0`, which is also its image's license label.
+Service 0.1.8 runs the engine 0.14.1, under
+the same license.
 Service 0.1.7 runs the engine 0.14.0, under
 the same license.
 Service 0.1.6 runs the engine 0.13.0, under
@@ -2592,9 +2675,13 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.8 is built on the index
+`scripts/http-service-release.py` together. The recipe names the index
+`sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52`,
+`latest` on 25 December 2026, with Node.js 26.15.1 and npm 12.2.3-r6, which repairs
+CVE-2026-144684: the next service carries it. Services 0.1.9 and 0.1.8 are built on
 `sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
-`latest` on 23 December 2026, with Node.js 26.15.1; the image 0.1.7 was built on
+`latest` on 23 December 2026, with Node.js 26.15.1 and the npm before that repair, which
+the running service never starts; the image 0.1.7 was built on
 `sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
 `latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
@@ -2629,9 +2716,9 @@ to a local registry and pulls them back, as the release does.
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.14.1), downloads the images the consumers judged,
+version, and the engine pin 0.14.2), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.8-amd64` and `0.1.8-arm64` and their index as `0.1.8`
+then pushes them as `0.1.9-amd64` and `0.1.9-arm64` and their index as `0.1.9`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
 `github.token`, and reads each back. The index carries the images' own OCI labels
 as its annotations: GitHub shows the description of a multi-platform image from
@@ -2652,14 +2739,14 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.8 <commit> -m 'HTTP service 0.1.8'`, then
-   `git push origin http-v0.1.8`.
+   `git tag -a http-v0.1.9 <commit> -m 'HTTP service 0.1.9'`, then
+   `git push origin http-v0.1.9`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9`
    and compare its index digest with the receipt, and read the description on the
    package page. Only then may a README name the image as published.
 6. Merge the change that names it: the version and the index digest in
@@ -2852,8 +2939,24 @@ and the ARM64 manifest
 `sha256:dae46a70cab33e58522206a47b6b003cff5bc8d062d2efd532c085dbe2ed33a5`
 (config `sha256:1eb955fbb068447268e9619b9c13c579784853481a1231286be80befad8ec320`),
 version label 0.1.8, revision `512f6bd2`, license label `MIT AND Apache-2.0`,
-engine 0.14.2. A signed-out read of `0.1.8` returned that index digest. Its
+engine 0.14.1. A signed-out read of `0.1.8` returned that index digest. Its
 index carries the description, so the package page on GitHub shows one.
+
+**Published: 0.1.9, 25 December 2026.** The annotated tag `http-v0.1.9` is on
+`f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7`, the merge of pull request #575. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703376227)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.9`,
+`sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1`,
+with the AMD64 manifest
+`sha256:06924a092852cd416b81973218dd61cdd5844364b0dd2b80b5549ba3aaf05461`
+(config `sha256:2d4e29cf4f086d963b15eb7bda1dea99a37d53c133738e1bb75378b79daba723`)
+and the ARM64 manifest
+`sha256:7bfbcc26ef525cff94cd086b69de0a0fbd51d97fdb917f2e404d93c34a790e6d`
+(config `sha256:0ecaba76c5ea5d182590eb4bb28134259a9441c012cfc6ccaf6cfc8b351c46e2`),
+version label 0.1.9, revision `f6750d52`, license label `MIT AND Apache-2.0`,
+engine 0.14.2. A signed-out read of `0.1.9` returned that index digest.
 
 ## UniFFI library — the generator stays with the bins
 

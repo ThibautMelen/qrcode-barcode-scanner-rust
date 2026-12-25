@@ -21,13 +21,13 @@ To scan one code without installing anything, open the online
 ## Install it
 
 1. Download
-   [`qrcode-barcode-scanner-0.4.1.mcpb`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/mcpb-v0.4.1/qrcode-barcode-scanner-0.4.1.mcpb).
+   [`qrcode-barcode-scanner-0.4.2.mcpb`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/mcpb-v0.4.2/qrcode-barcode-scanner-0.4.2.mcpb).
 2. Open the file. Claude for macOS and Windows shows what it contains: choose
    Install. If it does not open, drag the file onto the Extensions page of
    Claude's settings.
 3. Under **Folders the scanner may read**, choose the folder that holds your
    pictures, and turn the extension on.
-4. Save this [photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) in that folder and ask, with its path:
+4. Save this [sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) in that folder and ask, with its path:
 
 > Read the codes in /Users/me/Pictures/labels/market.jpg.
 
@@ -37,7 +37,7 @@ The assistant gets five texts in five formats from one scan:
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
@@ -66,12 +66,12 @@ and a stock number with the
 ### Check the file before you open it
 
 Download the `SHA256SUMS` file of the
-[same release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.1)
+[same release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.2)
 into the same folder, then run there:
 
 ```sh
-shasum -a 256 -c qrcode-barcode-scanner-mcpb-0.4.1-SHA256SUMS
-gh attestation verify qrcode-barcode-scanner-0.4.1.mcpb --repo qrcode-ai-com/qrcode-barcode-scanner-rust
+shasum -a 256 -c qrcode-barcode-scanner-mcpb-0.4.2-SHA256SUMS
+gh attestation verify qrcode-barcode-scanner-0.4.2.mcpb --repo qrcode-ai-com/qrcode-barcode-scanner-rust
 ```
 
 The second command needs the [GitHub CLI](https://cli.github.com/). It proves
@@ -138,7 +138,7 @@ If your client has no support for `.mcpb` files, follow the
 | The list of codes is empty | Take the picture closer, sharp and straight, with the plain margin around the code. |
 
 The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) shows what makes a
-code hard to read, with photos. For anything else, open an
+code hard to read, with pictures. For anything else, open an
 [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## What it reads
@@ -195,9 +195,9 @@ From a checkout of the scanner's repository, with Python 3 and Node.js 22 or 24:
 
 ```sh
 python3 scripts/build-mcpb-bundle.py build --out /tmp/qrscan-mcpb
-python3 scripts/build-mcpb-bundle.py verify /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.1.mcpb
+python3 scripts/build-mcpb-bundle.py verify /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.2.mcpb
 (cd distribution/mcpb/check && npm ci --ignore-scripts)
-node distribution/mcpb/check/consumer.mjs /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.1.mcpb \
+node distribution/mcpb/check/consumer.mjs /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.2.mcpb \
   fixtures/symbology/mixed-code128-qr.png
 ```
 

@@ -24,7 +24,7 @@ Mit diesem Open-Source-Scanner kannst du einen QR-Code scannen, auf deinem Compu
 
 [![Version](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Version&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-Lizenz](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lizenz)](../../LICENSING.md)
 
-[Schnellstart](#schnellstart) · [Beispielfotos](#beispiele-auf-fotos) · [Installation](#installation) · [Kamera](#mit-der-kamera-scannen) · [Formate](#unterstützte-formate) · [Fehler](#häufige-fehler) · [Fragen](#häufige-fragen)
+[Schnellstart](#schnellstart) · [Beispielbilder](#beispiele-auf-bildern) · [Installation](#installation) · [Kamera](#mit-der-kamera-scannen) · [Formate](#unterstützte-formate) · [Fehler](#häufige-fehler) · [Fragen](#häufige-fragen)
 
 ## Wofür du ihn brauchst
 
@@ -40,10 +40,10 @@ Mit diesem Open-Source-Scanner kannst du einen QR-Code scannen, auf deinem Compu
   <a href="../assets/scenes/de/parcel.jpg"><img src="../assets/scenes/de/parcel.jpg" alt="Ein violettes Paket zwischen Zwetschgen und Honig. Auf dem Etikett steht ein dunkelvioletter QR-Code auf honiggelbem Grund, darunter ein langer Barcode" width="100%"></a>
 </p>
 
-Auf dem Etikett dieses Zwetschgenpakets stehen ein QR-Code und ein Barcode. Installiere `qrscan` mit Homebrew unter macOS oder Linux ([Windows und andere Systeme](#kommandozeile)) und lies das Foto:
+Auf dem Etikett dieses Zwetschgenpakets stehen ein QR-Code und ein Barcode. Installiere `qrscan` mit Homebrew unter macOS oder Linux ([Windows und andere Systeme](#kommandozeile)) und lies das Bild:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/de/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Ein Scan liefert beide Codes, den Link aus dem QR-Code und die Artikelnummer aus
 ["code128","STOCK-4827"]
 ```
 
-[`jq`](https://jqlang.org) wählt hier zwei Felder des Berichts aus. Ohne `jq` schreibt `qrscan parcel.jpg` den ganzen Bericht als JSON, mit der Position jedes Codes im Foto. `qrscan parcel.jpg --pretty` zeigt eine lesbare Zusammenfassung.
+[`jq`](https://jqlang.org) wählt hier zwei Felder des Berichts aus. Ohne `jq` schreibt `qrscan parcel.jpg` den ganzen Bericht als JSON, mit der Position jedes Codes im Bild. `qrscan parcel.jpg --pretty` zeigt eine lesbare Zusammenfassung.
 
 Ausprobieren geht auch ohne Installation: Diese [Demoseite](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/de/) liest deine Bilder im Browser, mit derselben Engine.
 
-## Beispiele auf Fotos
+## Beispiele auf Bildern
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Ausprobieren geht auch ohne Installation: Diese [Demoseite](https://qrcode-ai-co
   </tr>
 </table>
 
-Um das Marktfoto selbst zu lesen, hebst du mit `--budget-ms 0` das Zeitlimit auf:
+Um das Marktbild selbst zu lesen, hebst du mit `--budget-ms 0` das Zeitlimit auf:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/de/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Alle acht [Testfotos](../assets/scenes/README.md) liegen mit dem genauen Text ihrer Codes im Repository (auf Englisch).
+Alle acht [Beispielbilder](../assets/scenes/README.md) liegen mit dem genauen Text ihrer Codes im Repository (auf Englisch).
 
 ## Installation
 
@@ -117,13 +117,17 @@ Auch für Debian, Ubuntu, Fedora, Arch Linux, Nix und Termux gibt es Pakete. Den
 Es gibt ein Paket [für Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) und eines [für den Browser](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), das mit WebAssembly läuft:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # Browser
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-So liest du das Foto des Pakets mit Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+So liest du das Bild des Pakets mit Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Auf einer Webseite ist `file` die Datei, die der Besucher auswählt. Sie bleibt in seinem Browser:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Die Engine selbst ist eine [Bibliothek auf crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-Container
@@ -180,7 +206,7 @@ Das [öffentliche Image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobile Apps und weitere Sprachen
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android mit Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS und macOS mit Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS und macOS mit Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# und .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -304,4 +330,4 @@ Ein Code lässt sich nicht lesen? Eröffne ein [Issue](https://github.com/qrcode
 
 Der Quellcode steht unter der [MIT-Lizenz](../../LICENSE), die Pakete mit der Engine unter `MIT AND Apache-2.0`. Du darfst alles nutzen, ändern und weitergeben, auch in einem bezahlten Produkt, solange die Lizenztexte erhalten bleiben. Der [Lizenzleitfaden](../../LICENSING.md) (auf Englisch) beschreibt jedes Paket.
 
-<sub>Namen und Logos der Sprachen und Werkzeuge gehören ihren Inhabern. Sie bezeichnen ein Werkzeug und bedeuten keine Partnerschaft. Marken, Konzert und Preise auf den Fotos sind erfunden.</sub>
+<sub>Namen und Logos der Sprachen und Werkzeuge gehören ihren Inhabern. Sie bezeichnen ein Werkzeug und bedeuten keine Partnerschaft. Marken, Konzert und Preise auf den Bildern sind erfunden.</sub>

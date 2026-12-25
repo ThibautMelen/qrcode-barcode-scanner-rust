@@ -6,6 +6,29 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ## Unreleased
 
+### Added
+
+- **A small copy of the picture is read for QR codes.** A scan that has found
+  no QR code or other matrix code ends with one more look, at a copy of 224
+  pixels a side at most. That small, the texture drawn over an artistic code
+  is gone and the code stays. The `frame` profile, which looks at a picture
+  at two sizes only, now reads 157 of 172 artistic pictures, against 44, and
+  323 of 380 simulated photographs, against 306. The `full` profile already
+  read most of them: 171, against 168, and 370, against 369. Of 487 real
+  photographs that hold a code, `frame` reads 398, against 393, and `full`
+  431, against 428.
+  - A picture whose QR code was read keeps its report, its score and its
+    time. Of the pictures measured without a budget, 2,744 in `frame` and
+    2,115 in `full`, none lost a code and none gained a wrong one.
+  - The others cost about 2 ms more, 11 at most in that measure. A count of
+    pixels bounds the look and the budget does not: a scan whose time has
+    run out still takes it.
+  - Barcodes are not looked for in the copy: a number that only so small a
+    copy gives is too often wrong. A QR code beside a barcode can now be
+    added to it, and is then the first detection.
+  - `trace.stages` names the look `small`. It follows the `pyramid` option,
+    and does not run when `formats` lists no QR code (spec/07 property 9).
+
 ### Changed
 
 - **A scan ends closer to its time.** The time budget and the cancellation
@@ -19,6 +42,79 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   side, in a scan late from its start: 13 of the 16 codes given before, on a
   sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
   without a budget gives what it gave.
+- **A linear code is published once a second line of its bars agrees with
+  it.** The rule held UPC-E, EAN-8, EAN-13 and UPC-A; it now holds ITF,
+  Codabar, Code 128 and Telepen too, and a Code 39 of up to four characters or
+  a Code 93 of one. Digits read out of the grain of an empty page, a part of a
+  turned ITF and characters no bar draws are no longer given as a code. A read
+  the rule refuses no longer ends the scan of its image either: the scanner
+  goes on to the next rows, so a false read does not hide the code another row
+  reads (spec/07 § Acceptance, rule 3). Light bars on a dark ground are held
+  to lines of light bars, whatever else the picture shows.
+- **An EAN-13, a UPC-A, an EAN-8 or a UPC-E that the light of its own row
+  contradicts is refused.** Bars printed or photographed a little wide make a
+  1 read as a 7 and a 2 as an 8, and two or three such changes can leave the
+  check digit right: every row then says the same wrong product number. The
+  scanner compares the light of each module with the number read, and refuses
+  the number when another one explains it clearly better.
+- **What it costs: some codes read before are no longer read.** An ITF, a
+  Codabar, a Code 128 or a Telepen whose bars are five modules tall or less
+  has no second line, and is not given. On 8,000 drawn pages that hold 11,930
+  codes, 66 of the 8,135 codes read before are no longer read (0.8 %), 45 of
+  them under two and a half pixels a module, and ITF first; 226 others are
+  newly read, and codes nobody drew go from 142 to 8. On 3,000 drawn pages
+  without a code they go from 74 to 0. On 4,000 pages of light bars on a dark
+  ground, the `fast` profile loses 43 of 3,862 codes (1.1 %) and newly reads
+  164, and codes nobody drew go from 88 to 4. On 598 photographs of products,
+  no code that is there is lost, and four EAN-13 are newly read.
+- **The documentation says how a picture becomes gray.** Raw RGBA pixels and a
+  picture with transparency use BT.601 weights, an opaque picture file uses BT.709
+  weights, so the report of pixels you decoded yourself can differ from the report
+  of the file. The specification named BT.601 for both. No code changed.
+- **The notebook opens on Binder again.** Binder copied the whole repository to its
+  builder, more than 1 GB, and gave up without a message. A session now holds the
+  notebooks alone, 6 MB, and is ready in 35 to 78 seconds. The links open the tag
+  `demos-v0.14.2-r2`, and a check keeps the session small.
+- **The notebooks try a download again.** A sample picture that a busy server
+  refuses is asked a second and a third time, in the eight notebooks.
+- **The first commands of each page work in an empty folder.** The pages of Rust,
+  .NET, Go, PHP, Flutter and Python name the project or the virtual environment to
+  make first, the packages an example needs and the file a program goes in. Go and
+  PHP show how a Linux server takes `qrscan` from the release. No command carries a
+  comment any more: the shell of a Mac handed it to `npm`, `pip` or `cargo`, which
+  refused it. A check keeps it so.
+- **The browser examples answer when no code is read.** They wait for the module if a
+  visitor chooses a picture first, and show the message of a file the scanner refuses.
+- **The Deno example runs on the day of a release.** Deno waits 24 hours before it takes
+  a new version, and the example named that version: it now uses the one that
+  `deno add` picked.
+- **The pages say how to read a photo of an iPhone.** Node.js, Python and the command
+  line each name the tool that turns a HEIC file into one the scanner opens.
+- **Every package that holds the engine carries `THIRD-PARTY.md`**: the notices of
+  the reader code derived from rxing, rqrr and quirc. The command-line crate, the
+  Node.js packages and the Python wheel gain the file that the other packages
+  already ship, and the package inspections refuse an archive without it.
+- **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
+  the photographs of the package pages, which nothing in the program or its tests reads.
+  Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
+- **Every type of the JavaScript packages says what it holds**: its unit or range,
+  and when it is absent. An editor shows it as you type. No type, name or
+  behavior changes.
+- **The JSR package is published by a workflow of this repository, with a
+  signature**, and its page names no version: Deno refuses by default an exact
+  version on the day it comes out.
+
+### Fixed
+
+- **A reader that fails no longer hides the codes of the others.** When the
+  reader of one symbology fails on a picture, what the other readers found
+  there is kept. The failure is counted in `trace.engine_panics`, as before.
+- **The bars of a GS1 DataBar are no longer read as a UPC-E or an EAN-8.**
+  They can give eight digits with a right check digit, on every row and at
+  every size: the number of another product. The light of the row says that
+  no such symbol is there, and the read is refused (spec/07 § Acceptance,
+  rule 3). An EAN-13 that the picture cuts just past its middle guard is no
+  longer read as the UPC-E of another product either.
 
 ## 0.14.2 — 2026-12-24
 

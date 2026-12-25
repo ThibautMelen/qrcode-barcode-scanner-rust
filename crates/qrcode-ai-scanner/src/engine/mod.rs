@@ -10,6 +10,9 @@ pub(crate) mod content;
 #[cfg(feature = "engine-rxing")]
 mod databar_expanded;
 pub(crate) mod identifier;
+pub(crate) mod light;
+#[cfg(feature = "engine-rxing")]
+mod linear_rows;
 pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
@@ -21,6 +24,7 @@ pub(crate) mod reconcile;
 mod rqrr_engine;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
+pub(crate) mod scan_line;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -29,6 +33,7 @@ use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
 use content::{ContentKey, EciEvidence, EngineReading, Fnc1, Segments};
 use locate::{LocateHint, Located};
+use scan_line::SecondLines;
 
 /// Still-masked codeword bitstream as the engine sampled it (rqrr only) —
 /// feeds the synthetic UEC.
@@ -91,6 +96,10 @@ impl MatrixRegion {
 
 /// What an engine actually measured — no stubs, `None` means "not provided".
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent facts of one read, each asked for on its own"
+)]
 pub(crate) struct RawDetection {
     /// Symbology the engine read this as.
     pub symbology: Symbology,
@@ -143,6 +152,16 @@ pub(crate) struct RawDetection {
     /// space, before validation (`occurrence` module doc) — the published
     /// occurrence geometry, independent of `corners` and `location`.
     pub footprint: occurrence::Footprint,
+    /// The scan line of a Codabar or a Telepen read, in attempt space: what
+    /// holds it to a second line (`scan_line`). The footprint of these two
+    /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
+    pub line: Option<[Point; 2]>,
+    /// Read on the inverted view of the attempt's image: light bars on a dark
+    /// ground. Its second lines are read on that view too (`scan_line`).
+    pub inverted: bool,
+    /// What the pass that made the read was told by its second lines
+    /// (`scan_line::Judge`); `None` when nothing asked them.
+    pub second_lines: Option<SecondLines>,
     /// What the re-read needs, when it may run for this read: a port read
     /// whose modifier leaves its declarations unverified, an rqrr read whose
     /// grid decided nothing. Attempt space.
@@ -307,6 +326,9 @@ impl RawDetection {
             location: None,
             matrix_region: None,
             footprint: occurrence::Footprint::unavailable(),
+            line: None,
+            inverted: false,
+            second_lines: None,
             locate: None,
             needs_confirmation: false,
             linked_composite: false,
@@ -321,16 +343,17 @@ pub(crate) fn run_isolated<T>(f: impl FnOnce() -> T) -> Option<T> {
     catch_unwind(AssertUnwindSafe(f)).ok()
 }
 
-/// Run one engine pass under the panic boundary, tallying an isolated panic
-/// into `panics`. `None` = the engine panicked (already counted). This is the
-/// single place `EngineOutcome::panics` is incremented, so the two engine call
-/// sites cannot drift on how — or whether — a caught panic is recorded.
+/// Run one engine pass, or one reader of rxing's (`multi_reader`, change 9),
+/// under the panic boundary, tallying an isolated panic into `panics`.
+/// `None` = it panicked (already counted). This is the single place a caught
+/// panic is counted, so its call sites cannot drift on how — or whether — it
+/// is recorded.
 fn run_engine<T>(panics: &mut u8, engine: impl FnOnce() -> T) -> Option<T> {
     let outcome = run_isolated(engine);
     if outcome.is_none() {
         // a caught panic is isolated but counted — the ladder surfaces the
         // running tally as `PipelineTrace::engine_panics`.
-        *panics += 1;
+        *panics = panics.saturating_add(1);
     }
     outcome
 }
@@ -535,30 +558,31 @@ pub(crate) fn decode_narrowed(
     let _ = filter;
 
     #[cfg(feature = "engine-rxing")]
-    if let Some(pass) = rxing(&outcome)
-        && let Some((found, cut)) = run_engine(&mut outcome.panics, || {
+    if let Some(pass) = rxing(&outcome) {
+        // a reader that panics is caught inside the pass (`multi_reader`,
+        // change 9); what the pass itself does around them, here
+        let reach = multi_reader::Reach::new(ends);
+        let found = run_engine(&mut outcome.panics, || {
             #[cfg(test)]
             RXING_PASSES.with(|passes| {
                 if let Some(passes) = passes.borrow_mut().as_mut() {
                     passes.push(pass);
                 }
             });
-            let reach = multi_reader::Reach::new(ends);
-            let found = match pass {
+            match pass {
                 RxingPass::Whole(filter) => {
                     #[cfg(test)]
                     inject_probe_panic(filter);
-                    rxing_engine::decode(luma, filter, &reach)
+                    rxing_engine::decode(luma, filter, true, &reach)
                 }
                 RxingPass::WithoutExpanded(filter) => {
-                    rxing_engine::decode_without_expanded(luma, filter, &reach)
+                    rxing_engine::decode(luma, filter, false, &reach)
                 }
-            };
-            (found, reach.cut())
-        })
-    {
-        outcome.cut = cut;
-        outcome.detections.splice(0..0, found);
+            }
+        });
+        outcome.panics = outcome.panics.saturating_add(reach.panics());
+        outcome.cut = reach.cut();
+        outcome.detections.splice(0..0, found.unwrap_or_default());
     }
     #[cfg(not(feature = "engine-rxing"))]
     let _ = (rxing, ends);
@@ -596,9 +620,9 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// `decode_filtered(luma, FormatFilter::Only(symbology))`: a read one of
 /// them makes is accepted or none is. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, and rxing's pass
-/// ends at that read, or where `ends` ends it. A reader the build lacks, or one that does not read
-/// `symbology`, accepts nothing; a decoder panic is caught, counted, and a
-/// read not made.
+/// ends at that read, or where `ends` ends it. A reader the build lacks, or
+/// one that does not read `symbology`, accepts nothing; a decoder panic is
+/// caught, counted, and a read not made.
 pub(crate) fn probe(
     luma: &LumaImage,
     symbology: Symbology,
@@ -609,13 +633,16 @@ pub(crate) fn probe(
     let mut panics = 0u8;
     let answer = match reader {
         #[cfg(feature = "engine-rxing")]
-        EngineKind::Rxing => run_engine(&mut panics, || {
-            #[cfg(test)]
-            inject_probe_panic(FormatFilter::Only(symbology));
+        EngineKind::Rxing => {
             let reach = multi_reader::Reach::new(ends);
-            let accepted = rxing_engine::probe(luma, symbology, admits, &reach);
-            (accepted, reach.cut())
-        }),
+            let accepted = run_engine(&mut panics, || {
+                #[cfg(test)]
+                inject_probe_panic(FormatFilter::Only(symbology));
+                rxing_engine::probe(luma, symbology, admits, &reach)
+            });
+            panics = panics.saturating_add(reach.panics());
+            accepted.map(|accepted| (accepted, reach.cut()))
+        }
         // rqrr reads QR Code alone; a probe keeps no rescue candidate, so
         // none is oriented (`rqrr_engine::decode`)
         #[cfg(feature = "engine-rqrr")]
@@ -632,6 +659,38 @@ pub(crate) fn probe(
         accepted,
         panics,
         cut: cut && !accepted,
+    }
+}
+
+/// What the rows of `band` read as symbols of `symbology`, a linear one,
+/// beside a read that carries `raw`: from their end toward their start when
+/// `backward`, as light bars on a dark ground when `inverted`. A decoder
+/// panic is caught and added to `panics`, and the band reads nothing; so does
+/// every band in a build without rxing, whose linear readers are the
+/// scanner's only ones.
+pub(crate) fn rows_read(
+    band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    inverted: bool,
+    raw: &[u8],
+    panics: &mut u8,
+) -> SecondLines {
+    #[cfg(feature = "engine-rxing")]
+    {
+        let mut caught = 0u8;
+        let read = run_engine(&mut caught, || {
+            #[cfg(test)]
+            inject_probe_panic(FormatFilter::Only(symbology));
+            rxing_engine::rows_read(band, symbology, backward, inverted, raw)
+        });
+        *panics = panics.saturating_add(caught);
+        read.unwrap_or(SecondLines::Nothing)
+    }
+    #[cfg(not(feature = "engine-rxing"))]
+    {
+        let _ = (band, symbology, backward, inverted, raw, panics);
+        SecondLines::Nothing
     }
 }
 
@@ -981,6 +1040,50 @@ mod tests {
         let unmarked = decode_filtered(&symbol(false), FormatFilter::Only(Symbology::QrCode));
         assert!(!unmarked.detections.is_empty());
         assert!(unmarked.detections.iter().all(|d| !key.admits(d)));
+    }
+
+    /// The synthetic symbols `drawn`, each at its place, on a white page.
+    #[cfg(feature = "engine-rxing")]
+    fn page_of(drawn: &[(&str, usize, usize)], width: usize, height: usize) -> Vec<u8> {
+        let mut page = vec![255_u8; width * height];
+        for &(name, left, top) in drawn {
+            let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/symbology");
+            let symbol = image::open(format!("{folder}/{name}")).unwrap().to_luma8();
+            let side = usize::try_from(symbol.width()).unwrap();
+            for (y, row) in symbol.as_raw().chunks_exact(side).enumerate() {
+                page[(top + y) * width + left..][..side].copy_from_slice(row);
+            }
+        }
+        page
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_symbol_whose_reader_panics_hides_no_other_symbol() {
+        // the Telepen reader fails on every read: the EAN-13 above and the
+        // Data Matrix below, which the same pass reads, stay read
+        let (width, height) = (900, 700);
+        let page = page_of(
+            &[
+                ("ean13.png", 290, 20),
+                ("telepen.png", 60, 260),
+                ("datamatrix.png", 350, 450),
+            ],
+            width,
+            height,
+        );
+        let page = LumaImage::new(page, 900, 700);
+        let read = |outcome: &EngineOutcome| {
+            [Symbology::Ean13, Symbology::Telepen, Symbology::DataMatrix]
+                .map(|symbology| outcome.detections.iter().any(|d| d.symbology == symbology))
+        };
+        let whole = decode_filtered(&page, FormatFilter::All);
+        assert_eq!((read(&whole), whole.panics), ([true; 3], 0));
+        let broken = multi_reader::while_broken(rxing::BarcodeFormat::TELEPEN, || {
+            decode_filtered(&page, FormatFilter::All)
+        });
+        assert!(broken.panics > 0, "the reader failed");
+        assert_eq!(read(&broken), [true, false, true]);
     }
 
     #[test]

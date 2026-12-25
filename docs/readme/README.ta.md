@@ -24,7 +24,7 @@
 
 [![பதிப்பு](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT உரிமம்](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=)](../../LICENSING.md)
 
-[விரைவான தொடக்கம்](#விரைவான-தொடக்கம்) · [எடுத்துக்காட்டுகள்](#புகைப்படங்களில்-எடுத்துக்காட்டுகள்) · [நிறுவுதல்](#நிறுவுதல்) · [கேமரா](#கேமராவால்-ஸ்கேன்-செய்தல்) · [வடிவங்கள்](#படிக்கக்கூடிய-வடிவங்கள்) · [பிழைகள்](#பொதுவான-பிழைகள்) · [கேள்விகள்](#அடிக்கடி-கேட்கப்படும்-கேள்விகள்)
+[விரைவான தொடக்கம்](#விரைவான-தொடக்கம்) · [எடுத்துக்காட்டுகள்](#படங்களில்-எடுத்துக்காட்டுகள்) · [நிறுவுதல்](#நிறுவுதல்) · [கேமரா](#கேமராவால்-ஸ்கேன்-செய்தல்) · [வடிவங்கள்](#படிக்கக்கூடிய-வடிவங்கள்) · [பிழைகள்](#பொதுவான-பிழைகள்) · [கேள்விகள்](#அடிக்கடி-கேட்கப்படும்-கேள்விகள்)
 
 ## இது எதற்கு உதவும்
 
@@ -40,10 +40,10 @@
   <a href="../assets/scenes/ta/parcel.jpg"><img src="../assets/scenes/ta/parcel.jpg" alt="தேயிலையும் மசாலாப் பொருள்களும் சுற்றியுள்ள இளஞ்சிவப்புப் பார்சல். அதன் லேபிளில் வெளிர் பச்சைப் பின்னணியில் அடர் பச்சை QR குறியீடும் அதன் கீழே நீளமான பார்கோடும் உள்ளன" width="100%"></a>
 </p>
 
-தேயிலை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு புகைப்படத்தைப் படியுங்கள்:
+தேயிலை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு படத்தைப் படியுங்கள்:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-இங்கே [`jq`](https://jqlang.org) அறிக்கையிலிருந்து இரண்டு புலங்களைத் தேர்ந்தெடுக்கிறது. அது இல்லாமல் `qrscan parcel.jpg` முழு அறிக்கையையும் JSON வடிவில் எழுதும், புகைப்படத்தில் ஒவ்வொரு குறியீடும் எங்கே உள்ளது என்பதும் அதில் இருக்கும். `qrscan parcel.jpg --pretty` எளிதில் படிக்கக்கூடிய சுருக்கத்தைக் காட்டும்.
+இங்கே [`jq`](https://jqlang.org) அறிக்கையிலிருந்து இரண்டு புலங்களைத் தேர்ந்தெடுக்கிறது. அது இல்லாமல் `qrscan parcel.jpg` முழு அறிக்கையையும் JSON வடிவில் எழுதும், படத்தில் ஒவ்வொரு குறியீடும் எங்கே உள்ளது என்பதும் அதில் இருக்கும். `qrscan parcel.jpg --pretty` எளிதில் படிக்கக்கூடிய சுருக்கத்தைக் காட்டும்.
 
 எதையும் நிறுவாமல் முயன்று பார்க்க வேண்டுமா? இந்த [செயல்விளக்கப் பக்கம்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/) அதே இயந்திரத்தைக் கொண்டு உங்கள் படங்களை உலாவியிலேயே படிக்கும்.
 
-## புகைப்படங்களில் எடுத்துக்காட்டுகள்
+## படங்களில் எடுத்துக்காட்டுகள்
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-சந்தைப் புகைப்படத்தை நீங்களே படிக்க, `--budget-ms 0` மூலம் நேர வரம்பை நீக்குங்கள்:
+சந்தைப் படத்தை நீங்களே படிக்க, `--budget-ms 0` மூலம் நேர வரம்பை நீக்குங்கள்:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-எட்டு [சோதனைப் புகைப்படங்களும்](../assets/scenes/README.md) ஒவ்வொரு குறியீட்டின் சரியான உரையும் களஞ்சியத்தில் உள்ளன (ஆங்கிலத்தில்).
+எட்டு [மாதிரிப் படங்களும்](../assets/scenes/README.md) ஒவ்வொரு குறியீட்டின் சரியான உரையும் களஞ்சியத்தில் உள்ளன (ஆங்கிலத்தில்).
 
 ## நிறுவுதல்
 
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix, Termux ஆகியவற்றுக�
 ஒரு தொகுப்பு [Node.js க்கானது](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), மற்றொன்று [உலாவிக்கானது](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), அது WebAssembly அடிப்படையிலானது:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # உலாவி
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Node.js மூலம் பார்சல் புகைப்படத்தை இப்படிப் படிக்கலாம்:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Node.js மூலம் பார்சல் படத்தை இப்படிப் படிக்கலாம்:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 இணையப் பக்கத்தில் `file` என்பது பார்வையாளர் தேர்ந்தெடுக்கும் கோப்பு. அந்தக் கோப்பு அவரது உலாவியை விட்டு வெளியேறாது:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 இயந்திரமே [crates.io தளத்தில் உள்ள ஒரு நூலகம்](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker கொள்கலன்
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### மொபைல் செயலிகளும் பிற மொழிகளும்
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C#, .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -304,4 +330,4 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 திட்டத்தின் நிரல் [MIT உரிமத்தின்](../../LICENSE) கீழும், இயந்திரத்தைக் கொண்ட தொகுப்புகள் `MIT AND Apache-2.0` கீழும் வருகின்றன. உரிம உரைகளை வைத்திருக்கும் வரை, விலைக்கு விற்கும் பொருளில்கூட அவற்றைப் பயன்படுத்தலாம், மாற்றலாம், பகிரலாம். [உரிம வழிகாட்டி](../../LICENSING.md) (ஆங்கிலத்தில்) ஒவ்வொரு தொகுப்பையும் விளக்குகிறது.
 
-<sub>மொழிகள், கருவிகளின் பெயர்களும் லோகோக்களும் அவற்றின் உரிமையாளர்களுக்குச் சொந்தமானவை. இங்கே அவை எந்தக் கருவி என்பதை மட்டுமே காட்டுகின்றன, கூட்டாண்மையைக் குறிக்கவில்லை. புகைப்படங்களில் உள்ள பிராண்டுகள், நிகழ்ச்சி, விலைகள் ஆகியவை கற்பனையானவை.</sub>
+<sub>மொழிகள், கருவிகளின் பெயர்களும் லோகோக்களும் அவற்றின் உரிமையாளர்களுக்குச் சொந்தமானவை. இங்கே அவை எந்தக் கருவி என்பதை மட்டுமே காட்டுகின்றன, கூட்டாண்மையைக் குறிக்கவில்லை. படங்களில் உள்ள பிராண்டுகள், நிகழ்ச்சி, விலைகள் ஆகியவை கற்பனையானவை.</sub>

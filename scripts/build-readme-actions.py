@@ -38,6 +38,9 @@ BLOCK_IMAGES = {'integrations/obsidian/README.md'}
 # image runs in its own License section, so it gets no source-license section
 # (scripts/build-readme-licensing.py reads the READMEs only).
 LISTINGS = ('distribution/artifacthub/LISTING.md',)
+# The page JSR shows is distribution/jsr/PAGE.md, staged as README.md. JSR keeps the folded prompt and
+# drops <picture>, so its pictures and its badges are Markdown images.
+FOLDED_LISTINGS = ('distribution/jsr/PAGE.md',)
 # READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
 # advertising in a plugin and holds a README whose pictures are HTML; Antigravity's marketplace
 # shows its README before an install, beside its own buttons. These pages get no badges, no
@@ -60,10 +63,13 @@ SHOWN_ALONE = ('crates/', 'bindings/', 'integrations/', 'distribution/docker/', 
                'distribution/mcpb/', 'distribution/jsr/', 'distribution/npm/', 'distribution/wasmer/',
                'distribution/glama/', 'distribution/artifacthub/')
 NOT_THE_SCANNER = ('crates/qrcode-ai-gs1/',)
+# The check of the Dify Marketplace refuses a README.md that holds a Chinese or Japanese character, the name
+# of a language included: this page names those languages in English.
+NAMED_IN_ENGLISH = {'integrations/dify/README.md'}
 
 
 def languages_of(path):
-    return (language_line() if path.startswith(SHOWN_ALONE) and not path.startswith(NOT_THE_SCANNER)
+    return (language_line(path in NAMED_IN_ENGLISH) if path.startswith(SHOWN_ALONE) and not path.startswith(NOT_THE_SCANNER)
             and '/example' not in path else '')
 
 
@@ -125,6 +131,9 @@ def outputs():
         text = (ROOT / path).read_text()
         result[path] = insert_actions(text, action_block(prompt_of(path, text), markdown_only=True,
                                                          languages=languages_of(path)))
+    for path in FOLDED_LISTINGS:
+        text = (ROOT / path).read_text()
+        result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path)))
     for path in NOTEBOOKS:
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]

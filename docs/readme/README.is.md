@@ -24,7 +24,7 @@
 
 [![Útgáfa](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%C3%9Atg%C3%A1fa&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-leyfi](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Leyfi)](../../LICENSING.md)
 
-[Fyrstu skrefin](#fyrstu-skrefin) · [Dæmi](#dæmi-á-ljósmyndum) · [Uppsetning](#uppsetning) · [Myndavél](#að-skanna-með-myndavél) · [Snið](#studd-snið) · [Villur](#algengar-villur) · [Spurningar](#algengar-spurningar)
+[Fyrstu skrefin](#fyrstu-skrefin) · [Dæmi](#dæmi-á-myndum) · [Uppsetning](#uppsetning) · [Myndavél](#að-skanna-með-myndavél) · [Snið](#studd-snið) · [Villur](#algengar-villur) · [Spurningar](#algengar-spurningar)
 
 ## Til hvers er hann
 
@@ -43,7 +43,7 @@
 Á merkimiðanum á þessum bláberjapakka eru einn QR-kóði og eitt strikamerki. Settu upp `qrscan` með Homebrew á macOS eða Linux ([Windows og önnur kerfi](#skipanalína)) og lestu svo myndina:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/is/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -60,7 +60,7 @@ Hér velur [`jq`](https://jqlang.org) tvo reiti úr skýrslunni. Án þess skrif
 
 Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) les myndirnar þínar beint í vafranum með sömu vél.
 
-## Dæmi á ljósmyndum
+## Dæmi á myndum
 
 <table>
   <tr>
@@ -117,13 +117,17 @@ Einnig eru til pakkar fyrir Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. S
 Einn pakki er [fyrir Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) og annar [fyrir vafrann](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), sem byggir á WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # vafri
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Svona lestu myndina af pakkanum með Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Á vefsíðu er `file` skráin sem gesturinn velur. Skráin fer aldrei úr vafranum hans:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Vélin sjálf er [forritasafn á crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-gámur
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Farsímaforrit og önnur forritunarmál
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |

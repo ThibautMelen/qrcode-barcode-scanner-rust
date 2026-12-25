@@ -24,7 +24,7 @@
 
 [![Έκδοση](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%CE%88%CE%BA%CE%B4%CE%BF%CF%83%CE%B7&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Άδεια MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%CE%86%CE%B4%CE%B5%CE%B9%CE%B1)](../../LICENSING.md)
 
-[Γρήγορη αρχή](#γρήγορη-αρχή) · [Παραδείγματα](#παραδείγματα-σε-φωτογραφίες) · [Εγκατάσταση](#εγκατάσταση) · [Κάμερα](#σάρωση-με-την-κάμερα) · [Μορφές](#μορφές-που-διαβάζει) · [Σφάλματα](#συχνά-σφάλματα) · [Ερωτήσεις](#συχνές-ερωτήσεις)
+[Γρήγορη αρχή](#γρήγορη-αρχή) · [Παραδείγματα](#παραδείγματα-σε-εικόνες) · [Εγκατάσταση](#εγκατάσταση) · [Κάμερα](#σάρωση-με-την-κάμερα) · [Μορφές](#μορφές-που-διαβάζει) · [Σφάλματα](#συχνά-σφάλματα) · [Ερωτήσεις](#συχνές-ερωτήσεις)
 
 ## Πού χρησιμεύει
 
@@ -40,10 +40,10 @@
   <a href="../assets/scenes/el/parcel.jpg"><img src="../assets/scenes/el/parcel.jpg" alt="Βαθύ μπλε δέμα ανάμεσα σε μανταρίνια και αμύγδαλα. Στην ετικέτα του υπάρχει σκούρος καφέ κωδικός QR σε ανοιχτό πορτοκαλί φόντο και από κάτω ένα μακρύ barcode" width="100%"></a>
 </p>
 
-Η ετικέτα σε αυτό το δέμα με μανταρίνια έχει έναν κωδικό QR και ένα barcode. Εγκαταστήστε το `qrscan` με το Homebrew σε macOS ή Linux ([Windows και άλλα συστήματα](#γραμμή-εντολών)) και διαβάστε τη φωτογραφία:
+Η ετικέτα σε αυτό το δέμα με μανταρίνια έχει έναν κωδικό QR και ένα barcode. Εγκαταστήστε το `qrscan` με το Homebrew σε macOS ή Linux ([Windows και άλλα συστήματα](#γραμμή-εντολών)) και διαβάστε την εικόνα:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-Εδώ το [`jq`](https://jqlang.org) διαλέγει δύο πεδία της αναφοράς. Χωρίς αυτό, το `qrscan parcel.jpg` γράφει ολόκληρη την αναφορά σε JSON, με τη θέση κάθε κωδικού στη φωτογραφία, ενώ το `qrscan parcel.jpg --pretty` δείχνει μια σύνοψη που διαβάζεται εύκολα.
+Εδώ το [`jq`](https://jqlang.org) διαλέγει δύο πεδία της αναφοράς. Χωρίς αυτό, το `qrscan parcel.jpg` γράφει ολόκληρη την αναφορά σε JSON, με τη θέση κάθε κωδικού στην εικόνα, ενώ το `qrscan parcel.jpg --pretty` δείχνει μια σύνοψη που διαβάζεται εύκολα.
 
 Θέλετε να δοκιμάσετε χωρίς εγκατάσταση; Αυτή η [σελίδα επίδειξης](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/el/) διαβάζει τις εικόνες σας μέσα στο πρόγραμμα περιήγησης, με την ίδια μηχανή.
 
-## Παραδείγματα σε φωτογραφίες
+## Παραδείγματα σε εικόνες
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-Για να διαβάσετε κι εσείς τη φωτογραφία της αγοράς, αφαιρέστε το χρονικό όριο με το `--budget-ms 0`:
+Για να διαβάσετε κι εσείς την εικόνα της αγοράς, αφαιρέστε το χρονικό όριο με το `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Οι οκτώ [δοκιμαστικές φωτογραφίες](../assets/scenes/README.md) και το ακριβές κείμενο κάθε κωδικού βρίσκονται στο αποθετήριο (στα αγγλικά).
+Οι οκτώ [εικόνες παραδείγματος](../assets/scenes/README.md) και το ακριβές κείμενο κάθε κωδικού βρίσκονται στο αποθετήριο (στα αγγλικά).
 
 ## Εγκατάσταση
 
@@ -117,13 +117,17 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 Υπάρχει ένα πακέτο [για το Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) και άλλο ένα [για το πρόγραμμα περιήγησης](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), που βασίζεται στο WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # πρόγραμμα περιήγησης
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Έτσι διαβάζετε τη φωτογραφία του δέματος με το Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Έτσι διαβάζετε την εικόνα του δέματος με το Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Σε μια ιστοσελίδα, το `file` είναι το αρχείο που επιλέγει ο επισκέπτης. Το αρχείο δεν φεύγει από το πρόγραμμα περιήγησής του:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Η ίδια η μηχανή είναι μια [βιβλιοθήκη στο crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Κοντέινερ Docker
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Εφαρμογές για κινητά και άλλες γλώσσες
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# και .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Συχνές ερωτήσεις
 
-**Βλέπω τον κωδικό, γιατί δεν τον βρίσκει;**<br>Συνήθως ο κωδικός είναι πολύ μικρός, θολός, κομμένος ή τυπωμένος χωρίς λευκό περιθώριο. Βγάλτε ξανά τη φωτογραφία από πιο κοντά και ακριβώς από μπροστά, και δοκιμάστε με `--budget-ms 0`. Οκτώ αιτίες με φωτογραφίες: [γιατί ένα QR code δεν λειτουργεί](https://qrcode-ai-com.github.io/el/qr-code-den-leitourgei/).
+**Βλέπω τον κωδικό, γιατί δεν τον βρίσκει;**<br>Συνήθως ο κωδικός είναι πολύ μικρός, θολός, κομμένος ή τυπωμένος χωρίς λευκό περιθώριο. Βγάλτε ξανά τη φωτογραφία από πιο κοντά και ακριβώς από μπροστά, και δοκιμάστε με `--budget-ms 0`. Οκτώ αιτίες με εικόνες: [γιατί ένα QR code δεν λειτουργεί](https://qrcode-ai-com.github.io/el/qr-code-den-leitourgei/).
 
 **Μπορεί να διαβάσει πολλούς κωδικούς σε μία φωτογραφία;**<br>Ναι. Μία σάρωση ψάχνει όλες τις μορφές και επιστρέφει κάθε κωδικό με τη θέση του. Αν περιμένετε μόνο ορισμένες μορφές, δώστε τα ονόματά τους: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 Ο κώδικας του έργου διατίθεται με [άδεια MIT](../../LICENSE) και τα πακέτα που περιέχουν τη μηχανή με `MIT AND Apache-2.0`. Μπορείτε να τα χρησιμοποιείτε, να τα τροποποιείτε και να τα διανέμετε, ακόμη και σε προϊόν επί πληρωμή, αρκεί να κρατάτε τα κείμενα των αδειών. Ο [οδηγός αδειών](../../LICENSING.md) (στα αγγλικά) εξετάζει κάθε πακέτο.
 
-<sub>Τα ονόματα και τα λογότυπα των γλωσσών και των εργαλείων ανήκουν στους κατόχους τους. Εδώ δείχνουν μόνο το εργαλείο και δεν σημαίνουν συνεργασία. Οι μάρκες, η εκδήλωση και οι τιμές στις φωτογραφίες είναι φανταστικές.</sub>
+<sub>Τα ονόματα και τα λογότυπα των γλωσσών και των εργαλείων ανήκουν στους κατόχους τους. Εδώ δείχνουν μόνο το εργαλείο και δεν σημαίνουν συνεργασία. Οι μάρκες, η εκδήλωση και οι τιμές στις εικόνες είναι φανταστικές.</sub>

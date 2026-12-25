@@ -24,7 +24,7 @@
 
 [![संस्करण](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT लाइसेंस](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=)](../../LICENSING.md)
 
-[झटपट शुरुआत](#झटपट-शुरुआत) · [उदाहरण](#असली-तस्वीरों-पर-उदाहरण) · [इंस्टॉल करना](#इंस्टॉल-करना) · [कैमरा](#कैमरे-से-स्कैन-करना) · [फ़ॉर्मैट](#कौन-से-फ़ॉर्मैट-पढ़े-जाते-हैं) · [गड़बड़ियाँ](#आम-गड़बड़ियाँ) · [सवाल](#अक्सर-पूछे-जाने-वाले-सवाल)
+[झटपट शुरुआत](#झटपट-शुरुआत) · [उदाहरण](#तस्वीरों-पर-उदाहरण) · [इंस्टॉल करना](#इंस्टॉल-करना) · [कैमरा](#कैमरे-से-स्कैन-करना) · [फ़ॉर्मैट](#कौन-से-फ़ॉर्मैट-पढ़े-जाते-हैं) · [गड़बड़ियाँ](#आम-गड़बड़ियाँ) · [सवाल](#अक्सर-पूछे-जाने-वाले-सवाल)
 
 ## यह किस काम आता है
 
@@ -40,10 +40,10 @@
   <a href="../assets/scenes/hi/parcel.jpg"><img src="../assets/scenes/hi/parcel.jpg" alt="चाय और मसालों के बीच रखा गुलाबी पार्सल। लेबल पर हल्की बैंगनी पृष्ठभूमि पर गहरे बैंगनी रंग का QR कोड है और उसके नीचे एक लंबा बारकोड" width="100%"></a>
 </p>
 
-चाय और मसालों वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर फ़ोटो पढ़िए:
+चाय और मसालों वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर तस्वीर पढ़िए:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-यहाँ [`jq`](https://jqlang.org) रिपोर्ट से दो फ़ील्ड चुनता है। इसके बिना `qrscan parcel.jpg` पूरी रिपोर्ट JSON में लिखता है, जिसमें फ़ोटो में हर कोड की जगह भी होती है, और `qrscan parcel.jpg --pretty` आसानी से पढ़ा जाने वाला सारांश दिखाता है।
+यहाँ [`jq`](https://jqlang.org) रिपोर्ट से दो फ़ील्ड चुनता है। इसके बिना `qrscan parcel.jpg` पूरी रिपोर्ट JSON में लिखता है, जिसमें तस्वीर में हर कोड की जगह भी होती है, और `qrscan parcel.jpg --pretty` आसानी से पढ़ा जाने वाला सारांश दिखाता है।
 
 बिना कुछ इंस्टॉल किए आज़माना चाहते हैं? यह [डेमो पेज](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hi/) आपकी तस्वीरें ब्राउज़र में ही इसी इंजन से पढ़ता है।
 
-## असली तस्वीरों पर उदाहरण
+## तस्वीरों पर उदाहरण
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-बाज़ार वाली फ़ोटो खुद पढ़ने के लिए `--budget-ms 0` से समय की सीमा हटा दीजिए:
+बाज़ार वाली तस्वीर खुद पढ़ने के लिए `--budget-ms 0` से समय की सीमा हटा दीजिए:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hi/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-आठों [टेस्ट फ़ोटो](../assets/scenes/README.md) और हर कोड का सही टेक्स्ट रिपॉज़िटरी में हैं (अंग्रेज़ी में)।
+आठों [नमूना तस्वीरें](../assets/scenes/README.md) और हर कोड का सही टेक्स्ट रिपॉज़िटरी में हैं (अंग्रेज़ी में)।
 
 ## इंस्टॉल करना
 
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix और Termux के लिए भी �
 एक पैकेज [Node.js के लिए](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) है और दूसरा [ब्राउज़र के लिए](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), जो WebAssembly पर चलता है:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # ब्राउज़र
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Node.js में पार्सल की फ़ोटो ऐसे पढ़िए:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Node.js में पार्सल की तस्वीर ऐसे पढ़िए:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 वेब पेज पर `file` वह फ़ाइल है जिसे विज़िटर चुनता है। यह फ़ाइल उसके ब्राउज़र से बाहर नहीं जाती:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 इंजन खुद [crates.io पर एक लाइब्रेरी](https://crates.io/crates/qrcode-barcode-scanner) है:
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker कंटेनर
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### मोबाइल ऐप और दूसरी भाषाएँ
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# और .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## अक्सर पूछे जाने वाले सवाल
 
-**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। फ़ोटो के साथ आठ वजहें: [क्यूआर कोड स्कैन क्यों नहीं होता](https://qrcode-ai-com.github.io/hi/qr-code-not-scanning/)।
+**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। तस्वीरों के साथ आठ वजहें: [क्यूआर कोड स्कैन क्यों नहीं होता](https://qrcode-ai-com.github.io/hi/qr-code-not-scanning/)।
 
 **क्या एक फ़ोटो से कई कोड पढ़े जा सकते हैं?**<br>हाँ। एक स्कैन सभी फ़ॉर्मैट खोजता है और हर कोड उसकी जगह के साथ देता है। अगर आपको कुछ ही फ़ॉर्मैट चाहिए, तो उनके नाम दीजिए: `--formats ean13,code128`।
 

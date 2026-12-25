@@ -24,7 +24,7 @@ Scan barcode dan QR code langsung di komputer atau di dalam program Anda sendiri
 
 [![Versi](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versi&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Lisensi MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisensi)](../../LICENSING.md)
 
-[Mulai cepat](#mulai-cepat) · [Contoh foto](#contoh-pada-foto) · [Instalasi](#instalasi) · [Kamera](#scan-dengan-kamera) · [Format](#format-yang-didukung) · [Kesalahan](#kesalahan-umum) · [Pertanyaan](#pertanyaan-umum)
+[Mulai cepat](#mulai-cepat) · [Contoh gambar](#contoh-pada-gambar) · [Instalasi](#instalasi) · [Kamera](#scan-dengan-kamera) · [Format](#format-yang-didukung) · [Kesalahan](#kesalahan-umum) · [Pertanyaan](#pertanyaan-umum)
 
 ## Kegunaannya
 
@@ -40,10 +40,10 @@ Scan barcode dan QR code langsung di komputer atau di dalam program Anda sendiri
   <a href="../assets/scenes/id/parcel.jpg"><img src="../assets/scenes/id/parcel.jpg" alt="Paket warna toska di antara rambutan dan manggis. Labelnya memuat kode QR merah tua di atas latar merah muda dan, di bawahnya, sebuah barcode panjang" width="100%"></a>
 </p>
 
-Label pada paket rambutan dan manggis ini memuat satu kode QR dan satu barcode. Pasang `qrscan` dengan Homebrew di macOS atau Linux ([Windows dan sistem lain](#baris-perintah)), lalu baca fotonya:
+Label pada paket rambutan dan manggis ini memuat satu kode QR dan satu barcode. Pasang `qrscan` dengan Homebrew di macOS atau Linux ([Windows dan sistem lain](#baris-perintah)), lalu baca gambarnya:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Sekali scan, kedua kode langsung terbaca: tautan dari kode QR dan kode barang da
 ["code128","STOCK-4827"]
 ```
 
-Di sini [`jq`](https://jqlang.org) mengambil dua bagian dari laporan. Tanpa `jq`, `qrscan parcel.jpg` menulis seluruh laporan dalam format JSON, lengkap dengan posisi setiap kode di foto. Untuk ringkasan yang mudah dibaca, pakai `qrscan parcel.jpg --pretty`.
+Di sini [`jq`](https://jqlang.org) mengambil dua bagian dari laporan. Tanpa `jq`, `qrscan parcel.jpg` menulis seluruh laporan dalam format JSON, lengkap dengan posisi setiap kode di gambar. Untuk ringkasan yang mudah dibaca, pakai `qrscan parcel.jpg --pretty`.
 
 Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/id/) ini membaca gambar Anda di browser dengan mesin yang sama.
 
-## Contoh pada foto
+## Contoh pada gambar
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.githu
   </tr>
 </table>
 
-Untuk membaca sendiri foto pasar itu, hapus batas waktu dengan `--budget-ms 0`:
+Untuk membaca sendiri gambar pasar itu, hapus batas waktu dengan `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Kedelapan [foto uji](../assets/scenes/README.md) dan teks persis dari setiap kodenya tersedia di repositori (dalam bahasa Inggris).
+Kedelapan [gambar contoh](../assets/scenes/README.md) dan teks persis dari setiap kodenya tersedia di repositori (dalam bahasa Inggris).
 
 ## Instalasi
 
@@ -117,13 +117,17 @@ Paket untuk Debian, Ubuntu, Fedora, Arch Linux, Nix, dan Termux juga ada. [Halam
 Ada satu paket [untuk Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) dan satu lagi [untuk browser](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), yang berjalan dengan WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # browser
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Membaca foto paket tadi dengan Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Membaca gambar paket tadi dengan Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Di halaman web, `file` adalah berkas yang dipilih pengunjung. Berkas itu tidak keluar dari browsernya:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Mesin pemindainya sendiri adalah [pustaka di crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Kontainer Docker
@@ -180,7 +206,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Aplikasi seluler dan bahasa lain
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Kode Aztec yang tidak berada di tengah gambar, atau Aztec dan PDF417 yang sangat
 
 ## Pertanyaan umum
 
-**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Delapan penyebab dengan foto: [kenapa barcode dan QR code tidak bisa di-scan](https://qrcode-ai-com.github.io/id/barcode-tidak-bisa-di-scan/).
+**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Delapan penyebab dengan gambar: [kenapa barcode dan QR code tidak bisa di-scan](https://qrcode-ai-com.github.io/id/barcode-tidak-bisa-di-scan/).
 
 **Bisakah membaca beberapa kode dalam satu foto?**<br>Bisa. Satu kali scan mencari semua format dan memberikan setiap kode beserta posisinya. Jika Anda hanya memerlukan format tertentu, sebutkan namanya: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Ada kode yang tidak mau terbaca? Buka [issue](https://github.com/qrcode-ai-com/q
 
 Kode sumber proyek ini memakai [lisensi MIT](../../LICENSE), sedangkan paket yang memuat mesinnya memakai `MIT AND Apache-2.0`. Anda boleh memakai, mengubah, dan menyebarkannya lagi, termasuk dalam produk berbayar, selama teks lisensinya disertakan. [Panduan lisensi](../../LICENSING.md) (dalam bahasa Inggris) menjelaskan setiap paket.
 
-<sub>Nama dan logo bahasa pemrograman serta alat adalah milik pemiliknya masing-masing. Semuanya hanya menunjuk alat yang dimaksud dan tidak berarti ada kemitraan. Merek, acara, dan harga di foto adalah rekaan.</sub>
+<sub>Nama dan logo bahasa pemrograman serta alat adalah milik pemiliknya masing-masing. Semuanya hanya menunjuk alat yang dimaksud dan tidak berarti ada kemitraan. Merek, acara, dan harga di gambar adalah rekaan.</sub>

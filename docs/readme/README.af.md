@@ -24,7 +24,7 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
 
 [![Weergawe](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Weergawe&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisensie](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisensie)](../../LICENSING.md)
 
-[Vinnige begin](#vinnige-begin) · [Voorbeelde](#voorbeelde-op-fotos) · [Installering](#installering) · [Kamera](#skandeer-met-die-kamera) · [Formate](#formate-wat-gelees-word) · [Foute](#algemene-foute) · [Vrae](#vrae-wat-dikwels-gevra-word)
+[Vinnige begin](#vinnige-begin) · [Voorbeelde](#voorbeelde-op-prente) · [Installering](#installering) · [Kamera](#skandeer-met-die-kamera) · [Formate](#formate-wat-gelees-word) · [Foute](#algemene-foute) · [Vrae](#vrae-wat-dikwels-gevra-word)
 
 ## Waarvoor dit goed is
 
@@ -40,10 +40,10 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
   <a href="../assets/scenes/af/parcel.jpg"><img src="../assets/scenes/af/parcel.jpg" alt="'n Donkerblou pakkie tussen nartjies en amandels. Op die etiket is daar 'n donkerrooi QR-kode op 'n ligte perskekleurige agtergrond, met 'n lang strepieskode daaronder" width="100%"></a>
 </p>
 
-Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die foto:
+Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die prent:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ Een skandering gee albei kodes: die skakel uit die QR-kode en die artikelkode ui
 ["code128","STOCK-4827"]
 ```
 
-Hier kies [`jq`](https://jqlang.org) twee velde uit die verslag. Daarsonder skryf `qrscan parcel.jpg` die hele verslag as JSON, met die plek van elke kode op die foto, en `qrscan parcel.jpg --pretty` wys 'n opsomming wat maklik lees.
+Hier kies [`jq`](https://jqlang.org) twee velde uit die verslag. Daarsonder skryf `qrscan parcel.jpg` die hele verslag as JSON, met die plek van elke kode op die prent, en `qrscan parcel.jpg --pretty` wys 'n opsomming wat maklik lees.
 
 Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/) lees jou beelde reg in die blaaier, met dieselfde enjin.
 
-## Voorbeelde op foto's
+## Voorbeelde op prente
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qr
   </tr>
 </table>
 
-Om die markfoto self te lees, verwyder die tydgrens met `--budget-ms 0`:
+Om die markprent self te lees, verwyder die tydgrens met `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Die agt [toetsfoto's](../assets/scenes/README.md) en die presiese teks van elke kode is in die bewaarplek (in Engels).
+Die agt [voorbeeldprente](../assets/scenes/README.md) en die presiese teks van elke kode is in die bewaarplek (in Engels).
 
 ## Installering
 
@@ -117,13 +117,17 @@ Daar is ook pakkette vir Debian, Ubuntu, Fedora, Arch Linux, Nix en Termux. Die 
 Daar is een pakket [vir Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) en nog een [vir die blaaier](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), wat op WebAssembly gebou is:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # blaaier
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-So lees jy die foto van die pakkie met Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+So lees jy die prent van die pakkie met Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Op 'n webblad is `file` die lêer wat die besoeker kies. Die lêer verlaat nooit sy blaaier nie:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Die enjin self is 'n [biblioteek op crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-houer
@@ -180,7 +206,7 @@ Die [openbare Docker-beeld](https://github.com/qrcode-ai-com/qrcode-barcode-scan
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobiele toepassings en ander tale
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -276,7 +302,7 @@ Die metings volg die beginsels van die standaard ISO 15415 en vervang nie 'n ser
 
 ## Vrae wat dikwels gevra word
 
-**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Agt oorsake met foto's: [hoekom 'n QR-kode nie werk nie](https://qrcode-ai-com.github.io/af/qr-kode-werk-nie/).
+**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Agt oorsake met prente: [hoekom 'n QR-kode nie werk nie](https://qrcode-ai-com.github.io/af/qr-kode-werk-nie/).
 
 **Kan dit verskeie kodes op een foto lees?**<br>Ja. Een skandering soek na al die formate en gee elke kode met sy plek terug. As jy net sekere formate verwag, noem hulle: `--formats ean13,code128`.
 
@@ -304,4 +330,4 @@ Het jy 'n kode wat nie gelees kan word nie? Maak 'n [kwessie](https://github.com
 
 Die projek se kode val onder die [MIT-lisensie](../../LICENSE), en die pakkette wat die enjin bevat onder `MIT AND Apache-2.0`. Jy mag hulle gebruik, verander en versprei, ook in 'n produk waarvoor mense betaal, solank jy die lisensietekste behou. Die [lisensiegids](../../LICENSING.md) (in Engels) behandel elke pakket.
 
-<sub>Die name en logo's van tale en gereedskap behoort aan hul eienaars. Hier dui hulle net aan watter gereedskap bedoel word en beteken nie dat daar 'n vennootskap is nie. Die handelsmerke, die geleentheid en die pryse op die foto's is versin.</sub>
+<sub>Die name en logo's van tale en gereedskap behoort aan hul eienaars. Hier dui hulle net aan watter gereedskap bedoel word en beteken nie dat daar 'n vennootskap is nie. Die handelsmerke, die geleentheid en die pryse op die prente is versin.</sub>

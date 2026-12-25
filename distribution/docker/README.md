@@ -18,13 +18,13 @@ It works on Linux AMD64 and ARM64, and in Docker Desktop on macOS and Windows. T
 ```sh
 curl -fsSL -o market.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg |
   jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
-The photograph shows a market table with five codes on its labels. All five come back:
+The picture shows a market table with five codes on its labels. All five come back:
 
 ```text
 qr_code https://qrcode-ai.com
@@ -37,7 +37,7 @@ code128 48120612
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
@@ -110,14 +110,14 @@ The program needs only a C library, glibc 2.28 or later, which Debian 12 and Ubu
 
 ```dockerfile
 FROM debian:12-slim
-COPY --from=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /usr/local/bin/qrscan /usr/local/bin/qrscan
+COPY --from=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /usr/local/bin/qrscan /usr/local/bin/qrscan
 ```
 
-On Alpine, which has another C library, use the `musl` archive of the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1).
+On Alpine, which has another C library, use the `musl` archive of the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2).
 
 ## Fix a common error
 
-- **`manifest unknown`**: there is no `latest` tag. Name a version, as in `:0.14.1`.
+- **`manifest unknown`**: there is no `latest` tag. Name a version, as in `:0.14.2`.
 - **`cannot read /input/photo.jpg: No such file or directory`**: the folder you mounted does not hold that file, or the path is the one of your machine. Inside the container it starts with `/input/`.
 - **`Permission denied`**: the image runs as user 65532, not as you. Make the picture readable with `chmod a+r photo.jpg`, or add `--user "$(id -u):$(id -g)"`.
 - **`exec: "sh": executable file not found`**: the image has no shell, on purpose. Loops and pipes run on your machine.
@@ -125,7 +125,7 @@ On Alpine, which has another C library, use the `musl` archive of the [release](
 
 ## Check what you run
 
-To get the same bytes on every pull, use the digest of the [0.14.1 guide](v0.14.1/README.md#run-the-public-image). That page also says how the image is built, tested on both architectures and scanned for known vulnerabilities. The licenses, the notices and the source archive are inside the image, in `/usr/share/doc/qrscan/`.
+To get the same bytes on every pull, use the digest of the [0.14.2 guide](v0.14.2/README.md#run-the-public-image). That page also says how the image is built, tested on both architectures and scanned for known vulnerabilities. The licenses, the notices and the source archive are inside the image, in `/usr/share/doc/qrscan/`.
 
 ## Learn more
 
@@ -139,7 +139,7 @@ A question or a picture that does not read: [open an issue](https://github.com/q
 
 ## The first recipe, for 0.10.0
 
-The `Dockerfile`, `verify.py` and `publish.py` of this folder made the 0.10.0 image and are kept as its record. Each later version has a folder of its own, from [v0.11](v0.11/README.md) to [v0.14.1](v0.14.1/README.md).
+The `Dockerfile`, `verify.py` and `publish.py` of this folder made the 0.10.0 image and are kept as its record. Each later version has a folder of its own, from [v0.11](v0.11/README.md) to [v0.14.2](v0.14.2/README.md).
 
 ```sh
 docker build -f distribution/docker/Dockerfile -t qrscan:0.10.0 .

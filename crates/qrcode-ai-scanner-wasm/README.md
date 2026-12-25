@@ -17,20 +17,22 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 
 ## Scan an image
 
+With `<input type="file">` in the page:
+
 ```js
 import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
-const scanner = await loadScanner();
+document.querySelector('input[type=file]').addEventListener('change', async ({ target }) => {
+  const scanner = await loadScanner(); // downloads the module once
+  const report = scanner.scan(await target.files[0].arrayBuffer(), { budgetMs: 0 });
 
-// file comes from <input type="file"> or from a drop
-const report = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
-
-for (const { symbology, content } of report.detections) {
-  console.log(symbology, content.text);
-}
+  for (const { symbology, content } of report.detections) {
+    console.log(symbology, content.text);
+  }
+});
 ```
 
-Choose [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
+Choose [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
 console shows five codes in five formats, from one scan:
 
 ```text
@@ -45,7 +47,7 @@ code128 48120612
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
@@ -91,18 +93,27 @@ This is a whole page. Save it as `index.html`, serve the folder with any web ser
 `npx serve` or `python3 -m http.server`, and choose an image:
 
 ```html
-<input type="file" id="image" accept="image/*">
+<input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif">
 <pre id="codes"></pre>
 
 <script type="module">
-  import { loadScanner } from 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/auto.js';
+  const image = document.querySelector('#image');
+  const codes = document.querySelector('#codes');
 
-  const scanner = await loadScanner();
-  document.querySelector('#image').addEventListener('change', async ({ target }) => {
-    const report = scanner.scan(await target.files[0].arrayBuffer(), { budgetMs: 0 });
-    document.querySelector('#codes').textContent = report.detections
-      .map(({ symbology, content }) => `${symbology} ${content.text}`)
-      .join('\n') || 'No code found';
+  image.addEventListener('change', async () => {
+    const [file] = image.files;
+    if (!file) return;
+    codes.textContent = 'Reading the image';
+    try {
+      const { loadScanner } = await import('https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/auto.js');
+      const scanner = await loadScanner(); // downloads the module once
+      const report = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
+      codes.textContent = report.detections
+        .map(({ symbology, content }) => `${symbology} ${content.text}`)
+        .join('\n') || 'No code found';
+    } catch (error) {
+      codes.textContent = error.message; // not an image, or the scanner did not load
+    }
   });
 </script>
 ```
@@ -113,13 +124,13 @@ the full version in the address: without it, a CDN can answer with the script of
 the `.wasm` file of another, which may not load together. Keep `type="module"` too: the package
 holds ES modules only, so a classic `<script src="…">` tag stops with a syntax error.
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `scan` throws no error: `detections` is empty, and `isFinal` says
+This picture has nothing to read. `scan` throws no error: `detections` is empty, and `isFinal` says
 whether the search was finished.
 
 ```js
@@ -179,15 +190,19 @@ Run the scanner in a module worker, with the same import:
 import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
 self.onmessage = async ({ data }) => {
-  const scanner = await loadScanner(); // loads once, then returns the same scanner
-  self.postMessage(scanner.scan(data));
+  try {
+    const scanner = await loadScanner(); // loads once, then returns the same scanner
+    self.postMessage({ report: scanner.scan(data) });
+  } catch (error) {
+    self.postMessage({ error: error.message }); // not an image, or the scanner did not load
+  }
 };
 ```
 
 ```js
 // page.js
 const worker = new Worker(new URL('./scan.worker.js', import.meta.url), { type: 'module' });
-worker.onmessage = ({ data: report }) => showCodes(report.detections);
+worker.onmessage = ({ data }) => (data.error ? showMessage(data.error) : showCodes(data.report.detections));
 input.onchange = async () => worker.postMessage(await input.files[0].arrayBuffer());
 ```
 
@@ -271,7 +286,7 @@ worker's messages, a strict Content Security Policy and server rendering. There 
 
 ## What it returns
 
-One entry of `detections`, from the market photo and shortened:
+One entry of `detections`, from the market picture and shortened:
 
 ```json
 {
@@ -359,17 +374,26 @@ import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
 export function CodeReader() {
   const [codes, setCodes] = useState([]);
+  const [message, setMessage] = useState('');
 
   async function read(event) {
     const [file] = event.target.files;
     if (!file) return;
-    const scanner = await loadScanner(); // downloads the module once
-    setCodes(scanner.scan(await file.arrayBuffer(), { budgetMs: 0 }).detections);
+    try {
+      const scanner = await loadScanner(); // downloads the module once
+      const { detections } = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
+      setCodes(detections);
+      setMessage(detections.length > 0 ? '' : 'No code in this image');
+    } catch (error) {
+      setCodes([]);
+      setMessage(error.message); // not an image, or the scanner did not load
+    }
   }
 
   return (
     <>
-      <input type="file" accept="image/*" onChange={read} />
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={read} />
+      <p role="status">{message}</p>
       <ul>
         {codes.map(({ symbology, content }) => (
           <li key={symbology + content.raw}>{symbology}: {content.text}</li>
@@ -383,7 +407,7 @@ export function CodeReader() {
 In Vue or Svelte, do the same: call `loadScanner()` in the handler, not at the top of the component.
 
 **How do I read a HEIC photo, an AVIF file or an SVG?** Let the browser decode it, then pass the
-pixels. This works for every format that the browser itself can show; HEIC is one of them in Safari:
+pixels. Write `accept="image/*"` in the page, so that the visitor can choose such a file. This works for every format that the browser itself can show; HEIC is one of them in Safari:
 
 ```js
 async function scanWithCanvas(scanner, file) {

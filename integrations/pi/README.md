@@ -81,7 +81,7 @@ How do I make the Pi coding agent read the QR codes and barcodes in a picture? T
 
 ## Three things to ask
 
-**Read every code of a photo.** Save [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the project and ask:
+**Read every code of a picture.** Save [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the project and ask:
 
 > Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
 
@@ -174,7 +174,7 @@ pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
 
 ## Licensing
 
-This package is under the MIT License. It installs the MCP server `@qrcode-ai-com/qrcode-barcode-scanner-mcp` 0.4.1 under MIT, and through it the engine `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
+This package is under the MIT License. It installs the MCP server `@qrcode-ai-com/qrcode-barcode-scanner-mcp` 0.4.2 under MIT, and through it the engine `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

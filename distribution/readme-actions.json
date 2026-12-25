@@ -2,10 +2,10 @@
   "schema": "qrscan-readme-actions/1",
   "mcpLaunch": {
     "command": "npx",
-    "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1"]
+    "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2"]
   },
-  "publication": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1",
-  "reviewedOn": "2026-12-23",
+  "publication": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2",
+  "reviewedOn": "2026-12-25",
   "installDocumentation": [
     "https://prod.cursor.com/docs/mcp/install-links",
     "https://code.visualstudio.com/api/extension-guides/ai/mcp"
@@ -167,6 +167,13 @@
     "distribution/http/README.md": {
       "ask": "How do I host this scan service myself and send it an image over HTTP?"
     },
+    "distribution/jsr/PAGE.md": {
+      "ask": "How do I read QR codes and barcodes from an image in Deno or in a web page with the JSR package?",
+      "pages": [
+        "https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/jsr/README.md"
+      ]
+    },
     "distribution/jsr/README.md": {
       "ask": "How do I use the browser scanner from JSR in Deno or in a web page?"
     },
@@ -217,7 +224,7 @@
       "ask": "How do I use these sample images to check a QR code and a barcode in a Canva design?"
     },
     "docs/assets/scenes/README.md": {
-      "ask": "Which of these sample photographs should I scan first, and what text should each code give?"
+      "ask": "Which of these sample pictures should I scan first, and what text should each code give?"
     },
     "examples/README.md": {
       "ask": "Which of these examples fits my project, and how do I run it?"

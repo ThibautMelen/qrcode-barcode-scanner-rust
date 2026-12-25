@@ -24,7 +24,7 @@ Denne strekkodeleseren har åpen kildekode, leser også QR-koder og kjører på 
 
 [![Versjon](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versjon&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisens](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisens)](../../LICENSING.md)
 
-[Kom i gang](#kom-i-gang) · [Eksempler](#eksempler-på-foto) · [Installasjon](#installasjon) · [Kamera](#skanning-med-kamera) · [Formater](#formater-som-støttes) · [Feil](#vanlige-feil) · [Spørsmål](#vanlige-spørsmål)
+[Kom i gang](#kom-i-gang) · [Eksempler](#eksempler-på-bilder) · [Installasjon](#installasjon) · [Kamera](#skanning-med-kamera) · [Formater](#formater-som-støttes) · [Feil](#vanlige-feil) · [Spørsmål](#vanlige-spørsmål)
 
 ## Dette kan du bruke den til
 
@@ -40,10 +40,10 @@ Denne strekkodeleseren har åpen kildekode, leser også QR-koder og kjører på 
   <a href="../assets/scenes/nb/parcel.jpg"><img src="../assets/scenes/nb/parcel.jpg" alt="En mosegrønn pakke mellom blåbær og tyttebær. På etiketten er det en mørkeblå QR-kode på lyseblå bakgrunn og en lang strekkode under" width="100%"></a>
 </p>
 
-Etiketten på denne pakken med bær har én QR-kode og én strekkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og les så fotoet:
+Etiketten på denne pakken med bær har én QR-kode og én strekkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og les så bildet:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/nb/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-Her henter [`jq`](https://jqlang.org) to felter ut av rapporten. Uten den skriver `qrscan parcel.jpg` hele rapporten som JSON, med plasseringen til hver kode i fotoet, og `qrscan parcel.jpg --pretty` viser et lettlest sammendrag.
+Her henter [`jq`](https://jqlang.org) to felter ut av rapporten. Uten den skriver `qrscan parcel.jpg` hele rapporten som JSON, med plasseringen til hver kode i bildet, og `qrscan parcel.jpg --pretty` viser et lettlest sammendrag.
 
 Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nb/) leser bildene dine rett i nettleseren med den samme motoren.
 
-## Eksempler på foto
+## Eksempler på bilder
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.gi
   </tr>
 </table>
 
-Vil du lese markedsfotoet selv, fjerner du tidsgrensen med `--budget-ms 0`:
+Vil du lese markedsbildet selv, fjerner du tidsgrensen med `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/nb/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-De åtte [testfotoene](../assets/scenes/README.md) og den nøyaktige teksten i hver kode ligger i kodelageret (på engelsk).
+De åtte [eksempelbildene](../assets/scenes/README.md) og den nøyaktige teksten i hver kode ligger i kodelageret (på engelsk).
 
 ## Installasjon
 
@@ -117,13 +117,17 @@ Det finnes også pakker for Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. K
 Det er én pakke [for Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) og én [for nettleseren](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), som bygger på WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # nettleser
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Slik leser du fotoet av pakken med Node.js:
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+Slik leser du bildet av pakken med Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 På en nettside er `file` filen den besøkende velger. Filen forlater aldri nettleseren til vedkommende:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Selve motoren er et [bibliotek på crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-container
@@ -180,7 +206,7 @@ Det [offentlige imaget](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Mobilapper og andre språk
@@ -189,7 +215,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS og macOS, i Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS og macOS, i Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -304,4 +330,4 @@ Har du en kode som ikke lar seg lese? Opprett en [sak](https://github.com/qrcode
 
 Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren, har `MIT AND Apache-2.0`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
 
-<sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i fotoene er oppdiktet.</sub>
+<sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i bildene er oppdiktet.</sub>

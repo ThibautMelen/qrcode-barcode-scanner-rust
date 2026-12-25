@@ -1,11 +1,12 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
-is public. Build 0.1.3, on engine 0.14.1, is public since 23 December 2026: Apify builds it
-from this folder on `main`, under the tag `latest`.
+is public. Build 0.1.4, on engine 0.14.2, is public since 25 December 2026: Apify builds it
+from this folder on `main`. A new build is public only once it carries the tag `latest`, which
+is added on the page of the build.
 Apify marked it as listed on 22 December 2026 (`isListed` in its
 [public record](https://api.apify.com/v2/acts/qrcode-ai-com~qrcode-barcode-scanner)).
-On 23 December the Store's search still did not return it: search is a separate check.
+On 25 December the Store's search still did not return it: search is a separate check.
 
 ## What is ready
 
@@ -15,7 +16,7 @@ On 23 December the Store's search still did not return it: search is a separate 
 - [STORE.md](STORE.md) follows Apify's README guidance: H2 and H3 headings only (the Store uses
   the title as H1), more than 300 words, and the sections it lists: what the Actor does, how to use
   it, its cost, input and output examples, and a FAQ. Two animations show the scan and
-  the input-to-output workflow. Both test photos use the same pinned asset revision.
+  the input-to-output workflow. Both test pictures use the same pinned asset revision.
   The README links to eleven QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
   0.14.2, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and

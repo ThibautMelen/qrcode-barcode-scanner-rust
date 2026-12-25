@@ -4,13 +4,15 @@
 
 Read QR codes and barcodes from an image in C#. Give the scanner the bytes of a file and get the text and the format of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the package. It runs in your process, with no command to install and no network call.
 
+Add it to your project. For a new one, run `dotnet new console` in an empty folder first:
+
 ```sh
 dotnet add package QRCodeAI.QRCodeBarcodeScanner
 ```
 
 ## Scan an image
 
-Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
@@ -38,7 +40,8 @@ qr_code "https://qrc-ai.com/76xMa"
 code128 "STOCK-4827"
 ```
 
-An image without a code is not an error: `report.Found` is `false` and nothing is thrown.
+An image without a code is not an error: `report.Found` is `false`, nothing is thrown, and this program prints nothing.
+`JsonSerializer` writes accents as escapes such as `\u00e9`; `detection.Text` holds the text as it is.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -68,11 +71,11 @@ How do I read QR codes and barcodes from an image in C#, and which platforms doe
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Read five codes in one photo
+## Read five codes in one picture
 
-[![A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md)
+[![A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md)
 
-One call reads every code of a picture, whatever their formats. Download the photo under the name the program reads, and
+One call reads every code of a picture, whatever their formats. Download the picture under the name the program reads, and
 run it again:
 
 ```sh
@@ -88,11 +91,11 @@ ean13 "2400612002405"
 code128 "48120612"
 ```
 
-## When the photo holds no code
+## When the picture holds no code
 
 ![A flat white and a croissant on a sunny cafe table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
 
-This photo has nothing to read, and nothing is thrown. `Complete` tells a finished search from one that the time limit cut:
+This picture has nothing to read, and nothing is thrown. `Complete` tells a finished search from one that the time limit cut:
 
 ```csharp
 var answer = report switch
@@ -177,9 +180,13 @@ The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bl
 
 ## Questions
 
-**How do I scan a bitmap from SkiaSharp in C#?** Copy it to RGBA and pass its pixels, without saving a file:
+**How do I scan a bitmap from SkiaSharp in C#?** After `dotnet add package SkiaSharp`, copy it to RGBA and pass its pixels, without saving a file. On Linux, add
+`SkiaSharp.NativeAssets.Linux.NoDependencies` too:
 
 ```csharp
+using QRCodeAI.QRCodeBarcodeScanner;
+using SkiaSharp;
+
 using var photo = SKBitmap.Decode("label.jpg");
 using var pixels = photo.Copy(SKColorType.Rgba8888);
 var report = Scanner.ScanFrame(pixels.Bytes, (uint)pixels.Width, (uint)pixels.Height,

@@ -26,7 +26,7 @@
 
 [![版本](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%E7%89%88%E6%9C%AC&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT 许可证](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](../../LICENSING.md)
 
-[快速开始](#快速开始) · [照片示例](#照片示例) · [安装](#安装) · [摄像头](#用摄像头扫码) · [支持格式](#支持的格式) · [错误](#常见错误) · [问答](#常见问题)
+[快速开始](#快速开始) · [图片示例](#图片示例) · [安装](#安装) · [摄像头](#用摄像头扫码) · [支持格式](#支持的格式) · [错误](#常见错误) · [问答](#常见问题)
 
 ## 能用来做什么
 
@@ -42,10 +42,10 @@
   <a href="../assets/scenes/zh-cn/parcel.jpg"><img src="../assets/scenes/zh-cn/parcel.jpg" alt="甜柿和红茶之间的灰绿色包裹，标签的浅粉色底上印着深红色二维码，下面是一条长长的条形码" width="100%"></a>
 </p>
 
-这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张照片：
+这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张图片：
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -58,16 +58,16 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-这里用 [`jq`](https://jqlang.org) 从报告中挑出两个字段。不用 `jq` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在照片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
+这里用 [`jq`](https://jqlang.org) 从报告中挑出两个字段。不用 `jq` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在图片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
 
 想先试试，不想安装？这个[演示页面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-cn/)用同一个引擎，直接在浏览器里识别你的图片。
 
-## 照片示例
+## 图片示例
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/zh-cn/market.jpg"><img src="../assets/scenes/zh-cn/market.jpg" alt="俯拍的集市摊位：橘子、大白菜、小葱、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
+      <a href="../assets/scenes/zh-cn/market.jpg"><img src="../assets/scenes/zh-cn/market.jpg" alt="从上方俯视的集市摊位：橘子、大白菜、小葱、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
       <p><b>一次读取多个码</b><br>三张标签加一张小票，五个码，五种格式：</p>
       <p>二维码：<code>https://qrcode-ai.com/zh-CN</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>XIANG-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>CNY 45.00</code>，意思是“45.00 元”</p>
     </td>
@@ -90,14 +90,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-想自己读取集市的照片，请用 `--budget-ms 0` 取消时间限制：
+想自己读取集市的图片，请用 `--budget-ms 0` 取消时间限制：
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-八张[测试照片](../assets/scenes/README.md)和每个码的准确内容都在仓库里（英文）。
+八张[示例图片](../assets/scenes/README.md)和每个码的准确内容都在仓库里（英文）。
 
 ## 安装
 
@@ -119,13 +119,17 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 [Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) 和[浏览器](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm)各有一个软件包，浏览器版通过 WebAssembly 运行：
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # 浏览器
+npm install @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-用 Node.js 读取包裹的照片：
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
+```
+
+用 Node.js 读取包裹的图片：
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -133,6 +137,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 在网页中，`file` 是访问者选择的文件，它不会离开访问者的浏览器：
@@ -153,6 +161,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -161,19 +170,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 引擎本身是 [crates.io 上的一个库](https://crates.io/crates/qrcode-barcode-scanner)：
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker 容器
@@ -182,7 +208,7 @@ let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### 移动应用和其他语言
@@ -191,7 +217,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
-| iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# 和 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -264,7 +290,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | 零售 | EAN-13、EAN-8、UPC-A、UPC-E |
 | 其他条形码 | Code 128、Code 39、Code 93、Codabar、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen |
 
-不在图片中央的 Aztec 码，或者倾斜得很厉害的 Aztec 和 PDF417，可能会漏读。不确定手上的码叫什么？指南里有[每种格式印在实物上的照片](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)（英文）。
+不在图片中央的 Aztec 码，或者倾斜得很厉害的 Aztec 和 PDF417，可能会漏读。不确定手上的码叫什么？指南里有[每种格式印在实物上的图片](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)（英文）。
 
 ## 常见错误
 
@@ -306,6 +332,6 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 项目源代码采用 [MIT 许可证](../../LICENSE)，包含引擎的软件包采用 `MIT AND Apache-2.0`。只要保留许可证文本，你就可以使用、修改和再分发，付费产品也包括在内。[许可证指南](../../LICENSING.md)（英文）逐一说明每个软件包。
 
-<sub>各语言和工具的名称及标志归其所有者所有，在此仅用于指明相应的工具，不代表合作关系。照片中的品牌、活动和价格均为虚构。</sub>
+<sub>各语言和工具的名称及标志归其所有者所有，在此仅用于指明相应的工具，不代表合作关系。图片中的品牌、活动和价格均为虚构。</sub>
 
 </div>
