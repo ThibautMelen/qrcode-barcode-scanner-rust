@@ -99,7 +99,7 @@ Le otto [foto di prova](../assets/scenes/README.md) e il testo esatto dei loro c
 
 ## Installazione
 
-In ogni pacchetto c’è lo stesso motore, e il rapporto ha ovunque la stessa forma. La versione pubblicata è la 0.14.1.
+In ogni pacchetto c’è lo stesso motore, e il rapporto ha ovunque la stessa forma. La versione pubblicata è la 0.14.2.
 
 ### Riga di comando
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Anche Debian, Ubuntu, Fedora, Arch Linux, Nix e Termux hanno il loro pacchetto: la [pagina di installazione](https://qrcode-ai-com.github.io/install/) (in inglese) riporta il comando di ciascuno.
+Anche Debian, Ubuntu, Fedora, Arch Linux, Nix e Termux hanno il loro pacchetto: la [pagina di installazione](https://qrcode-ai-com.github.io/it/installare-lettore-codici-a-barre/) riporta il comando di ciascuno.
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Per | Installazione |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, con Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, con Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS e macOS, con Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# e .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Un codice Aztec lontano dal centro dell’immagine, oppure un Aztec o un PDF417 
 
 ## Domande frequenti
 
-**Perché non trova nessun codice, se io ne vedo uno?**<br>Quasi sempre è troppo piccolo, sfocato, tagliato o stampato senza il margine bianco. Rifai la foto più da vicino e di fronte, poi riprova con `--budget-ms 0`. La guida ha una pagina sui [codici che non si leggono](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in inglese).
+**Perché non trova nessun codice, se io ne vedo uno?**<br>Quasi sempre è troppo piccolo, sfocato, tagliato o stampato senza il margine bianco. Rifai la foto più da vicino e di fronte, poi riprova con `--budget-ms 0`. Otto cause con foto: [perché un QR code non funziona](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
 
 **Può leggere più codici in una sola foto?**<br>Sì. Una lettura cerca tutti i formati e restituisce ogni codice con la sua posizione. Se ti servono solo alcuni formati, indicali: `--formats ean13,code128`.
 
@@ -296,9 +296,9 @@ Questo progetto legge i codici, non li crea. Per quello puoi [creare un QR code]
 
 ## Documentazione, assistenza e licenza
 
-C’è una guida breve in italiano: [leggere un QR code o un codice a barre da una foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/it).
+C’è una guida breve in italiano: [leggere un QR code o un codice a barre da una foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/it). Sono in italiano anche la [documentazione Python](https://qrcode-barcode-scanner.readthedocs.io/it/latest/) e il [notebook per Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.it.ipynb), che legge un QR code e un codice a barre passo per passo.
 
-La documentazione dettagliata è in inglese: la [guida con i tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), il [comando `qrscan`](../api/cli.mdx), le pagine su [Node.js](../api/node.mdx), [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) e [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), il [rapporto campo per campo](../api/report.mdx) e il [confronto con altri lettori](../comparison.mdx).
+La documentazione dettagliata è in inglese: la [guida con i tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), il [comando `qrscan`](../api/cli.mdx), le pagine su [Node.js](../api/node.mdx), [browser](../api/wasm.mdx) e [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), il [rapporto campo per campo](../api/report.mdx) e il [confronto con altri lettori](../comparison.mdx).
 
 Un codice non si lascia leggere? Apri una [segnalazione](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) con la foto e la versione che usi. Per una falla di sicurezza, segui la [politica di sicurezza](../../SECURITY.md) (in inglese).
 

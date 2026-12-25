@@ -99,7 +99,7 @@ De åtte [testfotoene](../assets/scenes/README.md) og den nøyaktige teksten i h
 
 ## Installasjon
 
-Alle pakkene bruker den samme motoren, og rapporten er bygd opp likt overalt. Den publiserte versjonen er 0.14.1. Sidene til pakkene og butikkene for utvidelser er stort sett på engelsk.
+Alle pakkene bruker den samme motoren, og rapporten er bygd opp likt overalt. Den publiserte versjonen er 0.14.2. Sidene til pakkene og butikkene for utvidelser er stort sett på engelsk.
 
 ### Kommandolinjen
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Det finnes også pakker for Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. Kommandoen for hvert system står på [installasjonssiden](https://qrcode-ai-com.github.io/install/) (på engelsk).
+Det finnes også pakker for Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. Kommandoen for hvert system står på [installasjonssiden](https://qrcode-ai-com.github.io/nb/installer-strekkodeleser/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Plattform | Installasjon |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS og macOS, i Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ En Aztec-kode utenfor midten av bildet, eller en svært skrå Aztec- eller PDF41
 
 ## Vanlige spørsmål
 
-**Jeg ser koden, så hvorfor blir den ikke funnet?**<br>Som regel er koden for liten, uskarp, kuttet eller trykt uten hvit marg. Ta fotoet på nytt, nærmere og rett forfra, og prøv med `--budget-ms 0`. Veiledningen har en side om [koder som ikke lar seg skanne](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (på engelsk).
+**Jeg ser koden, så hvorfor blir den ikke funnet?**<br>Som regel er koden for liten, uskarp, kuttet eller trykt uten hvit marg. Ta fotoet på nytt, nærmere og rett forfra, og prøv med `--budget-ms 0`. Åtte årsaker med bilder: [derfor får du ikke skannet en QR-kode](https://qrcode-ai-com.github.io/nb/far-ikke-skannet-qr-kode/).
 
 **Kan den lese flere koder i ett foto?**<br>Ja. Én skanning leter etter alle formatene og gir deg hver kode med plasseringen. Venter du bare bestemte formater, kan du oppgi dem: `--formats ean13,code128`.
 

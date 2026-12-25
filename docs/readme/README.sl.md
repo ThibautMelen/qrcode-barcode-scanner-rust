@@ -99,7 +99,7 @@ Osem [preizkusnih fotografij](../assets/scenes/README.md) in natančno besedilo 
 
 ## Namestitev
 
-Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.14.1. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
+Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.14.2. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
 
 ### Ukazna vrstica
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Paketi so tudi za Debian, Ubuntu, Fedoro, Arch Linux, Nix in Termux. Ukaz za vsak sistem je na [strani za namestitev](https://qrcode-ai-com.github.io/install/) (v angleščini).
+Paketi so tudi za Debian, Ubuntu, Fedoro, Arch Linux, Nix in Termux. Ukaz za vsak sistem je na [strani za namestitev](https://qrcode-ai-com.github.io/sl/namestitev-citalca-crtnih-kod/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Namestitev |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS in macOS, v Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# in .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Koda Aztec, ki ni na sredini slike, ter močno nagnjena koda Aztec ali PDF417 la
 
 ## Pogosta vprašanja
 
-**Kodo vidim, zakaj je bralnik ne najde?**<br>Največkrat je premajhna, zamegljena, odrezana ali natisnjena brez belega roba. Fotografirajte znova od bliže in naravnost od spredaj, nato poskusite z `--budget-ms 0`. Vodnik ima stran o [kodah, ki se ne preberejo](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (v angleščini).
+**Kodo vidim, zakaj je bralnik ne najde?**<br>Največkrat je premajhna, zamegljena, odrezana ali natisnjena brez belega roba. Fotografirajte znova od bliže in naravnost od spredaj, nato poskusite z `--budget-ms 0`. Osem vzrokov s fotografijami: [zakaj QR koda ne deluje](https://qrcode-ai-com.github.io/sl/qr-koda-ne-deluje/).
 
 **Ali lahko z ene fotografije prebere več kod?**<br>Da. Eno skeniranje išče vse oblike zapisa in vrne vsako kodo z njenim položajem. Če pričakujete le določene oblike, jih navedite: `--formats ean13,code128`.
 

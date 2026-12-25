@@ -1,8 +1,8 @@
 # QR Code & Barcode Scanner add-on for Adobe Express 0.1.11
 
-An add-on for Adobe Express that reads the QR codes and barcodes on a page of your design. Click Scan this page, Scan first 20 pages or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the add-on's panel, in your browser: the page is not sent to any other service, and a decoded web address opens only when you click it.
+An add-on for Adobe Express that reads the QR codes and barcodes on a page of your design. Click Scan this page, Scan first 20 pages or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.2 runs inside the add-on's panel, in your browser: the page is not sent to any other service, and a decoded web address opens only when you click it.
 
-Adobe has been reviewing version 0.1.10 since 22 December 2026. This folder holds version 0.1.11, with scanner 0.14.1, which follows it: [CHANGELOG.md](CHANGELOG.md) says what changes. The add-on is still not public, so you cannot find it among the add-ons of Adobe Express. Until Adobe lists it, you can run it from a build of this folder with a private link of your own, as shown below. Check the [guide for Adobe Express](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
+Adobe has been reviewing version 0.1.10 since 22 December 2026. This folder holds version 0.1.11, with scanner 0.14.2, which follows it: [CHANGELOG.md](CHANGELOG.md) says what changes. The add-on is still not public, so you cannot find it among the add-ons of Adobe Express. Until Adobe lists it, you can run it from a build of this folder with a private link of your own, as shown below. Check the [guide for Adobe Express](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
 
 For exported images, try the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). See the Adobe Express guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/adobe-express) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/adobe-express). Use the [URL QR example](https://qrcode-ai.com/en-US/qr-code-generator/link) or [Code 128 example](https://qrcode-ai.com/en-US/barcode-generator/code-128) to prepare a test label.
 
@@ -114,7 +114,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The build checks that the installed scanner package is version 0.14.1 under MIT AND Apache-2.0 and that its WebAssembly module has the pinned SHA-256, then writes `dist/`, the package `build/qrcode-barcode-scanner-adobe-express-0.1.11.zip` and `build/build-receipt.json`.
+The build checks that the installed scanner package is version 0.14.2 under MIT AND Apache-2.0 and that its WebAssembly module has the pinned SHA-256, then writes `dist/`, the package `build/qrcode-barcode-scanner-adobe-express-0.1.11.zip` and `build/build-receipt.json`.
 
 From the Adobe Express home page, open **Add-ons** in the left-hand navigation, create a listing, and in its **Private link** tab upload the zip, as Adobe's [private link guide](https://developer.adobe.com/express/add-ons/docs/guides/build/distribute/private-dist) describes. Adobe checks the package and gives a link that opens the add-on for you and anyone you share it with. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share it.
 
@@ -151,7 +151,7 @@ The engine runs in a dedicated worker, so the panel stays responsive while it re
 - Copies of one code in an image are one row. When an image holds several barcodes, the engine can miss some of them: scan each one, or a closer image, to be sure.
 - Cancel cannot interrupt Adobe Express while it renders a page: the panel drops that page, and the next scan waits for it.
 - A page is read as rendered by Adobe Express, at its rendition size.
-- The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Other languages use the English panel. Six links to qrcode-ai.com end the panel: in the reader's region for the 48 that have pages, in the same language for its other regions, and in English for the rest, Bengali, Welsh and Filipino included. Their heading names the language of the pages. A language change keeps the last result.
+- The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Other languages use the English panel. Nine links to qrcode-ai.com end the panel, for the scanners, the phone apps, the generators, the guides and the home page: in the reader's region for the 48 that have pages, in the same language for its other regions, and in English for the rest, Bengali, Welsh and Filipino included. Their heading names the language of the pages. A language change keeps the last result.
 - The tests run in Playwright's Chromium, Firefox and WebKit with a stand-in for Adobe Express. Firefox can take much longer than the others on a busy computer. Version 0.1.10 was run in Adobe Express on 22 December 2026, in Chrome on macOS, from a copy that differs only by its version number.
 
 ## How it works
@@ -195,7 +195,7 @@ The picture is a recorded scan of a parcel that holds a QR code and a Code 128 b
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.14.1 reads these 20 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.14.2 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode

@@ -99,7 +99,7 @@ Kaikki kahdeksan [testikuvaa](../assets/scenes/README.md) ja jokaisen koodin tar
 
 ## Asennus
 
-Kaikissa paketeissa on sama moottori, ja raportti on kaikkialla samanlainen. Julkaistu versio on 0.14.1. Pakettien sivut ja laajennuskaupat ovat enimmäkseen englanniksi.
+Kaikissa paketeissa on sama moottori, ja raportti on kaikkialla samanlainen. Julkaistu versio on 0.14.2. Pakettien sivut ja laajennuskaupat ovat enimmäkseen englanniksi.
 
 ### Komentorivi
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Paketteja on myös Debianille, Ubuntulle, Fedoralle, Arch Linuxille, Nixille ja Termuxille. Kunkin järjestelmän komento on [asennussivulla](https://qrcode-ai-com.github.io/install/) (englanniksi).
+Paketteja on myös Debianille, Ubuntulle, Fedoralle, Arch Linuxille, Nixille ja Termuxille. Kunkin järjestelmän komento on [asennussivulla](https://qrcode-ai-com.github.io/fi/asenna-viivakoodinlukija/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Alusta | Asennus |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS ja macOS, Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# ja .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Kuvan keskikohdasta sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-k
 
 ## Usein kysyttyä
 
-**Näen koodin, miksi lukija ei löydä sitä?**<br>Useimmiten koodi on liian pieni, epätarkka, rajautunut osittain pois tai painettu ilman valkoista reunusta. Ota kuva uudelleen lähempää ja suoraan edestä ja kokeile valintaa `--budget-ms 0`. Oppaassa on sivu [koodeista, joita ei saa luettua](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (englanniksi).
+**Näen koodin, miksi lukija ei löydä sitä?**<br>Useimmiten koodi on liian pieni, epätarkka, rajautunut osittain pois tai painettu ilman valkoista reunusta. Ota kuva uudelleen lähempää ja suoraan edestä ja kokeile valintaa `--budget-ms 0`. Kahdeksan syytä kuvineen: [miksi QR-koodi ei toimi](https://qrcode-ai-com.github.io/fi/qr-koodi-ei-toimi/).
 
 **Voiko yhdestä kuvasta lukea monta koodia?**<br>Kyllä. Yksi lukukerta etsii kaikkia muotoja ja palauttaa jokaisen koodin sijainteineen. Jos odotat vain tiettyjä muotoja, nimeä ne: `--formats ean13,code128`.
 

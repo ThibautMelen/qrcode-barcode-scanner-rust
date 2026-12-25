@@ -99,7 +99,7 @@ Aštuonios [bandomosios nuotraukos](../assets/scenes/README.md) ir tikslus kiekv
 
 ## Diegimas
 
-Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.14.1. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
+Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.14.2. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
 
 ### Komandų eilutė
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Yra ir paketų, skirtų Debian, Ubuntu, Fedora, Arch Linux, Nix ir Termux. Kiekvienos sistemos komandą rasite [diegimo puslapyje](https://qrcode-ai-com.github.io/install/) (anglų kalba).
+Yra ir paketų, skirtų Debian, Ubuntu, Fedora, Arch Linux, Nix ir Termux. Kiekvienos sistemos komandą rasite [diegimo puslapyje](https://qrcode-ai-com.github.io/lt/qr-kodo-skaitytuvo-diegimas/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Diegimas |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# ir .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 ## Dažni klausimai
 
-**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Vadove yra puslapis apie [nenuskaitomus kodus](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (anglų kalba).
+**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su nuotraukomis: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
 
 **Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei tikitės tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 

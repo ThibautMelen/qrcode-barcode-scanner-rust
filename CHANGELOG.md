@@ -4,7 +4,23 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
-## 0.14.2 — 2026-12-23
+## Unreleased
+
+### Changed
+
+- **A scan ends closer to its time.** The time budget and the cancellation
+  are now looked at inside a reading of the picture, and no longer only
+  between two. What was read until then is kept, and
+  `trace.budget_exhausted` says that the scan was cut (spec/02 § Budget
+  semantics). What it costs: a scan bounded to 80 ms, the `frame` profile,
+  may lose a code it took longer than that to read; and on a page of many
+  codes, a scan whose time runs out gives fewer of them than before, how
+  many depending on the speed of the machine. On pages of 2,048 pixels a
+  side, in a scan late from its start: 13 of the 16 codes given before, on a
+  sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
+  without a budget gives what it gave.
+
+## 0.14.2 — 2026-12-24
 
 ### Changed
 
@@ -35,7 +51,29 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The Flutter example opens on the market photo** and lists its five codes on one
   card, with the outline of each code drawn on the picture.
 
-The decoder, its reports and its scores are those of 0.14.1.
+### Fixed
+
+- **A page full of QR finder patterns no longer holds a scan.** The search for the
+  grids of QR codes had no bound of its own, so a small picture drawn for it could
+  keep a scan busy for a minute and more, whatever its budget, and take gigabytes
+  of memory. The search now ends after a number of looks that the size of the image
+  sets, the same on every machine, keeps the grids it has found, and holds its
+  memory. See [GHSA-rg3w-85hq-vm23](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-rg3w-85hq-vm23).
+- **A small file no longer unfolds into a large amount of memory before its size is
+  known.** A PNG whose colour profile unfolds opens without the profile, and a WebP
+  whose picture is not the size of its page is refused before the picture is read
+  (`QRS-001`). What a decoder may hold now follows from the file and from the pixels
+  it states, whatever the limits of the caller.
+- **A damaged picture no longer stops the caller.** A PNG whose palette ends inside a
+  colour, and an animated WebP whose picture is not the size of its frame, made their
+  decoder panic: a Node.js process ended inside its own `try`. Both are refused with
+  `QRS-001`, and any other panic of a picture decoder now gives the same answer, except
+  in a build whose panics abort, WebAssembly among them. For this entry and the one
+  above, see [GHSA-p2mx-g8r3-f2x6](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-p2mx-g8r3-f2x6).
+- **Opening a picture holds up to 12 bytes a pixel, where it held up to 18.** The
+  decoded picture is let go before the planes the readers use are made.
+
+The reports and the scores of ordinary pictures are those of 0.14.1.
 
 ## 0.14.1 — 2026-12-22
 

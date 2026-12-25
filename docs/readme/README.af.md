@@ -99,7 +99,7 @@ Die agt [toetsfoto's](../assets/scenes/README.md) en die presiese teks van elke 
 
 ## Installering
 
-Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.14.1. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
+Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.14.2. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
 
 ### Opdragreël
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Daar is ook pakkette vir Debian, Ubuntu, Fedora, Arch Linux, Nix en Termux. Die opdrag vir elke stelsel staan op die [installeringsbladsy](https://qrcode-ai-com.github.io/install/) (in Engels).
+Daar is ook pakkette vir Debian, Ubuntu, Fedora, Arch Linux, Nix en Termux. Die opdrag vir elke stelsel staan op die [installeringsbladsy](https://qrcode-ai-com.github.io/af/installeer-strepieskodeleser/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installering |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Die metings volg die beginsels van die standaard ISO 15415 en vervang nie 'n ser
 
 ## Vrae wat dikwels gevra word
 
-**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Die gids het 'n bladsy oor [kodes wat nie skandeer nie](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in Engels).
+**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Agt oorsake met foto's: [hoekom 'n QR-kode nie werk nie](https://qrcode-ai-com.github.io/af/qr-kode-werk-nie/).
 
 **Kan dit verskeie kodes op een foto lees?**<br>Ja. Een skandering soek na al die formate en gee elke kode met sy plek terug. As jy net sekere formate verwag, noem hulle: `--formats ean13,code128`.
 

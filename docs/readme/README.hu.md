@@ -99,7 +99,7 @@ A nyolc [próbafénykép](../assets/scenes/README.md) és a kódjaik pontos szö
 
 ## Telepítés
 
-Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.14.1. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
+Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.14.2. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
 
 ### Parancssor
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Debian, Ubuntu, Fedora, Arch Linux, Nix és Termux alá is van csomag. Mindegyik parancsát a [telepítési oldalon](https://qrcode-ai-com.github.io/install/) (angolul) találja.
+Debian, Ubuntu, Fedora, Arch Linux, Nix és Termux alá is van csomag. Mindegyik parancsát a [telepítési oldalon](https://qrcode-ai-com.github.io/hu/qr-kod-olvaso-telepitese/) találja.
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Telepítés |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# és .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ A nem középen lévő Aztec-kód, illetve az erősen megdöntött Aztec vagy PD
 
 ## Gyakori kérdések
 
-**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Az útmutatóban külön oldal szól arról, [mit tehet, ha egy kód nem olvasható](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (angolul).
+**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Nyolc ok fotókkal: [miért nem olvassa be a telefon a QR-kódot](https://qrcode-ai-com.github.io/hu/nem-olvassa-be-a-qr-kodot/).
 
 **Több kódot is be tud olvasni egy fényképről?**<br>Igen. Egy beolvasás minden formátumot keres, és minden kódot a helyével együtt ad vissza. Ha csak bizonyos formátumokra számít, nevezze meg őket: `--formats ean13,code128`.
 

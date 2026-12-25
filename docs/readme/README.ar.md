@@ -116,7 +116,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## التثبيت
 
-تستخدم كل الحزم المحرّك نفسه، ويأتي التقرير بالبنية نفسها في كل مكان. الإصدار المتاح الآن هو 0.14.1. ومعظم صفحات الحزم ومتاجر الإضافات بالإنجليزية.
+تستخدم كل الحزم المحرّك نفسه، ويأتي التقرير بالبنية نفسها في كل مكان. الإصدار المتاح الآن هو 0.14.2. ومعظم صفحات الحزم ومتاجر الإضافات بالإنجليزية.
 
 ### سطر الأوامر
 
@@ -131,7 +131,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 
 </div>
 
-توجد أيضًا حزم لأنظمة Debian وUbuntu وFedora وArch Linux وNix وTermux. تجد أمر كل نظام في [صفحة التثبيت](https://qrcode-ai-com.github.io/install/) (بالإنجليزية).
+توجد أيضًا حزم لأنظمة Debian وUbuntu وFedora وArch Linux وNix وTermux. تجد أمر كل نظام في [صفحة التثبيت](https://qrcode-ai-com.github.io/ar/install-barcode-scanner/).
 
 ### لغة JavaScript
 
@@ -241,7 +241,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | المنصة | التثبيت |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
-| Android بلغة Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")`</span> |
+| Android بلغة Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`</span> |
 | iOS وmacOS بلغة Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")`</span> |
 | <span dir="ltr">C#</span> و<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
@@ -337,7 +337,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## أسئلة متكررة
 
-**أرى الرمز بعيني، فلماذا لا يجده الماسح؟**<br>غالبًا لأن الرمز صغير جدًا أو ضبابي أو مقصوص أو مطبوع من غير هامش أبيض. أعد التصوير من مسافة أقرب وبزاوية مستقيمة، ثم جرّب مع <span dir="ltr">`--budget-ms 0`</span>. وفي الدليل صفحة عن [الرموز التي لا تُقرأ](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (بالإنجليزية).
+**أرى الرمز بعيني، فلماذا لا يجده الماسح؟**<br>غالبًا لأن الرمز صغير جدًا أو ضبابي أو مقصوص أو مطبوع من غير هامش أبيض. أعد التصوير من مسافة أقرب وبزاوية مستقيمة، ثم جرّب مع <span dir="ltr">`--budget-ms 0`</span>. ثمانية أسباب بالصور: [لماذا لا يقرأ الهاتف رمز QR](https://qrcode-ai-com.github.io/ar/qr-code-not-scanning/).
 
 **هل يقرأ عدة رموز في صورة واحدة؟**<br>نعم. تبحث عملية المسح الواحدة عن كل الأنواع وتعطيك كل رمز مع موضعه. وإن كنت تنتظر أنواعًا محددة فاذكر أسماءها: <span dir="ltr">`--formats ean13,code128`</span>.
 

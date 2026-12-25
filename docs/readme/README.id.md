@@ -99,7 +99,7 @@ Kedelapan [foto uji](../assets/scenes/README.md) dan teks persis dari setiap kod
 
 ## Instalasi
 
-Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.14.1. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
+Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.14.2. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
 
 ### Baris perintah
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Paket untuk Debian, Ubuntu, Fedora, Arch Linux, Nix, dan Termux juga ada. [Halaman instalasi](https://qrcode-ai-com.github.io/install/) (dalam bahasa Inggris) memuat perintah untuk masing-masing.
+Paket untuk Debian, Ubuntu, Fedora, Arch Linux, Nix, dan Termux juga ada. [Halaman instalasi](https://qrcode-ai-com.github.io/id/instal-scan-barcode-qr/) memuat perintah untuk masing-masing.
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Untuk | Instalasi |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Kode Aztec yang tidak berada di tengah gambar, atau Aztec dan PDF417 yang sangat
 
 ## Pertanyaan umum
 
-**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Di panduan ada halaman khusus tentang [kode yang tidak terbaca](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (dalam bahasa Inggris).
+**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Delapan penyebab dengan foto: [kenapa barcode dan QR code tidak bisa di-scan](https://qrcode-ai-com.github.io/id/barcode-tidak-bisa-di-scan/).
 
 **Bisakah membaca beberapa kode dalam satu foto?**<br>Bisa. Satu kali scan mencari semua format dan memberikan setiap kode beserta posisinya. Jika Anda hanya memerlukan format tertentu, sebutkan namanya: `--formats ean13,code128`.
 

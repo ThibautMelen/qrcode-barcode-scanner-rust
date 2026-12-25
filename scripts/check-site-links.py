@@ -105,6 +105,7 @@ NOT_A_PAGE = {
     "written by a script from pages that are checked": ("examples/codepen/prefill.html",),
     "a page without its words, which are checked in one file for each language": ("examples/web-vite/index.html",),
     "copied from another project": ("bindings/flutter/cargokit/**",),
+    "the words of a notebook, whose addresses a script writes in the notebook": ("examples/notebooks/texts/*.md",),
     # An owner's sheet: the fields of a form and the steps to publish. The text a visitor reads is
     # another file, a README or a PAGE.md, which is checked.
     "a publication sheet, whose public text is another file": (
@@ -168,7 +169,8 @@ LINKING = PAGE_NAMES + ("*.txt", "*.xml", "*.json", "*.yaml", "*.yml", "*.toml",
                         "*Dockerfile", "*.ini")
 # No visitor reads these files: tests, samples of images with their expected texts, and tools.
 NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml", "**/evidence/**", ".github/**",
-           "scripts/**", "docs/assets/readme/**", "docs/assets/scenes/*.json", "distribution/releases/*.json",
+           "scripts/**", "docs/assets/readme/**", "docs/assets/scenes/*.json",
+           "docs/assets/scan-problems/*.json", "distribution/releases/*.json",
            "distribution/submissions/**", "distribution/artifacthub/published-index-*.json",
            "**/package-lock.json", "**/CHANGELOG.md",
            # Written by a script from pages that are checked.
@@ -189,7 +191,8 @@ NOT_PAGES = {
 SAMPLES = {SITE, f"{SITE}/qr-code-scanner", f"{SITE}/barcode-scanner", f"{SITE}/qr-code-generator"}
 SHOW_SAMPLES = (
     "distribution/artifacthub/LISTING.md", "distribution/digitalocean/LISTING.md", "distribution/railway/LISTING.md",
-    "examples/streamlit/LISTING.md", "integrations/adobe-express/LISTING.md", "integrations/dify/template/LISTING.md",
+    "distribution/rpm/LISTING.md", "examples/streamlit/LISTING.md", "integrations/adobe-express/LISTING.md",
+    "integrations/dify/template/LISTING.md",
     "integrations/node-red/examples/scan-image.json", "integrations/raycast/LISTING.md",
     "integrations/zapier/LISTING.md",
 )
@@ -342,7 +345,7 @@ def parts(site, path, text, declared):
             yield language, {language}, prose(path, text)
         return
     name = re.search(r"_([a-z]{2})_([A-Z][a-zA-Z]+)\.md$", path)
-    readme = re.search(r"/README\.([a-z]{2}(?:-[A-Z]{2})?)\.md$", path)
+    readme = re.search(r"/(?:README|scan-images)\.([a-z]{2}(?:-[A-Z]{2})?)\.(?:md|ipynb)$", path)
     lang = re.search(r"<html[^>]*\blang=\"([\w-]+)\"", text) if path.endswith(".html") else None
     if name:
         code = f"{name[1]}-{name[2]}"

@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## インストール
 
-どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.14.1です。
+どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.14.2です。
 
 ### コマンドライン
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Debian、Ubuntu、Fedora、Arch Linux、Nix、Termux用のパッケージもあります。それぞれのコマンドは[インストールのページ](https://qrcode-ai-com.github.io/install/)（英語）をご覧ください。
+Debian、Ubuntu、Fedora、Arch Linux、Nix、Termux用のパッケージもあります。それぞれのコマンドは[インストールのページ](https://qrcode-ai-com.github.io/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/)をご覧ください。
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 用途 | インストール |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS、macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C#、.NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## よくある質問
 
-**コードが写っているのに、見つからないのはなぜですか？**<br>多くの場合、コードが小さすぎる、ぼけている、端が切れている、まわりの余白がない、のどれかです。正面から近づいて撮り直し、`--budget-ms 0`を付けてもう一度お試しください。[読み取れないコードの直し方](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英語）でも詳しく説明しています。
+**コードが写っているのに、見つからないのはなぜですか？**<br>多くの場合、コードが小さすぎる、ぼけている、端が切れている、まわりの余白がない、のどれかです。正面から近づいて撮り直し、`--budget-ms 0`を付けてもう一度お試しください。8つの原因を写真つきで説明：[QRコードが読み取れない原因と対処法](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)。
 
 **1枚の写真から複数のコードを読み取れますか？**<br>はい。すべての種類を一度に探し、それぞれのコードを位置と一緒に返します。必要な種類が決まっていれば、`--formats ean13,code128`のように指定できます。
 
@@ -296,9 +296,9 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## ドキュメント、サポート、ライセンス
 
-日本語の短いガイドもあります：[写真の中のQRコードとバーコードを読み取る](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja)。
+日本語の短いガイドもあります：[写真の中のQRコードとバーコードを読み取る](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja)。[Python用ドキュメント](https://qrcode-barcode-scanner.readthedocs.io/ja/latest/)と、QRコードとバーコードを順に読み取る[Google Colab用ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)も日本語で読めます。
 
-詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
+詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
 
 うまく読み取れないコードがあれば、写真とお使いのバージョンを添えて[Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)でお知らせください。脆弱性の報告は、[セキュリティポリシー](../../SECURITY.md)（英語）の手順でお願いします。
 

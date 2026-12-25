@@ -99,7 +99,7 @@ Osm [zkušebních fotek](../assets/scenes/README.md) a přesný text každého k
 
 ## Instalace
 
-Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.14.1. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
+Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.14.2. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
 
 ### Příkazový řádek
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Balíčky jsou i pro Debian, Ubuntu, Fedoru, Arch Linux, Nix a Termux. Příkaz pro každý systém je na [stránce instalace](https://qrcode-ai-com.github.io/install/) (anglicky).
+Balíčky jsou i pro Debian, Ubuntu, Fedoru, Arch Linux, Nix a Termux. Příkaz pro každý systém je na [stránce instalace](https://qrcode-ai-com.github.io/cs/instalace-ctecky-qr-kodu/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Instalace |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Kód Aztec mimo střed snímku, případně hodně nakloněný Aztec nebo PDF417
 
 ## Časté otázky
 
-**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Příručka má stránku o [kódech, které nejdou naskenovat](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (anglicky).
+**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Osm příčin na fotkách: [proč QR kód nefunguje](https://qrcode-ai-com.github.io/cs/qr-kod-nefunguje/).
 
 **Přečte víc kódů z jedné fotky?**<br>Ano. Jedno skenování hledá všechny formáty a vrátí každý kód s jeho polohou. Pokud čekáte jen některé formáty, vyjmenujte je: `--formats ean13,code128`.
 

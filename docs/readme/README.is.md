@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## Uppsetning
 
-Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.14.1. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
+Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.14.2. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
 
 ### Skipanalína
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Einnig eru til pakkar fyrir Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. Skipunin fyrir hvert kerfi er á [uppsetningarsíðunni](https://qrcode-ai-com.github.io/install/) (á ensku).
+Einnig eru til pakkar fyrir Debian, Ubuntu, Fedora, Arch Linux, Nix og Termux. Skipunin fyrir hvert kerfi er á [uppsetningarsíðunni](https://qrcode-ai-com.github.io/is/setja-upp-strikamerkjalesara/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Kerfi | Uppsetning |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Aztec-kóði sem er ekki á miðri mynd, eða mjög hallandi Aztec- eða PDF417-
 
 ## Algengar spurningar
 
-**Ég sé kóðann, af hverju finnst hann ekki?**<br>Oftast er kóðinn of lítill, óskýr, skorinn af eða prentaður án hvítrar spássíu. Taktu myndina aftur nær og beint að framan og prófaðu með `--budget-ms 0`. Í leiðbeiningunum er síða um [kóða sem ekki er hægt að skanna](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (á ensku).
+**Ég sé kóðann, af hverju finnst hann ekki?**<br>Oftast er kóðinn of lítill, óskýr, skorinn af eða prentaður án hvítrar spássíu. Taktu myndina aftur nær og beint að framan og prófaðu með `--budget-ms 0`. Átta ástæður með myndum: [af hverju QR-kóði virkar ekki](https://qrcode-ai-com.github.io/is/qr-kodi-virkar-ekki/).
 
 **Getur hann lesið marga kóða á einni mynd?**<br>Já. Ein skönnun leitar að öllum sniðum og skilar hverjum kóða með staðsetningu hans. Ef þú átt aðeins von á ákveðnum sniðum skaltu nefna þau: `--formats ean13,code128`.
 

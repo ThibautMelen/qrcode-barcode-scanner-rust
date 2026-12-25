@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## Встановлення
 
-В усіх пакетах працює один рушій, і звіт усюди має однакову будову. Опублікована версія: 0.14.1. Сторінки пакетів і магазини розширень переважно англійською.
+В усіх пакетах працює один рушій, і звіт усюди має однакову будову. Опублікована версія: 0.14.2. Сторінки пакетів і магазини розширень переважно англійською.
 
 ### Командний рядок
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Є також пакети для Debian, Ubuntu, Fedora, Arch Linux, Nix і Termux. Команду для кожної системи наведено на [сторінці встановлення](https://qrcode-ai-com.github.io/install/) (англійською).
+Є також пакети для Debian, Ubuntu, Fedora, Arch Linux, Nix і Termux. Команду для кожної системи наведено на [сторінці встановлення](https://qrcode-ai-com.github.io/uk/vstanovyty-qr-skaner/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Платформа | Встановлення |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, мовою Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, мовою Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS і macOS, мовою Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# і .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Часті запитання
 
-**Я бачу код, чому сканер його не знаходить?**<br>Найчастіше код замалий, розмитий, обрізаний або надрукований без білого поля. Зніміть його ще раз ближче й прямо спереду, а потім спробуйте з `--budget-ms 0`. У посібнику є сторінка про [коди, які не скануються](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (англійською).
+**Я бачу код, чому сканер його не знаходить?**<br>Найчастіше код замалий, розмитий, обрізаний або надрукований без білого поля. Зніміть його ще раз ближче й прямо спереду, а потім спробуйте з `--budget-ms 0`. Вісім причин із фотографіями: [чому не сканується QR-код](https://qrcode-ai-com.github.io/uk/chomu-ne-skanuietsia-qr-kod/).
 
 **Чи можна прочитати кілька кодів з одного фото?**<br>Так. Одне сканування шукає всі формати й повертає кожен код із його розташуванням. Якщо вам потрібні лише певні формати, назвіть їх: `--formats ean13,code128`.
 

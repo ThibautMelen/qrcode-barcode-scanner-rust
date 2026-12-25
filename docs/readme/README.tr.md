@@ -99,7 +99,7 @@ Sekiz [deneme fotoğrafı](../assets/scenes/README.md) ve kodlarının tam metin
 
 ## Kurulum
 
-Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.14.1’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
+Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.14.2’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
 
 ### Komut satırı
 
@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Debian, Ubuntu, Fedora, Arch Linux, Nix ve Termux için de paket var. Her birinin komutu [kurulum sayfasında](https://qrcode-ai-com.github.io/install/) (İngilizce).
+Debian, Ubuntu, Fedora, Arch Linux, Nix ve Termux için de paket var. Her birinin komutu [kurulum sayfasında](https://qrcode-ai-com.github.io/tr/barkod-okuyucu-kurulumu/).
 
 ### JavaScript
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Ne için | Kurulum |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# ve .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Görselin ortasında olmayan bir Aztec kodu ya da çok eğik duran bir Aztec vey
 
 ## Sık sorulan sorular
 
-**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Kılavuzda [okunmayan kodlar](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) için bir sayfa var (İngilizce).
+**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Fotoğraflarla sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
 
 **Tek fotoğraftan birden çok kod okunabilir mi?**<br>Evet. Tek okumada bütün biçimler aranır ve her kod konumuyla birlikte verilir. Yalnızca belirli biçimleri bekliyorsanız adlarını yazın: `--formats ean13,code128`.
 
