@@ -99,7 +99,7 @@ De otte [testfotos](../assets/scenes/README.md) og den nøjagtige tekst i hver k
 
 ## Installation
 
-Alle pakker bruger den samme motor, og rapporten er bygget ens op overalt. Den udgivne version er 0.14.1. Pakkernes sider og butikkerne med udvidelser er for det meste på engelsk.
+Alle pakker bruger den samme motor, og rapporten er bygget ens op overalt. Den udgivne version er 0.14.2. Pakkernes sider og butikkerne med udvidelser er for det meste på engelsk.
 
 ### Kommandolinjen
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installation |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS og macOS i Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ En Aztec-kode uden for midten af billedet, eller en meget skrå Aztec- eller PDF
 
 ## Ofte stillede spørgsmål
 
-**Jeg kan se koden, så hvorfor bliver den ikke fundet?**<br>Som regel er koden for lille, uskarp, skåret af eller trykt uden hvid margen. Tag fotoet igen tættere på og lige forfra, og prøv med `--budget-ms 0`. Guiden har en side om [koder, der ikke kan scannes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (på engelsk).
+**Jeg kan se koden, så hvorfor bliver den ikke fundet?**<br>Som regel er koden for lille, uskarp, skåret af eller trykt uden hvid margen. Tag fotoet igen tættere på og lige forfra, og prøv med `--budget-ms 0`. Otte årsager med fotos: [derfor virker en QR-kode ikke](https://qrcode-ai-com.github.io/da/qr-kode-virker-ikke/).
 
 **Kan den læse flere koder på ét foto?**<br>Ja. Én scanning leder efter alle formater og giver hver kode med dens placering. Forventer du kun bestemte formater, så nævn dem: `--formats ean13,code128`.
 

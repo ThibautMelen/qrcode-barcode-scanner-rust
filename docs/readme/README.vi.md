@@ -99,7 +99,7 @@ Tám [ảnh thử nghiệm](../assets/scenes/README.md) cùng nội dung chính 
 
 ## Cài đặt
 
-Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.14.1. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
+Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.14.2. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
 
 ### Dòng lệnh
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Dành cho | Cài đặt |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# và .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Mã Aztec nằm lệch khỏi tâm ảnh, hoặc mã Aztec và PDF417 bị nghi�
 
 ## Câu hỏi thường gặp
 
-**Tôi nhìn thấy mã, sao công cụ không tìm ra?**<br>Thường là do mã quá nhỏ, bị nhòe, bị cắt mất một phần hoặc được in thiếu lề trắng. Hãy chụp lại gần hơn, vuông góc với mã, rồi chạy lại với `--budget-ms 0`. Trang hướng dẫn có một bài về [mã không quét được](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (bằng tiếng Anh).
+**Tôi nhìn thấy mã, sao công cụ không tìm ra?**<br>Thường là do mã quá nhỏ, bị nhòe, bị cắt mất một phần hoặc được in thiếu lề trắng. Hãy chụp lại gần hơn, vuông góc với mã, rồi chạy lại với `--budget-ms 0`. Tám nguyên nhân kèm ảnh: [vì sao điện thoại không quét được mã QR](https://qrcode-ai-com.github.io/vi/dien-thoai-khong-quet-duoc-ma-qr/).
 
 **Có đọc được nhiều mã trong một ảnh không?**<br>Có. Mỗi lần quét tìm mọi định dạng và trả về từng mã kèm vị trí. Nếu chỉ cần vài định dạng, hãy nêu tên: `--formats ean13,code128`.
 

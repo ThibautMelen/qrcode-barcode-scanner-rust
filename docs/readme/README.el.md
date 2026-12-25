@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## Εγκατάσταση
 
-Όλα τα πακέτα χρησιμοποιούν την ίδια μηχανή και η αναφορά έχει παντού την ίδια δομή. Η δημοσιευμένη έκδοση είναι η 0.14.1. Οι σελίδες των πακέτων και τα καταστήματα επεκτάσεων είναι κυρίως στα αγγλικά.
+Όλα τα πακέτα χρησιμοποιούν την ίδια μηχανή και η αναφορά έχει παντού την ίδια δομή. Η δημοσιευμένη έκδοση είναι η 0.14.2. Οι σελίδες των πακέτων και τα καταστήματα επεκτάσεων είναι κυρίως στα αγγλικά.
 
 ### Γραμμή εντολών
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Πλατφόρμα | Εγκατάσταση |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# και .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Συχνές ερωτήσεις
 
-**Βλέπω τον κωδικό, γιατί δεν τον βρίσκει;**<br>Συνήθως ο κωδικός είναι πολύ μικρός, θολός, κομμένος ή τυπωμένος χωρίς λευκό περιθώριο. Βγάλτε ξανά τη φωτογραφία από πιο κοντά και ακριβώς από μπροστά, και δοκιμάστε με `--budget-ms 0`. Ο οδηγός έχει μια σελίδα για τους [κωδικούς που δεν σαρώνονται](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (στα αγγλικά).
+**Βλέπω τον κωδικό, γιατί δεν τον βρίσκει;**<br>Συνήθως ο κωδικός είναι πολύ μικρός, θολός, κομμένος ή τυπωμένος χωρίς λευκό περιθώριο. Βγάλτε ξανά τη φωτογραφία από πιο κοντά και ακριβώς από μπροστά, και δοκιμάστε με `--budget-ms 0`. Οκτώ αιτίες με φωτογραφίες: [γιατί ένα QR code δεν λειτουργεί](https://qrcode-ai-com.github.io/el/qr-code-den-leitourgei/).
 
 **Μπορεί να διαβάσει πολλούς κωδικούς σε μία φωτογραφία;**<br>Ναι. Μία σάρωση ψάχνει όλες τις μορφές και επιστρέφει κάθε κωδικό με τη θέση του. Αν περιμένετε μόνο ορισμένες μορφές, δώστε τα ονόματά τους: `--formats ean13,code128`.
 

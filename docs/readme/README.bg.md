@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## Инсталиране
 
-Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.14.1. Страниците на пакетите и магазините за разширения са предимно на английски.
+Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.14.2. Страниците на пакетите и магазините за разширения са предимно на английски.
 
 ### Команден ред
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Платформа | Инсталиране |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS и macOS, на Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# и .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Често задавани въпроси
 
-**Виждам кода, защо скенерът не го намира?**<br>Най-често кодът е твърде малък, размазан, отрязан или отпечатан без бяло поле. Снимайте отново по-отблизо и точно отпред и опитайте с `--budget-ms 0`. В ръководството има страница за [кодове, които не се сканират](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (на английски).
+**Виждам кода, защо скенерът не го намира?**<br>Най-често кодът е твърде малък, размазан, отрязан или отпечатан без бяло поле. Снимайте отново по-отблизо и точно отпред и опитайте с `--budget-ms 0`. Осем причини със снимки: [защо QR кодът не работи](https://qrcode-ai-com.github.io/bg/qr-kod-ne-raboti/).
 
 **Може ли да прочете няколко кода от една снимка?**<br>Да. Едно сканиране търси всички формати и връща всеки код с мястото му. Ако очаквате само определени формати, посочете ги: `--formats ean13,code128`.
 

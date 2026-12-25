@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.1.json"
+manifest = "v0.14.2.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -287,7 +287,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -302,7 +302,7 @@ paths = ["examples/**", "binder/requirements.txt", ".github/workflows/demos.yml"
 
 [[file]]
 held = "the sample pictures: the scanner that measured their scores and positions, moved when they are scanned again"
-paths = ["docs/assets/scenes/**", "docs/assets/samples/**"]
+paths = ["docs/assets/scenes/**", "docs/assets/samples/**", "docs/assets/scan-problems/**"]
 
 [[file]]
 held = "the JitPack build of a tag, judged by its consumer"
@@ -428,7 +428,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 
@@ -440,7 +440,7 @@ match = 'packagist\.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v'
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "docs/guides/agents.mdx"]
-match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
+match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine|^which sets up MCP \S+, both on engine|`\)\. These files are copies for installation'
 
 [[line]]
 keep = "The dated run that built the public Arch recipe: a later version needs its own run."

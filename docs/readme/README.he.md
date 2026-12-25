@@ -116,7 +116,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## התקנה
 
-כל החבילות משתמשות באותו מנוע, ומבנה הדוח זהה בכולן. הגרסה הזמינה היא 0.14.1. דפי החבילות וחנויות התוספים הם ברובם באנגלית.
+כל החבילות משתמשות באותו מנוע, ומבנה הדוח זהה בכולן. הגרסה הזמינה היא 0.14.2. דפי החבילות וחנויות התוספים הם ברובם באנגלית.
 
 ### שורת הפקודה
 
@@ -241,7 +241,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | פלטפורמה | התקנה |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
-| אנדרואיד, בשפת Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")`</span> |
+| אנדרואיד, בשפת Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`</span> |
 | מערכות iOS ו־macOS, בשפת Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")`</span> |
 | <span dir="ltr">C#</span> ו־<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
@@ -337,7 +337,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## שאלות נפוצות
 
-**אני רואה את הקוד, אז למה הסורק לא מוצא אותו?**<br>בדרך כלל הקוד קטן מדי, מטושטש, חתוך או מודפס בלי שוליים לבנים. צלמו שוב מקרוב ובדיוק מלפנים, ונסו עם <span dir="ltr">`--budget-ms 0`</span>. במדריך יש דף על [קודים שלא נסרקים](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (באנגלית).
+**אני רואה את הקוד, אז למה הסורק לא מוצא אותו?**<br>בדרך כלל הקוד קטן מדי, מטושטש, חתוך או מודפס בלי שוליים לבנים. צלמו שוב מקרוב ובדיוק מלפנים, ונסו עם <span dir="ltr">`--budget-ms 0`</span>. שמונה סיבות עם תמונות: [למה הטלפון לא סורק קוד QR](https://qrcode-ai-com.github.io/he/qr-code-not-scanning/).
 
 **אפשר לקרוא כמה קודים מצילום אחד?**<br>כן. סריקה אחת מחפשת את כל הסוגים ומחזירה כל קוד עם המיקום שלו. אם אתם מצפים רק לסוגים מסוימים, ציינו אותם: <span dir="ltr">`--formats ean13,code128`</span>.
 

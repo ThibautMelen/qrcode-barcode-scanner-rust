@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## நிறுவுதல்
 
-எல்லாத் தொகுப்புகளும் ஒரே இயந்திரத்தைப் பயன்படுத்துகின்றன, அறிக்கையின் அமைப்பும் எங்கும் ஒன்றே. வெளியிடப்பட்ட பதிப்பு 0.14.1. தொகுப்புப் பக்கங்களும் நீட்டிப்புக் கடைகளும் பெரும்பாலும் ஆங்கிலத்தில் உள்ளன.
+எல்லாத் தொகுப்புகளும் ஒரே இயந்திரத்தைப் பயன்படுத்துகின்றன, அறிக்கையின் அமைப்பும் எங்கும் ஒன்றே. வெளியிடப்பட்ட பதிப்பு 0.14.2. தொகுப்புப் பக்கங்களும் நீட்டிப்புக் கடைகளும் பெரும்பாலும் ஆங்கிலத்தில் உள்ளன.
 
 ### கட்டளை வரி
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | தளம் | நிறுவுதல் |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C#, .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## அடிக்கடி கேட்கப்படும் கேள்விகள்
 
-**எனக்குக் குறியீடு தெரிகிறது, ஸ்கேனருக்கு ஏன் கிடைக்கவில்லை?**<br>பெரும்பாலும் குறியீடு மிகச் சிறியதாக, மங்கலாக, வெட்டுப்பட்டதாக, அல்லது வெள்ளை ஓரம் இல்லாமல் அச்சிடப்பட்டதாக இருக்கும். அருகிலிருந்தும் நேர் எதிரிலிருந்தும் மீண்டும் புகைப்படம் எடுத்து, `--budget-ms 0` உடன் முயலுங்கள். [ஸ்கேன் ஆகாத குறியீடுகள்](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) பற்றிய பக்கம் வழிகாட்டியில் உள்ளது (ஆங்கிலத்தில்).
+**எனக்குக் குறியீடு தெரிகிறது, ஸ்கேனருக்கு ஏன் கிடைக்கவில்லை?**<br>பெரும்பாலும் குறியீடு மிகச் சிறியதாக, மங்கலாக, வெட்டுப்பட்டதாக, அல்லது வெள்ளை ஓரம் இல்லாமல் அச்சிடப்பட்டதாக இருக்கும். அருகிலிருந்தும் நேர் எதிரிலிருந்தும் மீண்டும் புகைப்படம் எடுத்து, `--budget-ms 0` உடன் முயலுங்கள். படங்களுடன் எட்டுக் காரணங்கள்: [QR குறியீடு ஏன் ஸ்கேன் ஆகவில்லை](https://qrcode-ai-com.github.io/ta/qr-code-scan-aagavillai/).
 
 **ஒரே புகைப்படத்தில் பல குறியீடுகளைப் படிக்க முடியுமா?**<br>முடியும். ஒரு ஸ்கேன் எல்லா வடிவங்களையும் தேடி, ஒவ்வொரு குறியீட்டையும் அதன் இடத்துடன் தரும். சில வடிவங்களை மட்டும் எதிர்பார்த்தால் அவற்றைக் குறிப்பிடுங்கள்: `--formats ean13,code128`.
 

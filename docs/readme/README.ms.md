@@ -99,7 +99,7 @@ Lapan [gambar ujian](../assets/scenes/README.md) dan teks tepat bagi setiap kod 
 
 ## Pemasangan
 
-Semua pakej menggunakan enjin yang sama dan bentuk laporannya sama di mana-mana. Versi yang diterbitkan ialah 0.14.1. Halaman pakej dan kedai sambungan kebanyakannya dalam bahasa Inggeris.
+Semua pakej menggunakan enjin yang sama dan bentuk laporannya sama di mana-mana. Versi yang diterbitkan ialah 0.14.2. Halaman pakej dan kedai sambungan kebanyakannya dalam bahasa Inggeris.
 
 ### Baris perintah
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Pemasangan |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, dalam Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, dalam Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS dan macOS, dalam Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Kod Aztec yang tersasar dari tengah gambar, atau kod Aztec atau PDF417 yang terl
 
 ## Soalan lazim
 
-**Saya nampak kod itu, mengapa pengimbas tidak menemuinya?**<br>Biasanya kod itu terlalu kecil, kabur, terpotong atau dicetak tanpa jidar putih. Ambil semula gambar dengan lebih dekat dan tepat dari hadapan, kemudian cuba dengan `--budget-ms 0`. Panduan mempunyai halaman tentang [kod yang tidak dapat diimbas](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (dalam bahasa Inggeris).
+**Saya nampak kod itu, mengapa pengimbas tidak menemuinya?**<br>Biasanya kod itu terlalu kecil, kabur, terpotong atau dicetak tanpa jidar putih. Ambil semula gambar dengan lebih dekat dan tepat dari hadapan, kemudian cuba dengan `--budget-ms 0`. Lapan punca dengan foto: [mengapa kod QR tidak boleh diimbas](https://qrcode-ai-com.github.io/ms/kod-qr-tidak-boleh-diimbas/).
 
 **Bolehkah ia membaca beberapa kod dalam satu gambar?**<br>Boleh. Satu imbasan mencari semua format dan memulangkan setiap kod bersama kedudukannya. Jika anda hanya menjangkakan format tertentu, namakannya: `--formats ean13,code128`.
 

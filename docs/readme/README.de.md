@@ -99,7 +99,7 @@ Alle acht [Testfotos](../assets/scenes/README.md) liegen mit dem genauen Text ih
 
 ## Installation
 
-In jedem Paket steckt dieselbe Engine, und der Bericht ist überall gleich aufgebaut. Die veröffentlichte Version ist 0.14.1.
+In jedem Paket steckt dieselbe Engine, und der Bericht ist überall gleich aufgebaut. Die veröffentlichte Version ist 0.14.2.
 
 ### Kommandozeile
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Für | Installation |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android mit Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android mit Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS und macOS mit Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# und .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Ein Aztec-Code außerhalb der Bildmitte oder ein stark gedrehter Aztec- oder PDF
 
 ## Häufige Fragen
 
-**Warum wird kein Code gefunden, obwohl ich einen sehe?**<br>Meistens ist er zu klein, unscharf, abgeschnitten oder ohne weißen Rand gedruckt. Mach das Foto noch einmal, näher und gerade von vorn, und starte mit `--budget-ms 0`. Mehr dazu auf der Seite [Code lässt sich nicht scannen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (auf Englisch).
+**Warum wird kein Code gefunden, obwohl ich einen sehe?**<br>Meistens ist er zu klein, unscharf, abgeschnitten oder ohne weißen Rand gedruckt. Mach das Foto noch einmal, näher und gerade von vorn, und starte mit `--budget-ms 0`. Acht Ursachen mit Bildern: [warum ein QR-Code nicht funktioniert](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
 
 **Kann ich mehrere Codes auf einem Foto lesen?**<br>Ja. Ein Scan sucht alle Formate und liefert jeden Code mit seiner Position. Brauchst du nur bestimmte Formate, nenne sie: `--formats ean13,code128`.
 

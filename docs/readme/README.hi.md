@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## इंस्टॉल करना
 
-सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.14.1 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
+सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.14.2 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
 
 ### कमांड लाइन
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | प्लैटफ़ॉर्म | इंस्टॉल करना |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# और .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## अक्सर पूछे जाने वाले सवाल
 
-**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। गाइड में [स्कैन न होने वाले कोड](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) पर एक पेज है (अंग्रेज़ी में)।
+**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। फ़ोटो के साथ आठ वजहें: [क्यूआर कोड स्कैन क्यों नहीं होता](https://qrcode-ai-com.github.io/hi/qr-code-not-scanning/)।
 
 **क्या एक फ़ोटो से कई कोड पढ़े जा सकते हैं?**<br>हाँ। एक स्कैन सभी फ़ॉर्मैट खोजता है और हर कोड उसकी जगह के साथ देता है। अगर आपको कुछ ही फ़ॉर्मैट चाहिए, तो उनके नाम दीजिए: `--formats ean13,code128`।
 

@@ -101,7 +101,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## 安装
 
-所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.14.1。各软件包和扩展商店的页面大多是英文。
+所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.14.2。各软件包和扩展商店的页面大多是英文。
 
 ### 命令行
 
@@ -190,7 +190,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 适用于 | 安装方式 |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# 和 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -278,7 +278,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## 常见问题
 
-**明明能看到码，为什么找不到？**<br>多半是因为码太小、模糊、被裁掉一部分，或者印刷时四周没有留白。请靠近一些，从正面重新拍摄，再加上 `--budget-ms 0` 试一次。指南里有一页专门讲[扫不出来的码](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英文）。
+**明明能看到码，为什么找不到？**<br>多半是因为码太小、模糊、被裁掉一部分，或者印刷时四周没有留白。请靠近一些，从正面重新拍摄，再加上 `--budget-ms 0` 试一次。八个原因，附照片：[二维码为什么扫不出来](https://qrcode-ai-com.github.io/zh-cn/qr-code-not-scanning/)。
 
 **一张照片能读取多个码吗？**<br>能。每次扫描都会查找所有格式，并返回每个码及其位置。如果只需要某几种格式，请写出名称：`--formats ean13,code128`。
 

@@ -99,7 +99,7 @@ De acht [testfoto’s](../assets/scenes/README.md) en de exacte tekst van elke c
 
 ## Installeren
 
-Elk pakket gebruikt dezelfde engine en het rapport heeft overal dezelfde opbouw. De versie die je nu kunt downloaden is 0.14.1. De pagina’s van de pakketten en in de extensiewinkels zijn meestal in het Engels.
+Elk pakket gebruikt dezelfde engine en het rapport heeft overal dezelfde opbouw. De versie die je nu kunt downloaden is 0.14.2. De pagina’s van de pakketten en in de extensiewinkels zijn meestal in het Engels.
 
 ### Opdrachtregel
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Voor | Installatie |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, met Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, met Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS en macOS, met Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Een Aztec-code die niet in het midden van de afbeelding staat, of een Aztec-code
 
 ## Veelgestelde vragen
 
-**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. De handleiding heeft een pagina over [codes die niet scannen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in het Engels).
+**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. Acht oorzaken met foto’s: [waarom een QR-code niet werkt](https://qrcode-ai-com.github.io/nl/qr-code-werkt-niet/).
 
 **Kan hij meerdere codes uit één foto lezen?**<br>Ja. Eén scan zoekt naar alle types en geeft elke code met zijn plek. Verwacht je alleen bepaalde types, noem ze dan: `--formats ean13,code128`.
 

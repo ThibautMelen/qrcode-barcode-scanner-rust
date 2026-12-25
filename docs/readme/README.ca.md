@@ -99,7 +99,7 @@ Les vuit [fotos de prova](../assets/scenes/README.md) i el text exacte de cada c
 
 ## Instal·lació
 
-Tots els paquets fan servir el mateix motor i l'informe té la mateixa forma a tot arreu. La versió publicada és la 0.14.1. Les pàgines dels paquets i les botigues d'extensions són gairebé totes en anglès.
+Tots els paquets fan servir el mateix motor i l'informe té la mateixa forma a tot arreu. La versió publicada és la 0.14.2. Les pàgines dels paquets i les botigues d'extensions són gairebé totes en anglès.
 
 ### Línia d'ordres
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Plataforma | Instal·lació |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, en Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, en Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS i macOS, en Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# i .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Un codi Aztec que no és al centre de la imatge, o un codi Aztec o PDF417 molt i
 
 ## Preguntes freqüents
 
-**Jo veig el codi, per què no el troba?**<br>Gairebé sempre és massa petit, borrós, retallat o imprès sense marge blanc. Torna a fer la foto de més a prop i ben de cara, i prova amb `--budget-ms 0`. La guia té una pàgina sobre els [codis que no s'escanegen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en anglès).
+**Jo veig el codi, per què no el troba?**<br>Gairebé sempre és massa petit, borrós, retallat o imprès sense marge blanc. Torna a fer la foto de més a prop i ben de cara, i prova amb `--budget-ms 0`. Vuit causes amb fotos: [per què no funciona un codi QR](https://qrcode-ai-com.github.io/ca/codi-qr-no-funciona/).
 
 **Pot llegir diversos codis d'una sola foto?**<br>Sí. Un escaneig busca tots els formats i retorna cada codi amb la seva posició. Si només esperes alguns formats, digues quins: `--formats ean13,code128`.
 

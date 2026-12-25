@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## 설치
 
-모든 패키지가 같은 엔진을 쓰고, 결과의 구조도 어디서나 같습니다. 지금 받을 수 있는 버전은 0.14.1입니다. 패키지 저장소와 확장 프로그램 스토어의 페이지는 대부분 영어로 되어 있습니다.
+모든 패키지가 같은 엔진을 쓰고, 결과의 구조도 어디서나 같습니다. 지금 받을 수 있는 버전은 0.14.2입니다. 패키지 저장소와 확장 프로그램 스토어의 페이지는 대부분 영어로 되어 있습니다.
 
 ### 명령줄
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 대상 | 설치 방법 |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android(Kotlin)<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android(Kotlin)<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS와 macOS(Swift)<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C#과 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ ISO 15415를 참고한 측정이며 인증을 대신하지는 않습니다. [점
 
 ## 자주 묻는 질문
 
-**눈에는 코드가 보이는데 왜 찾지 못하나요?**<br>코드가 너무 작거나 흐릿하거나 잘렸거나, 둘레에 흰 여백 없이 인쇄된 경우가 많습니다. 더 가까이에서 정면으로 다시 찍고 `--budget-ms 0`을 붙여 실행해 보세요. 안내서에 [읽히지 않는 코드](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)(영어)를 다룬 페이지가 있습니다.
+**눈에는 코드가 보이는데 왜 찾지 못하나요?**<br>코드가 너무 작거나 흐릿하거나 잘렸거나, 둘레에 흰 여백 없이 인쇄된 경우가 많습니다. 더 가까이에서 정면으로 다시 찍고 `--budget-ms 0`을 붙여 실행해 보세요. 사진으로 보는 여덟 가지 원인: [QR코드 인식이 안 되는 이유](https://qrcode-ai-com.github.io/ko/qr-code-not-scanning/).
 
 **사진 한 장에서 코드를 여러 개 읽을 수 있나요?**<br>네. 한 번 스캔할 때 모든 형식을 찾고, 코드마다 위치를 함께 알려 줍니다. 필요한 형식만 찾으려면 이름을 적으세요. `--formats ean13,code128`
 

@@ -99,7 +99,7 @@ Cele opt [fotografii de test](../assets/scenes/README.md) și textul exact al fi
 
 ## Instalare
 
-Toate pachetele folosesc același motor, iar raportul arată la fel peste tot. Versiunea publicată este 0.14.1. Paginile pachetelor și magazinele de extensii sunt în mare parte în engleză.
+Toate pachetele folosesc același motor, iar raportul arată la fel peste tot. Versiunea publicată este 0.14.2. Paginile pachetelor și magazinele de extensii sunt în mare parte în engleză.
 
 ### Linia de comandă
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platformă | Instalare |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, în Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, în Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS și macOS, în Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# și .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -276,7 +276,7 @@ Un cod Aztec care nu se află în centrul imaginii, precum și un Aztec sau un P
 
 ## Întrebări frecvente
 
-**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Ghidul are o pagină despre [codurile care nu se scanează](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (în engleză).
+**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Opt cauze cu poze: [de ce nu funcționează un cod QR](https://qrcode-ai-com.github.io/ro/codul-qr-nu-functioneaza/).
 
 **Poate citi mai multe coduri dintr-o singură fotografie?**<br>Da. O scanare caută toate formatele și întoarce fiecare cod cu poziția lui. Dacă aștepți doar anumite formate, numește-le: `--formats ean13,code128`.
 
