@@ -1,5 +1,5 @@
 ---
-english: ad83eff94128
+english: c3ce3e78b747
 myst:
   html_meta:
     description: Python用のQRコード・バーコードリーダーをPyPIからインストールする方法。Linux、macOS、Windows用のビルド済みwheelがあり、CPython 3.9以降で動きます。システムライブラリは不要です。
@@ -22,7 +22,7 @@ print(qr.__version__)
 ```
 
 ```text
-0.14.2
+0.15.0
 ```
 
 `ModuleNotFoundError`が出るときは、別のPythonにインストールされています。単独の`pip`コマンドではなく、上のように、プログラムを動かす`python`でインストールしてください。`python -c "import sys; print(sys.executable)"`で、そのPythonの場所が表示されます。仮想環境なら、環境のフォルダーの中のパスになります。
@@ -32,7 +32,7 @@ print(qr.__version__)
 バージョンを正確に固定し、ソースからのビルドを行わないようにします。ビルド済みのwheelなら、Rustのコンパイラは必要ありません。
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.15.0
 ```
 
 ## ビルド済みwheelがある環境
@@ -46,9 +46,9 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
 
 合うwheelがないと、pipは次のエラーを出します。これはPython 3.8での例です。
 
-> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.2
+> ERROR: No matching distribution found for qrcode-barcode-scanner==0.15.0
 
-そのすぐ上の行に、お使いのPythonでインストールできるバージョンが並びます。Pythonのバージョンとシステムを[このリリースのファイル一覧](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/#files)と見比べて、新しいPythonを使ってください。ARM64のAlpine用のwheelはありません。Debianベースのイメージを使うか、Rustのコンパイラでソースからビルドしてください。
+そのすぐ上の行に、お使いのPythonでインストールできるバージョンが並びます。Pythonのバージョンとシステムを[このリリースのファイル一覧](https://pypi.org/project/qrcode-barcode-scanner/0.15.0/#files)と見比べて、新しいPythonを使ってください。ARM64のAlpine用のwheelはありません。Debianベースのイメージを使うか、Rustのコンパイラでソースからビルドしてください。
 
 ## 読み取れるコードの種類
 
@@ -93,6 +93,6 @@ Pythonのない人には、オンラインの[QRコード読み取り](https://q
 
 ## ライセンス
 
-パッケージは`MIT AND Apache-2.0`で、商用でも無料で使えます。プロジェクト自身のコードはMITです。GS1 Barcode Syntax Dictionaryと、rxingをもとにした読み取りのコードはApache-2.0のままで、その表示はwheelに入っています。
+パッケージは`MIT AND Apache-2.0 AND ISC`で、商用でも無料で使えます。プロジェクト自身のコードはMITです。GS1 Barcode Syntax Dictionaryと、rxingをもとにした読み取りのコードはApache-2.0、quircをもとにしたQRコードの検出のコードはISCのままで、それぞれの表示はwheelに入っています。
 
 次は、[QRコードを読み取る](read-qr-codes.md)か[バーコードを読み取る](read-barcodes.md)へ進んでください。

@@ -1,5 +1,5 @@
 ---
-english: fbbf69c1a94a
+english: a5e71feece3d
 myst:
   html_meta:
     description: Alle Felder des Scan-Berichts in Python. Gefundene Codes, genauer Text und Bytes, Bedeutung, Position, Note, Hinweise, Ablauf und Versionen, mit echten Werten.
@@ -82,7 +82,7 @@ code128
 | `content.text` | der Text des Codes |
 | `content.raw` | die Bytes hinter dem Text, als Base64. Nimm sie, wenn `charset` den Wert `unknown` hat |
 | `payload` | was der Text bedeutet: sein Typ, `kind`, und Felder wie `url`, `ssid` oder `gtin` |
-| `occurrences` | wo jeder gedruckte Code steht, in Pixeln des Originalbildes |
+| `occurrences` | wo jeder gedruckte Code steht, in Pixeln des Originalbildes, und in einem Farbbild sein `red_ratio`: das rote Licht des dunklen Teils im Verhältnis zu dem des hellen Teils, `0.0` für Schwarz auf Weiß |
 | `meta` | bei einem QR-Code Version, Fehlerkorrektur und Maske |
 
 Die ursprünglichen Bytes bekommst du, indem du `raw` dekodierst:
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
+{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
 ```
 
 Ist `budget_exhausted` gleich `True`, hat die Zeit nicht gereicht. Eine leere Liste heißt dann „nicht fertig“ und nicht „kein Code“.

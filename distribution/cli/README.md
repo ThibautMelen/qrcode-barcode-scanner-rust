@@ -68,7 +68,7 @@ version (see [Updates](#updates)). On Linux or macOS, write the version to insta
 target, from the table above, in the first two lines:
 
 ```sh
-V=0.14.2
+V=0.15.0
 T=x86_64-unknown-linux-gnu
 A="qrcode-barcode-scanner-cli-$V-$T.tar.gz"
 S="qrcode-barcode-scanner-cli-$V-SHA256SUMS"
@@ -97,7 +97,7 @@ receives no line, for example after a mistyped target.
 On Windows, in PowerShell:
 
 ```powershell
-$V = '0.14.2'
+$V = '0.15.0'
 $A = "qrcode-barcode-scanner-cli-$V-x86_64-pc-windows-msvc.zip"
 $S = "qrcode-barcode-scanner-cli-$V-SHA256SUMS"
 $U = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V"
@@ -192,6 +192,7 @@ barcode label from a saved photo.
 |---|---|
 | `./qrscan --version` | `qrscan` and its version |
 | `./qrscan image.png` | the JSON scan report on stdout |
+| `./qrscan image.png --plain` | one line for each code: its format, a tab and its text |
 | `./qrscan image.png --pretty` | every code, in a terminal summary |
 | `./qrscan image.png --score-only` | only the score, from 0 to 100 |
 | `./qrscan --capabilities` | the readers compiled into this program, as JSON |
@@ -214,12 +215,17 @@ configuration, cache or state.
   reader of another one. The names are those a report uses, listed by
   `qrscan --capabilities`, and the report repeats them in `trace.formats`.
   Without the option every symbology is read.
+- `--plain`, from version 0.15.0, prints one line for each code: its format, a
+  tab and its text. A tab, a line break or a terminal sequence inside a text is
+  escaped, so a line always holds one code.
 - Decoded text is data from the image: `qrscan` never opens or follows it. The
   JSON report carries it as a JSON string, with control characters escaped;
-  `--pretty` also escapes invisible and direction-changing characters.
+  `--plain` and `--pretty` also escape invisible and direction-changing
+  characters.
 - `--pretty` and error messages are coloured on a terminal. `NO_COLOR` turns
   colour off, `CLICOLOR_FORCE` turns it on elsewhere, and `NO_COLOR` wins. The
-  JSON report and the `--score-only` value never contain colour codes.
+  JSON report, the lines of `--plain` and the `--score-only` value never contain
+  colour codes.
 - Windows PowerShell 5.1 re-encodes a program's output when `>` redirects it,
   which can alter non-ASCII text. To save a report unchanged, redirect through
   cmd.exe: `cmd /c ".\qrscan.exe image.png > report.json"`.
@@ -260,10 +266,13 @@ Which prebuilt qrscan file fits my system, and how do I verify it before I run i
 | Code | Meaning |
 |---|---|
 | `0` | At least one symbol was decoded. With `--score-only`, its score is the only output. `--capabilities`, `--version` and `--help` also exit 0. |
-| `1` | No symbol was decoded, in every output mode. In JSON and `--pretty` modes the report is still printed and is a valid result; it is final only when `trace.budget_exhausted` is `false`. With `--score-only`, stdout is empty and a notice goes to stderr. |
+| `1` | No symbol was decoded, in every output mode. In JSON and `--pretty` modes the report is still printed and is a valid result; it is final only when `trace.budget_exhausted` is `false`. With `--plain` and `--score-only`, stdout is empty and a notice goes to stderr. |
 | `2` | Invalid usage, unreadable input or a fault, listed below. Stdout is empty and the reason is on stderr. |
 | `3` | Only with `--score-only`: a symbol was decoded, but the budget ran out before its score was complete. Stdout is empty. Retry with a larger `--budget-ms`; with `--budget-ms 0` this code never occurs. |
-| `101` | `qrscan` panicked, for example because its output could not be written. The panic message is on stderr. |
+| `101` | `qrscan` panicked: a fault of the program. The panic message is on stderr. Before version 0.15.0, also when its output could not be written. |
+
+A program that stops reading early, as in `qrscan image.png | head -1`, changes nothing from version 0.15.0: the exit
+code is the one of the scan.
 
 Exit 2 covers:
 
@@ -277,6 +286,8 @@ Exit 2 covers:
 - an image file that cannot be read, such as a missing file or a directory;
 - a scan error, whose message ends with its code in brackets, for example
   `[QRS-001]` when the bytes are not a decodable image;
+- from version 0.15.0, an answer that cannot be written, for example on a full
+  disk;
 - with `--score-only`, a configuration that computes no score
   (`--profile frame`, or every stress axis skipped), or a contained internal
   fault that left the score absent.

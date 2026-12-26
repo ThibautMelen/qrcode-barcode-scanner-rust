@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.2.json"
+manifest = "v0.15.0.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -58,6 +58,10 @@ paths = ["distribution/docker/v0.14.1/**"]
 [[frozen]]
 why = "The recipe and record of the 0.14.2 container image: its inputs, labels and receipts pin the 0.14.2 release by hash, and its release BOM pins the recipe files."
 paths = ["distribution/docker/v0.14.2/**"]
+
+[[frozen]]
+why = "The recipe and record of the 0.15.0 container image: its inputs, labels and receipts pin the 0.15.0 release by hash, and its release BOM pins the recipe files."
+paths = ["distribution/docker/v0.15.0/**"]
 
 [[frozen]]
 why = "Written by its package manager. Regenerate it with that tool."
@@ -424,6 +428,16 @@ paths = [".github/workflows/destination-acceptance.yml"]
 match = 'IMAGE_ENGINE: '
 
 [[line]]
+held = "the Wasmer package, published by the owner after the release: moved once its registry serves it"
+paths = ["README.md", "distribution/README.md", "docs/guides/choosing-a-surface.mdx"]
+match = '^\| \[Wasmer registry\]|wasmer run --volume .* qrcode-ai-com/qrcode-barcode-scanner@'
+
+[[line]]
+held = "the Termux User Repository, whose maintainers merge each version"
+paths = ["distribution/README.md"]
+match = '\[merged: \S+ in TUR\]'
+
+[[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
@@ -431,7 +445,7 @@ match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 [[line]]
 held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
-match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
+match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native|^on every image\. Like that source, it is licensed .* Version \S+ is on the$'
 
 [[line]]
 held = "the PHP package on Packagist, with its own versions"
@@ -547,7 +561,7 @@ match = '\bqrcode 0\.14\.1 supplies'
 
 [[line]]
 keep = "What a version brought or ended."
-match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0'
+match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0|[Ff]rom (version )?0\.15\.0|[Bb]efore version 0\.15\.0|joined them in 0\.15\.0|0\.14\.2 or newer'
 
 [[line]]
 keep = "The licence that published archives retain."

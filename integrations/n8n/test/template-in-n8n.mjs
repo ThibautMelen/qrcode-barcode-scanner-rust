@@ -26,6 +26,7 @@ import { chmodSync, copyFileSync, mkdirSync, readFileSync, readdirSync, writeFil
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { covered } from './canvas-room.mjs';
 
 const { values: args } = parseArgs({
 	options: {
@@ -113,7 +114,7 @@ const packed = JSON.parse(execFileSync('tar', ['-xzOf', args.tarball, 'package/p
 assert.equal(installed.version, packed.version);
 assert.equal(installed.peerDependencies, undefined);
 const engine = JSON.parse(inN8n(`cat ${PACKAGE_DIR}/node_modules/${ENGINE}/package.json`));
-assert.equal(engine.version, '0.14.2');
+assert.equal(engine.version, '0.15.0');
 assert.deepEqual(JSON.parse(inN8n('cat ~/.n8n/nodes/package.json')).dependencies, { [PACKAGE]: packed.version });
 // The file n8n loads, resolved from ~/.n8n/nodes: found now, and gone after step 6.
 const NODE_FILE = `${PACKAGE}/dist/nodes/QrcodeBarcodeScanner/QrcodeBarcodeScanner.node.js`;
@@ -211,7 +212,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	const profile = { shipped: 'frame', default: DEFAULT_PROFILE }[key] ?? key;
 	for (const json of scanned) {
 		assert.equal(json.profile, profile);
-		assert.equal(json.engine, '0.14.2');
+		assert.equal(json.engine, '0.15.0');
 		assert.equal('report' in json, key !== 'shipped', `${key}: report kept only in the copies`);
 	}
 	const got = branches(runData);
@@ -222,7 +223,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	assert.ok(unreadable(got['Unreadable image'][0]));
 	if (key !== 'shipped') {
 		const mixed = scanned.find((json) => json.image.fileName === 'mixed.png');
-		assert.equal(mixed.report.versions.scanner, '0.14.2');
+		assert.equal(mixed.report.versions.scanner, '0.15.0');
 		assert.equal(mixed.report.trace.budget_exhausted, false);
 		mixedReports[key] = mixed.report;
 		if (args.reports) {
@@ -280,7 +281,7 @@ try {
 		const { chromium } = require('playwright');
 		const browser = await chromium.launch();
 		try {
-			const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, colorScheme: 'light' });
+			const page = await browser.newPage({ viewport: { width: 3200, height: 1400 }, deviceScaleFactor: 1, colorScheme: 'light' });
 			await page.goto(base + '/signin');
 			await page.evaluate((id) => localStorage.setItem('n8n-browserId', id), browserId);
 			await page.context().addCookies([{ name: 'n8n-auth', value: cookie.slice('n8n-auth='.length), url: base }]);
@@ -296,6 +297,10 @@ try {
 			const nodes = await page.locator('[data-test-id="canvas-node"]').count();
 			assert.ok(nodes >= template.nodes.length - 4, `the canvas shows the nodes (${nodes})`);
 			assert.equal(await page.getByText('Install this node to use it').count(), 0, 'the community node is installed');
+			// Every note, node and name has its own room, as this n8n draws them.
+			const crowded = await covered(page);
+			console.log(`canvas: ${crowded.length ? crowded.join('; ') : 'nothing covers anything else'}`);
+			assert.deepEqual(crowded, []);
 		} finally {
 			await browser.close();
 		}

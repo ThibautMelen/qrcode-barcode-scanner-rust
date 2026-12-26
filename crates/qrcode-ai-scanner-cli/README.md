@@ -87,6 +87,25 @@ How do I read every QR code and barcode in a folder of images from the command l
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## One line for each code
+
+From version 0.15.0, `--plain` prints the format and the text of each code, without another program:
+
+```sh
+qrscan label.jpg --plain
+```
+
+```text
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
+```
+
+A tab separates the two, so `qrscan label.jpg --plain | cut -f 2` gives the texts alone. When there is no code,
+nothing goes to stdout, and `no code found` goes to stderr.
+
+A code stays on its line whatever its text holds. A line break is shown as `\n`, a tab as `\t`, a terminal sequence as
+`\u{1b}` and a backslash as `\\`. The JSON report holds the exact text and its bytes.
+
 ## Read five codes in one picture
 
 <p align="center">
@@ -151,6 +170,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 | Option | What it does |
 |---|---|
+| `--plain` | Prints one line for each code: its format, a tab and its text. From version 0.15.0. |
 | `--pretty` | Prints every code for a person to read. The score judges the first one. |
 | `--formats ean13,code128` | Looks for these formats only. The names are the ones a report uses. |
 | `--profile fast` | Spends less time on each image. `full` is the default; `frame` decodes without a score. |
@@ -159,7 +179,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | `--retail mode1` | Groups GS1 codes by product number, the way a checkout scanner sends them. |
 | `--capabilities` | Lists the formats and readers built into this copy of `qrscan`. |
 
-The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/cli.mdx) covers every option, transparent images
+The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/cli.mdx) covers every option, transparent images
 and GS1 modes included.
 
 ## Exit codes
@@ -168,11 +188,14 @@ and GS1 modes included.
 |---|---|
 | `0` | At least one code was found, of any format. |
 | `1` | No code was found. |
-| `2` | The file or an option is not valid. The message on stderr starts with a `QRS` code. |
+| `2` | The file or an option is not valid, or the answer could not be written. One line on stderr says why. |
 | `3` | With `--score-only`: a code was read, but the time limit ended before its score was ready. |
 
 When the time limit cuts a scan, `trace.budget_exhausted` is `true` in the report, and an empty
 result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
+
+A program that stops reading early, as in `qrscan label.jpg | head -1`, changes nothing: the exit code is the one of the
+scan.
 
 ## Common errors
 
@@ -227,7 +250,7 @@ network request.
 This is a recorded scan of a parcel that holds the same two codes. `detections` holds one entry for
 each distinct content. Two printed copies of the same code are one entry with two `occurrences`,
 each with its measured position. A linear barcode can have two end points instead of four corners. The
-[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field.
+[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/01-report.md) describes every field.
 
 The quality score is a software measurement of a QR code. It does not replace a hardware verifier.
 `qrscan` never opens a link that it decodes.
@@ -306,9 +329,9 @@ The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP p
 
 Releases up to 0.10.1 were published as `qrcode-ai-scanner-cli`; both install `qrscan`.
 
-`qrscan` is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
-reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the
-crate carries both texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
+`qrscan` is `MIT AND Apache-2.0 AND ISC`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
+reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the QR
+code search derived from quirc is under ISC. The crate carries the three texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

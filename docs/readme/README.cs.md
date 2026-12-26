@@ -43,20 +43,20 @@ Tato čtečka QR kódů a čárových kódů má otevřený zdrojový kód a bě
 Na štítku tohoto balíku s meruňkami je jeden QR kód a jeden čárový kód. Nainstalujte `qrscan` přes Homebrew na macOS nebo Linuxu ([Windows a další systémy](#příkazový-řádek)) a pak přečtěte obrázek:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/cs/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Jedno skenování vrátí oba kódy: odkaz z QR kódu a kód zboží z čárového kódu.
 
 ```text
-["qr_code","https://qrcode-ai.com/cs-CZ"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/cs-CZ
+code128	STOCK-4827
 ```
 
-[`jq`](https://jqlang.org) tu ze zprávy vybírá dvě pole. Bez něj vypíše `qrscan parcel.jpg` celou zprávu ve formátu JSON včetně polohy každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže přehledné shrnutí.
+`--plain` tu pro každý kód vypíše jeden řádek s jeho formátem a textem. Bez `--plain` vypíše `qrscan parcel.jpg` celou zprávu ve formátu JSON včetně polohy každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže přehledné shrnutí.
 
 Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/cs/) čte vaše obrázky přímo v prohlížeči stejným jádrem.
 
@@ -92,14 +92,14 @@ Chcete si obrázek z trhu přečíst sami? Zrušte časový limit volbou `--budg
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/cs/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Osm [ukázkových obrázků](../assets/scenes/README.md) a přesný text každého kódu najdete v repozitáři (anglicky).
 
 ## Instalace
 
-Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.14.2. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
+Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.15.0. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
 
 ### Příkazový řádek
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Instalace |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -328,6 +328,6 @@ Podrobná dokumentace je v angličtině: [příručka s cvičeními](https://qrc
 
 Máte kód, který nejde přečíst? Založte [hlášení](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) s fotkou a verzí, kterou používáte. Bezpečnostní chyby hlaste podle [bezpečnostních zásad](../../SECURITY.md) (anglicky).
 
-Zdrojový kód projektu má [licenci MIT](../../LICENSE), balíčky, které obsahují jádro, mají `MIT AND Apache-2.0`. Můžete je používat, upravovat i šířit dál, a to i v placeném produktu, pokud zachováte texty licencí. [Průvodce licencemi](../../LICENSING.md) (anglicky) probírá každý balíček.
+Zdrojový kód projektu má [licenci MIT](../../LICENSE), balíčky, které obsahují jádro, mají `MIT AND Apache-2.0 AND ISC`. Můžete je používat, upravovat i šířit dál, a to i v placeném produktu, pokud zachováte texty licencí. [Průvodce licencemi](../../LICENSING.md) (anglicky) probírá každý balíček.
 
 <sub>Názvy a loga jazyků a nástrojů patří jejich vlastníkům. Tady jen označují daný nástroj a neznamenají partnerství. Značky, akce a ceny na obrázcích jsou vymyšlené.</sub>

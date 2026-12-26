@@ -43,20 +43,20 @@
 Η ετικέτα σε αυτό το δέμα με μανταρίνια έχει έναν κωδικό QR και ένα barcode. Εγκαταστήστε το `qrscan` με το Homebrew σε macOS ή Linux ([Windows και άλλα συστήματα](#γραμμή-εντολών)) και διαβάστε την εικόνα:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Μία σάρωση δίνει και τους δύο κωδικούς: τον σύνδεσμο του κωδικού QR και τον κωδικό είδους του barcode.
 
 ```text
-["qr_code","https://qrcode-ai.com/el-GR"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/el-GR
+code128	STOCK-4827
 ```
 
-Εδώ το [`jq`](https://jqlang.org) διαλέγει δύο πεδία της αναφοράς. Χωρίς αυτό, το `qrscan parcel.jpg` γράφει ολόκληρη την αναφορά σε JSON, με τη θέση κάθε κωδικού στην εικόνα, ενώ το `qrscan parcel.jpg --pretty` δείχνει μια σύνοψη που διαβάζεται εύκολα.
+Εδώ το `--plain` γράφει μία γραμμή για κάθε κωδικό, με τη μορφή και το κείμενό του. Χωρίς αυτό, το `qrscan parcel.jpg` γράφει ολόκληρη την αναφορά σε JSON, με τη θέση κάθε κωδικού στην εικόνα, ενώ το `qrscan parcel.jpg --pretty` δείχνει μια σύνοψη που διαβάζεται εύκολα.
 
 Θέλετε να δοκιμάσετε χωρίς εγκατάσταση; Αυτή η [σελίδα επίδειξης](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/el/) διαβάζει τις εικόνες σας μέσα στο πρόγραμμα περιήγησης, με την ίδια μηχανή.
 
@@ -92,14 +92,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Οι οκτώ [εικόνες παραδείγματος](../assets/scenes/README.md) και το ακριβές κείμενο κάθε κωδικού βρίσκονται στο αποθετήριο (στα αγγλικά).
 
 ## Εγκατάσταση
 
-Όλα τα πακέτα χρησιμοποιούν την ίδια μηχανή και η αναφορά έχει παντού την ίδια δομή. Η δημοσιευμένη έκδοση είναι η 0.14.2. Οι σελίδες των πακέτων και τα καταστήματα επεκτάσεων είναι κυρίως στα αγγλικά.
+Όλα τα πακέτα χρησιμοποιούν την ίδια μηχανή και η αναφορά έχει παντού την ίδια δομή. Η δημοσιευμένη έκδοση είναι η 0.15.0. Οι σελίδες των πακέτων και τα καταστήματα επεκτάσεων είναι κυρίως στα αγγλικά.
 
 ### Γραμμή εντολών
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Πλατφόρμα | Εγκατάσταση |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# και .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -328,6 +328,6 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 Έχετε έναν κωδικό που δεν διαβάζεται; Ανοίξτε ένα [αίτημα](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) με τη φωτογραφία και την έκδοση που χρησιμοποιείτε. Τα κενά ασφαλείας αναφέρονται σύμφωνα με την [πολιτική ασφαλείας](../../SECURITY.md) (στα αγγλικά).
 
-Ο κώδικας του έργου διατίθεται με [άδεια MIT](../../LICENSE) και τα πακέτα που περιέχουν τη μηχανή με `MIT AND Apache-2.0`. Μπορείτε να τα χρησιμοποιείτε, να τα τροποποιείτε και να τα διανέμετε, ακόμη και σε προϊόν επί πληρωμή, αρκεί να κρατάτε τα κείμενα των αδειών. Ο [οδηγός αδειών](../../LICENSING.md) (στα αγγλικά) εξετάζει κάθε πακέτο.
+Ο κώδικας του έργου διατίθεται με [άδεια MIT](../../LICENSE) και τα πακέτα που περιέχουν τη μηχανή με `MIT AND Apache-2.0 AND ISC`. Μπορείτε να τα χρησιμοποιείτε, να τα τροποποιείτε και να τα διανέμετε, ακόμη και σε προϊόν επί πληρωμή, αρκεί να κρατάτε τα κείμενα των αδειών. Ο [οδηγός αδειών](../../LICENSING.md) (στα αγγλικά) εξετάζει κάθε πακέτο.
 
 <sub>Τα ονόματα και τα λογότυπα των γλωσσών και των εργαλείων ανήκουν στους κατόχους τους. Εδώ δείχνουν μόνο το εργαλείο και δεν σημαίνουν συνεργασία. Οι μάρκες, η εκδήλωση και οι τιμές στις εικόνες είναι φανταστικές.</sub>

@@ -72,6 +72,22 @@ mod decimal {
         ser.serialize_f64(of(*value))
     }
 
+    /// An optional `f32` field.
+    #[allow(
+        clippy::ref_option,
+        clippy::trivially_copy_pass_by_ref,
+        reason = "serde's serialize_with passes the field by reference"
+    )]
+    pub(super) fn serialize_option<S: Serializer>(
+        value: &Option<f32>,
+        ser: S,
+    ) -> Result<S::Ok, S::Error> {
+        match value {
+            Some(value) => ser.serialize_some(&of(*value)),
+            None => ser.serialize_none(),
+        }
+    }
+
     /// An array of `f32` fields, element by element, in serde's own array
     /// shape (a tuple).
     pub(super) fn serialize_array<S: Serializer, const N: usize>(
@@ -487,6 +503,24 @@ pub struct Detection {
 pub struct Occurrence {
     /// What a reader measured of it, as measured.
     pub geometry: OccurrenceGeometry,
+    /// The red light its dark part sends back over the red light its light
+    /// part does (spec/01 § Occurrences): 0 for black on white, near 1 when
+    /// the two hold the same red, over 1 when the dark part holds more. An
+    /// estimate from the red channel of this picture, in linear light and to
+    /// a thousandth, not a measure of ink: a deep red ink can look dark on a
+    /// screen and reflect most of a red light. `None` (key absent): the
+    /// picture has no colour or was read over a background the scanner chose,
+    /// the geometry is neither a quad nor a segment, or its pixels cannot be
+    /// parted or hold no red to compare.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "decimal::serialize_option"
+        )
+    )]
+    pub red_ratio: Option<f32>,
 }
 
 /// What a reader measured of one symbol, in stored-pixel image
@@ -1116,12 +1150,15 @@ impl Versions {
     pub fn current() -> Self {
         Self {
             scanner: env!("CARGO_PKG_VERSION").to_owned(),
-            // pipeline 5: every physical copy of a content measured as an
+            // pipeline 6: more linear symbologies held for a second agreeing
+            // line, the light of a retail number's own row checked, a second
+            // look around the QR Codes already read, a small copy read last.
+            // Pipeline 5: every physical copy of a content measured as an
             // occurrence (equal linear copies no longer collapse in the
             // multiple reader) and the capacities a scan reached published.
             // Pipeline 4: native-resolution linear completion after a QR
             // pyramid read, plus independently confirmed DataBar reads.
-            pipeline: 5,
+            pipeline: 6,
             // score contract 6: the correction margin measured in the image
             // (the widest verified sampling of the symbol, whatever read
             // it), so one design keeps one margin at every export size;
@@ -1295,8 +1332,9 @@ pub struct RetailPack {
     )]
     pub gtin_native: Option<String>,
     /// The detections that carry the GTIN, by index in
-    /// [`ScanReport::detections`], ascending: each a conformant GS1 element
-    /// string or GS1 Digital Link URI.
+    /// [`ScanReport::detections`], ascending: each a GS1 element string or
+    /// GS1 Digital Link URI whose data has no issue (a Digital Link may have
+    /// issues of the URI's form alone).
     pub members: Vec<u32>,
     /// The member whose data is transmitted: in mode 1 the first EAN/UPC
     /// member, else the first member; in modes 2 and 3 a QR Code or Data
@@ -1541,6 +1579,7 @@ mod tests {
                         ],
                         reader: Some(EngineKind::Rqrr),
                     },
+                    red_ratio: Some(0.631),
                 }],
             }],
             score: Some(full_score()),
@@ -1704,9 +1743,9 @@ mod tests {
         let v = Versions::current();
         assert_eq!(v.scanner, env!("CARGO_PKG_VERSION"));
         assert_eq!(
-            v.pipeline, 5,
-            "pipeline v5 = occurrences of every physical copy and the capacities \
-             reached; a bump must be deliberate"
+            v.pipeline, 6,
+            "pipeline v6 = more linear reads held for a second line, a second \
+             look around the QR Codes read, a small copy; a bump must be deliberate"
         );
         assert_eq!(
             v.score_contract, 6,

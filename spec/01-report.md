@@ -522,7 +522,8 @@ where each physical copy of that content was measured: at least one, at most
     "points": [Point],            // quad 4 · segment 2 · partial 1..8 · unavailable 0
     "reader": "rxing" | "rqrr" | null  // the reader that measured the points;
                                   // null exactly when "unavailable"
-  }
+  },
+  "red_ratio": number             // optional: "The red of a copy", below
 }
 ```
 
@@ -611,6 +612,46 @@ symbol's outer corners, corrected for rqrr's anchor. The two can differ by
 a module or more; never derive one from the other. A content that is
 reconciled once has one primary score whatever its number of copies.
 
+**The red of a copy.** `red_ratio` is the red light the dark part of a copy
+sends back over the red light its light part does. It is 0 for black on
+white, 0.631 for `#d00000` on white, near 1 when the two parts hold the same
+red, and over 1 when the dark part holds more (a red on a light green). The
+dark part is the darker one in grey: the bars of an ordinary code, the ground
+of a code printed light on dark.
+
+- *Where.* On the pixels the caller gave: the row a `segment` lies on and two
+  on each side, or an even grid inside a `quad`. The other kinds are not
+  measured.
+- *How.* The greys of those pixels are parted in two (Otsu's method); the
+  darkest quarter of the dark pixels and the lightest quarter of the light
+  ones are kept, away from the edges a blur mixes; the ratio is that of the
+  median red of each, through the sRGB curve (IEC 61966-2-1), rounded to a
+  thousandth.
+- *What it is not.* An estimate from a picture, never a measure of ink. The
+  red of a picture is a wide band, and the colours were chosen, photographed
+  or converted before they came here: a deep red ink can look dark on a
+  screen and still reflect most of a red light, so a low number proves
+  nothing about a print. A JPEG that
+  stores colour at half size can lower the ratio of a red symbol, the more so
+  when its modules are small (0.51 for that `#d00000` in the fixture
+  `symbology/qr-red-half-chroma.jpg`, whose modules are 3 pixels wide).
+- *Absent*, never 0, when the picture has no colour (grey pixels, a file
+  whose format holds none), when it is partly transparent (its background is
+  the scanner's choice, § Alpha), when the copy is `partial` or
+  `unavailable`, when a part has fewer than 8 pixels or the two are less than
+  16 grey levels apart, when the light part has less than 8 of red out of
+  255, and in the reports of versions before this field. A grey picture saved
+  with three equal channels cannot be told from a colour picture of a black
+  code: it has the ratio of its greys.
+- *What reads it.* Nothing in the scanner: no detection, score, grade or hint
+  depends on it, and the scanner states no limit for it. A reader who needs
+  one can compare it with the half that the
+  [GS1 General Specifications](https://ref.gs1.org/standards/genspecs/) give
+  for a linear barcode measured by a verifier (release 26, section
+  5.12.5.11.1: the reflectance of at least one bar is at most half the
+  highest reflectance), keeping in mind that a verifier measures the print
+  with its own light.
+
 ## PipelineTrace
 
 ```jsonc
@@ -679,7 +720,7 @@ establish; a confirmation decode's reads are counted nowhere
 // `scanner` is illustrative — it carries whatever workspace release produced
 // the report. `pipeline` and `score_contract` are the normative compatibility
 // anchors (bumped only on breaking / semantic change).
-{ "scanner": "0.14.2", "pipeline": 5, "score_contract": 6 }
+{ "scanner": "0.15.0", "pipeline": 6, "score_contract": 6 }
 ```
 
 ## Capabilities
@@ -885,19 +926,32 @@ budget and the trace are those of the same scan without the option.
 
 Semantics, normative:
 
-- **Members.** A detection joins a pack when its payload is conformant
-  GS1 data that carries a GTIN: a `gs1` payload with `conformant: true`
-  and a `gtin` (an EAN/UPC symbol, a GS1 `DataBar`, an ITF-14, FNC1 data in
-  a GS1 carrier), or a `gs1_digital_link` payload with `conformant: true`,
-  a `gtin` and an `element_string` (spec/05). Anything else stays out of
-  every pack and is never transmitted: a URL, text, GS1 syntax read
-  without FNC1 in first position, GS1 data or a Digital Link in a
-  symbology that does not carry it, a compressed Digital Link URI, a
-  `DataBar` known to continue in a 2D component that was not read (its
-  payload is then not conformant), an EAN/UPC symbol whose digits are a
-  Restricted Circulation Number (`restricted_circulation` below). Every
-  detection stays in `detections`, members included. A `DataBar` whose decoder does not report that link is
-  its GTIN alone (05-payloads.md) and joins the pack of that GTIN.
+- **Members.** A detection joins a pack when its payload is GS1 data
+  without an issue that carries a GTIN: a `gs1` payload with
+  `conformant: true` and a `gtin` (an EAN/UPC symbol, a GS1 `DataBar`, an
+  ITF-14, FNC1 data in a GS1 carrier), or a `gs1_digital_link` payload with
+  a `gtin` and an `element_string` (spec/05) in a QR Code or a Data Matrix.
+  Anything else stays out of every pack and is never transmitted: a URL,
+  text, GS1 syntax read without FNC1 in first position, GS1 data or a
+  Digital Link in a symbology that does not carry it, a Digital Link whose
+  GS1 data has an issue, a compressed Digital Link URI, a `DataBar` known to
+  continue in a 2D component that was not read (its payload is then not
+  conformant), an EAN/UPC symbol whose digits are a Restricted Circulation
+  Number (`restricted_circulation` below). Every detection stays in
+  `detections`, members included. A `DataBar` whose decoder does not report
+  that link is its GTIN alone (05-payloads.md) and joins the pack of that
+  GTIN.
+- **A Digital Link with issues of the URI's form alone is a member**,
+  although it is not conformant: a sign to percent-encode, an invalid
+  escape, a character outside the URI character set, a host that no domain
+  name writes, a trailing slash, a legacy form that the option reads
+  (05-payloads.md § GS1 Digital Link). Its GTIN and its other values are read
+  and checked as those of a conformant link, so to leave it out would lose
+  the product at the till for a fault of the address. Its payload still says
+  `conformant: false` and names each issue, for whoever prints the next
+  label. The compressed URI is the one form that stays out: it carries no
+  check digit, so its GTIN is in doubt, and its payload states neither a
+  `gtin` nor an `element_string`.
 - **Grouping.** Members with the same `gtin` form one pack; packs come in
   the order of their first member, and each lists its members in
   detection order. Two physical items with the same GTIN in one image are

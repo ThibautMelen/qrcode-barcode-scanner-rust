@@ -8,6 +8,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **The Ruby gem has its own release tag.** `gem-vX.Y.Z` publishes the gem of a
+  released engine to rubygems.org, on a commit whose engine sources are the ones
+  of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
+  the first push names the account that owns the gem, as rubygems.org asks.
+
+## 0.15.0 — 2026-12-26
+
+### Added
+
 - **A small copy of the picture is read for QR codes.** A scan that has found
   no QR code or other matrix code ends with one more look, at a copy of 224
   pixels a side at most. That small, the texture drawn over an artistic code
@@ -28,9 +37,81 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     added to it, and is then the first detection.
   - `trace.stages` names the look `small`. It follows the `pyramid` option,
     and does not run when `formats` lists no QR code (spec/07 property 9).
+- **A picture that holds several QR codes gives more of them.** The `full` and
+  `fast` profiles look at the picture once more, around the QR codes they
+  have read: a small code beside a large one was often missed. Of 536 real
+  photographs, 38 give more than before: `full` reads 684 codes, against
+  641, and finds 937 of the 1,232 places drawn by hand, against 768. `fast`
+  gains as many without a budget, and 33 codes within its 800 ms.
+  - Of the 2,261 pictures measured, none lost a code or a place, none gained
+    a wrong one, and those that hold no code still give none. Two codes with
+    the same text beside each other are two places of one content; the same
+    code read twice stays one place.
+  - The look takes about 25 ms of processor time in the scans that make it,
+    4 in 10 here. A real photograph with one code takes 4 % more time than
+    before, one with several 14 %. A code alone on a plain background costs
+    nothing more. The time budget and the cancellation hold there as
+    elsewhere.
+  - `frame`, the profile of a camera, does not make it: its reports and its
+    time are those of before. For a small code beside a large one, choose
+    `fast` or `full`.
+  - The order of the report is the same: QR codes first, then the earliest
+    read, and the score judges the first one. A code that only the look reads
+    comes after the QR codes already read. On one photograph of the 38, the
+    small size had read a code before the others, without the proof that the
+    scanner asks for: the look gives it, and that code now comes first.
+  - For a code read only at a small size, the report can now give its outline
+    and its version. `trace.stages` counts the look as a transform of `direct`
+    (spec/07 property 2).
+- **Each copy of a code in a colour picture has its `red_ratio`.** The new
+  optional field of `occurrences[]` is the red light the dark part of the copy
+  sends back over the red light its light part does, estimated from the red
+  channel of the picture in linear light: `0` for black on white, `0.631` for
+  `#d00000` on white, over `1` when the dark part holds more red. The score
+  and its contrast are measured in grey, where a red code looks dark, and
+  nothing in the report said so. It is a number alone: the scanner states no
+  limit, and no detection, score, grade or hint reads it. It is an estimate
+  from a picture and not a measure of ink: a deep red ink can look dark on a
+  screen. The key is absent for a grey picture, a transparent one, a copy
+  whose geometry is neither a `quad` nor a `segment`, and pixels too few or
+  too even to compare (spec/01 § Occurrences). The TypeScript, Python and
+  Flutter types follow (`Occurrence.redRatio` in Dart).
+- **`qrscan --plain` prints one line for each code**: its format, a tab and
+  its text. `qrscan photo.jpg --plain` answers at once, without another
+  program, and `cut`, `grep` or a loop take the lines as they are. A text
+  cannot end its line or act on the terminal: a line break, a tab, a terminal
+  sequence and the characters that hide or turn a text are shown escaped
+  (spec/03 § CLI `--plain` lines). Nothing is scored, so the whole time budget
+  goes to the codes. The JSON report stays the default.
+- **`qrscan --help` ends with a first scan that works in an empty folder**: the
+  command that downloads a photo, the one that reads it, and its five lines.
 
 ### Changed
 
+- **`versions.pipeline` is 6: this version does not read as the one before.** The
+  entries of this section say what changes: the second line that more linear
+  codes need, the second look around the QR codes already read, and the small copy.
+  One picture can give more codes than with 0.14.2, or fewer. The fields of the
+  report keep their names and their meaning, and the score its contract, 6. A
+  program that compares `versions.pipeline` with 5 has to accept 6, and
+  `spec/scan-report.schema.json` asks for 6: check a report you stored with the
+  schema of the version that wrote it.
+- **A file that is no picture is named, with what to do about it.** An empty
+  file, a PDF, a HEIC photo, an SVG drawing, a web page saved as a picture and
+  a picture in a format that is not read (AVIF, TIFF, BMP) each have their
+  sentence, by their content and not by their name. It is the message of
+  `QRS-001` in the library, so Node.js, Python, the browser and the mobile
+  bindings show it too. The code, its place and the exit code do not change.
+  `qrscan` also says so for a folder, a web address and a missing file.
+- **The JSON of `qrscan` writes as `\u` escapes the characters that act on a
+  terminal or on the reader's eye**: U+007F to U+009F, the line separators, the
+  marks that turn a text and the characters that show nothing. A program that
+  reads the JSON gets the same text as before. The other packages return a
+  report and print nothing: they do not change.
+- **`qrscan --pretty` uses the words of the report.** A format is `qr_code`,
+  the name `--formats` takes, and no longer `QrCode`. The fields of a Wi-Fi
+  code, a contact or a GS1 code have a line each. A picture without a code is
+  `no code found`, since barcodes are read too.
 - **A scan ends closer to its time.** The time budget and the cancellation
   are now looked at inside a reading of the picture, and no longer only
   between two. What was read until then is kept, and
@@ -94,7 +175,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the reader code derived from rxing, rqrr and quirc. The command-line crate, the
   Node.js packages and the Python wheel gain the file that the other packages
   already ship, and the package inspections refuse an archive without it.
-- **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
+- **The source archive is fifteen times lighter**: 21 MB instead of 322 MB. It leaves out
   the photographs of the package pages, which nothing in the program or its tests reads.
   Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
 - **Every type of the JavaScript packages says what it holds**: its unit or range,
@@ -103,9 +184,42 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The JSR package is published by a workflow of this repository, with a
   signature**, and its page names no version: Deno refuses by default an exact
   version on the day it comes out.
+- **A retail mode sends an item whose Digital Link has a fault in its address
+  alone.** A trailing slash, a sign that the URI must percent-encode, an
+  invalid escape, an illegal character, a host that no domain name writes or a
+  legacy form read by the option left the whole link out of its pack, although its GTIN, its
+  lot and its dates were read and checked: a till lost the product for a sign
+  in the address. Such a link now joins its pack. Its payload still has
+  `conformant: false` and names each issue. A link whose GS1 data has an issue
+  stays out, and so does a link in a symbology that carries none, or a
+  compressed one, whose GTIN has no check digit.
+- **Packages that hold the engine declare `MIT AND Apache-2.0 AND ISC`**, not
+  `MIT AND Apache-2.0`. MIT covers the project's source, Apache-2.0 the GS1
+  Barcode Syntax Dictionary and the reader code derived from rxing, and ISC the
+  parts of the QR code search derived from quirc. The Flutter `LICENSE` gains the
+  ISC text, and the Ruby gems list the three identifiers. The crate `qrcode-ai-gs1`,
+  which holds none of the reader code, stays `MIT AND Apache-2.0`.
+- **The decoder is `qrcode-ai-rxing` 0.10.2.** It compares each finder
+  pattern of a QR code with the ones near it and no longer with all of them.
+  The reports are the same: 7,815 were compared.
 
 ### Fixed
 
+- **A Telepen code beside other bars is read.** With other bars on its left,
+  on the same rows, its reader stopped, whatever the code held: 0.14.2 lost
+  the Telepen and, with it, the other barcodes and the Data Matrix codes of
+  the picture. In WebAssembly, where a reader that stops ends the scan
+  (spec/07 property 4), the call ended with an error. The mistake was in the
+  decoder.
+- **A Data Matrix or MaxiCode that makes no sense no longer stops its reader.**
+  Codewords that no symbol holds, or a ring too small to be a MaxiCode, count
+  as no code, and the scan goes on. In WebAssembly the call ended with an
+  error. These mistakes were in the decoder too.
+- **`qrscan` no longer panics when its output is closed or full.**
+  `qrscan photo.jpg | head -1` ended with a Rust panic and exit code 101. It is
+  now silent, and the exit code is the one of the scan. An answer that cannot
+  be written for another reason, such as a full disk, is one sentence on stderr
+  and exit code 2. An error keeps its exit code when nobody reads its message.
 - **A reader that fails no longer hides the codes of the others.** When the
   reader of one symbology fails on a picture, what the other readers found
   there is kept. The failure is counted in `trace.engine_panics`, as before.
@@ -115,6 +229,45 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   no such symbol is there, and the read is refused (spec/07 § Acceptance,
   rule 3). An EAN-13 that the picture cuts just past its middle guard is no
   longer read as the UPC-E of another product either.
+- **An amount payable asks for its GTIN, whatever its form.** (393n), with a
+  currency, and (395n), per unit of measure, now list `requires (01)` in
+  `requisites` when the symbol holds no (01), as (392n) did. GS1 General
+  Specifications 26.0 state the same companions for the three (4.13.2, Table
+  4-5); the GS1 Barcode Syntax Dictionary 2026-01-27 states the (01) of (392n)
+  alone. The symbol stays conformant: another symbol on the item may carry
+  the GTIN.
+- **A web address that ends in a year is a web address.**
+  `https://example.com/401/2024`, `/8004/2024` and `/8010/2024` were read as
+  GS1 Digital Links of a consignment, an asset and a component. GS1 Digital
+  Link URI Syntax 1.7.0 asks the key of a path for four digits and at least
+  one more character (§6.1.1), so they are now a plain `url`, and
+  `digital_link_refusal` says why. `/401/20245` and `/8004/2024-q3` are read
+  as before. A `gs1` element string whose first key is four digits, such as
+  `(8010)0200`, no longer gets a `digital_link` that would read back as a
+  plain address.
+- **A made-to-order number beside an ordinary GTIN is an issue.** A variation
+  number (242) goes only with the GTIN of a made-to-order trade item, whose
+  first digit is 9 (GS1 General Specifications 26.0, 4.13.2, Table 4-5;
+  3.5.7). `(01)09520123456788(242)123` was conformant without a word: its
+  payload now has one issue that names the GTIN, `conformant` is `false`, and
+  no `digital_link` is given. `(01)99520123456781(242)123` is conformant as
+  before, and (242) alone still lists its missing GTIN in `requisites`.
+- **A UPC-E number kept for a company's own use is no GTIN.** `00100052` and
+  `00799997` were given a Digital Link and joined a retail pack. GS1 keeps
+  these numbers for use inside one company (GS1 General Specifications 26.0,
+  2.1.11.3 and the test of 7.10), so their payload now has
+  `restricted_circulation: "company"` and no `digital_link`, and a retail
+  mode sets them aside. They stay conformant. `01234565` is a GTIN as before,
+  and so are the same twelve digits in a UPC-A, `001000000052`. The new
+  `qrcode_ai_gs1::upce_prefix_range` reads the 8 digits of a UPC-E.
+- **A Digital Link that writes a sign as it is where it must be
+  percent-encoded has an issue.** `!`, `&`, `'`, `(`, `)`, `*`, `+`, `,`, `/`,
+  `:`, `;`, `=` and `?` in the value of an AI are written as an escape (GS1
+  Digital Link URI Syntax 1.7.0, 4.2). `/01/09520123456788/10/A+B` was
+  conformant: it now has one issue that names the sign and its escape, `%2B`,
+  and `conformant` is `false`. The values, `element_string` and `canonical`,
+  the address to print, do not change, and a retail mode sends the item as
+  before (see below).
 
 ## 0.14.2 — 2026-12-24
 

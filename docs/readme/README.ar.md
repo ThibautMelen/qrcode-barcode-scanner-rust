@@ -50,10 +50,10 @@
 <div dir="ltr">
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ar/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 </div>
@@ -63,13 +63,13 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <div dir="ltr">
 
 ```text
-["qr_code","https://qrcode-ai.com/ar-AE"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/ar-AE
+code128	STOCK-4827
 ```
 
 </div>
 
-هنا يختار [`jq`](https://jqlang.org) حقلين من التقرير. ومن دون <span dir="ltr">`jq`</span> يكتب الأمر <span dir="ltr">`qrscan parcel.jpg`</span> التقرير كاملًا بصيغة JSON مع موضع كل رمز في الصورة، بينما يعرض <span dir="ltr">`qrscan parcel.jpg --pretty`</span> ملخصًا سهل القراءة.
+هنا يكتب الخيار <span dir="ltr">`--plain`</span> سطرًا واحدًا لكل رمز، فيه نوعه ونصه. ومن دون <span dir="ltr">`--plain`</span> يكتب الأمر <span dir="ltr">`qrscan parcel.jpg`</span> التقرير كاملًا بصيغة JSON مع موضع كل رمز في الصورة، بينما يعرض <span dir="ltr">`qrscan parcel.jpg --pretty`</span> ملخصًا سهل القراءة.
 
 هل تريد التجربة من غير تثبيت أي شيء؟ [صفحة التجربة](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ar/) هذه تقرأ صورك داخل المتصفح بالمحرّك نفسه.
 
@@ -107,7 +107,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ar/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 </div>
@@ -116,7 +116,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## التثبيت
 
-تستخدم كل الحزم المحرّك نفسه، ويأتي التقرير بالبنية نفسها في كل مكان. الإصدار المتاح الآن هو 0.14.2. ومعظم صفحات الحزم ومتاجر الإضافات بالإنجليزية.
+تستخدم كل الحزم المحرّك نفسه، ويأتي التقرير بالبنية نفسها في كل مكان. الإصدار المتاح الآن هو 0.15.0. ومعظم صفحات الحزم ومتاجر الإضافات بالإنجليزية.
 
 ### سطر الأوامر
 
@@ -283,7 +283,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | المنصة | التثبيت |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
-| Android بلغة Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`</span> |
+| Android بلغة Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")`</span> |
 | iOS وmacOS بلغة Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")`</span> |
 | <span dir="ltr">C#</span> و<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
@@ -405,7 +405,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 لديك رمز لا يُقرأ؟ افتح [بلاغًا](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) وأرفق الصورة والإصدار الذي تستخدمه. وأبلغ عن الثغرات الأمنية وفق [سياسة الأمان](../../SECURITY.md) (بالإنجليزية).
 
-يخضع مصدر المشروع [لرخصة MIT](../../LICENSE)، وتخضع الحزم التي تحوي المحرّك للرخصة <span dir="ltr">`MIT AND Apache-2.0`</span>. يحق لك استخدامها وتعديلها وإعادة توزيعها، حتى في منتجات مدفوعة، ما دمت تُبقي نصوص الرخصة. ويشرح [دليل التراخيص](../../LICENSING.md) (بالإنجليزية) كل حزمة.
+يخضع مصدر المشروع [لرخصة MIT](../../LICENSE)، وتخضع الحزم التي تحوي المحرّك للرخصة <span dir="ltr">`MIT AND Apache-2.0 AND ISC`</span>. يحق لك استخدامها وتعديلها وإعادة توزيعها، حتى في منتجات مدفوعة، ما دمت تُبقي نصوص الرخصة. ويشرح [دليل التراخيص](../../LICENSING.md) (بالإنجليزية) كل حزمة.
 
 <sub>أسماء اللغات والأدوات وشعاراتها ملك لأصحابها، وهي هنا للدلالة على الأداة فقط ولا تعني وجود شراكة. والعلامات والحفل والأسعار الظاهرة في الصور من نسج الخيال.</sub>
 

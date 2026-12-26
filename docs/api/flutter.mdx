@@ -229,7 +229,7 @@ core there, it uses the package's dev profile, which the package optimizes
 (opt-level 3, no debug assertions, no LTO); up to 0.11.0 that profile is not
 optimized. A signed precompiled library is built with the release profile and
 serves debug builds too. The
-[README of 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/bindings/flutter/README.md#debug-builds-and-scan-time)
+[README of 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/bindings/flutter/README.md#debug-builds-and-scan-time)
 gives the dated CI timings of the mixed QR/Code 128 fixture with the dev
 profile. They are CI observations of source builds, not device performance.
 
@@ -240,7 +240,7 @@ A scan fault throws a `String` ending with the `[QRS-xxx]` wire code
 a negative `budgetMs` throws a `RangeError`.
 The report shape is the [one contract](/api/report).
 
-The published package is `MIT AND Apache-2.0`: its `LICENSE` holds the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) of the scanner, then the Apache License 2.0 of the components it carries. Both allow use in proprietary and commercial applications; keep the copyright and license notices.
+The published package is `MIT AND Apache-2.0 AND ISC`: its `LICENSE` holds the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) of the scanner, then the Apache License 2.0 and the ISC License of the components it carries. All three allow use in proprietary and commercial applications; keep the copyright and license notices.
 The 0.12 archives include the MIT License.
 Published `qr_barcode_scanner` 0.11.0 retains the license included in its archive; changing this source does not replace that release.
 Read the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) for third-party notices and the source/archive distinction.

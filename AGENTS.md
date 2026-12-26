@@ -13,7 +13,7 @@ QR/barcode modes and SEO pages do not authorize
 separate scanner engines, product extractions or alias/wrapper packages.
 
 The source repository is `qrcode-ai-com/qrcode-barcode-scanner-rust`. Its repository
-identity, history and tags are retained from its previous names. The 0.14.2
+identity, history and tags are retained from its previous names. The 0.15.0
 release is public: `qrcode-barcode-scanner` and `qrcode-barcode-scanner-cli`
 on crates.io (`qrscan` remains the command), `@qrcode-ai-com/qrcode-barcode-scanner`
 with six automatic native platform dependencies and
@@ -101,12 +101,12 @@ transport the caller supplies.
 
 | Path | Artifact | Registry |
 |---|---|---|
-| `crates/qrcode-ai-scanner` | `qrcode-barcode-scanner`, the core library, 0.14.2 published | crates.io |
+| `crates/qrcode-ai-scanner` | `qrcode-barcode-scanner`, the core library, 0.15.0 published | crates.io |
 | `crates/qrcode-ai-gs1` | `qrcode-ai-gs1`, the GS1 layer the core depends on (element strings, Digital Link, offline), usable alone; its first crates.io upload comes with the next engine release, by the owner | crates.io |
-| `crates/qrcode-ai-scanner-cli` | `qrcode-barcode-scanner-cli`, the `qrscan` binary, 0.14.2 published | crates.io |
-| `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.14.2 published | npm |
-| `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.14.2 published | npm |
-| `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.14.2 published | PyPI |
+| `crates/qrcode-ai-scanner-cli` | `qrcode-barcode-scanner-cli`, the `qrscan` binary, 0.15.0 published | crates.io |
+| `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.15.0 published | npm |
+| `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.15.0 published | npm |
+| `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.15.0 published | PyPI |
 | `bindings/flutter` | `qr_barcode_scanner`, Flutter plugin (FRB + cargokit), public with signed precompiled libraries; scans qualified on an Android emulator and an iOS simulator, not on devices | pub.dev |
 | `bindings/kotlin` | `com.github.qrcode-ai-com:qrcode-barcode-scanner`, the Android AAR, built from the release tag; scans qualified on Android 14 and 15 emulators, not on devices | JitPack |
 | `bindings/swift` | `QRCodeBarcodeScanner` 0.14.2 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.14.2`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
@@ -179,7 +179,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   `true` exactly when the deadline prevented a planned unit (spec/02 §
   Budget semantics); a judgment it interrupts is `score: null`. Bounded
   checks with no budget (grid re-derivations, the re-read, the end-of-walk
-  pass, the confirmation decodes, the second lines of a UPC/EAN read) never
+  pass, the confirmation decodes, the second lines of a linear read) never
   set it. A test that asserts a score
   runs unbounded, or asserts "absent with the flag set, or the unbounded
   value".
@@ -193,9 +193,10 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   whichever decoder reads it; a QR Code content whose every measured
   correction margin is negative (past the Annex B reserve, or an rqrr
   decode of a grid the scanner cannot error-correct, at any version), an
-  invention-prone read no independent read confirmed, and a UPC/EAN read
-  whose digits read on no second scan line, are not published
-  (07-pipeline § Acceptance). The margin rule covers measured
+  invention-prone read no independent read confirmed, and a linear read
+  that needs a second scan line and whose content reads on none, are not
+  published (07-pipeline § Acceptance, whose rule 3 names the symbologies:
+  a longer Code 39 or Code 93 needs none). The margin rule covers measured
   reads only: Micro QR, rMQR and other QR Code reads no parse measured are
   published as read, and a correction inside the reserve can still be
   wrong — never
@@ -230,7 +231,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   strips terminal controls (`sanitize_terminal` in the CLI).
 - Colour only through `crates/qrcode-ai-scanner-cli/src/term.rs` (one
   seam per binary · `NO_COLOR > CLICOLOR_FORCE > TTY` · JSON and
-  `--score-only` never carry an escape).
+  `--score-only` never carry an escape, nor does `--plain`).
 
 ## Gotchas that have bitten before
 

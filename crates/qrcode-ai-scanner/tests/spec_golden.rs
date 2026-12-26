@@ -261,6 +261,8 @@ golden_scans! {
     no_detection: "no-detection.json" from "fixtures/degraded/FAIL_1491ms_0_584c998c.png";
     rescued_occluded: "rescued-occluded.json"
         from "fixtures/degraded/logo-occluded-rescue.png";
+    small_beside_large: "small-beside-large.json"
+        from "fixtures/symbology/qr-small-beside-large.png";
     sms: "sms.json" from "fixtures/payloads/sms.png";
     transparent_envelope: "transparent-envelope.json"
         from "playground/public/samples/transparent.png";
@@ -528,8 +530,12 @@ const OCCURRENCE_OBJECTS: &str = r#"{"valid":[
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5},{"x":333.5,"y":153.5},{"x":365,"y":153.5},{"x":500,"y":153.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1},{"x":8,"y":1}],"reader":"rqrr"}},
-{"geometry":{"kind":"unavailable","points":[],"reader":null}}
+{"geometry":{"kind":"unavailable","points":[],"reader":null}},
+{"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":0},
+{"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":3.358}
 ],"invalid":[
+{"why":"a ratio under zero","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":-0.1}},
+{"why":"a ratio that is null and not absent","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":null}},
 {"why":"quad of three points","value":{"geometry":{"kind":"quad","points":[{"x":0,"y":0},{"x":9,"y":0},{"x":9,"y":9}],"reader":"rqrr"}}},
 {"why":"segment of three points","value":{"geometry":{"kind":"segment","points":[{"x":0,"y":0},{"x":5,"y":0},{"x":9,"y":0}],"reader":"rxing"}}},
 {"why":"partial without a point","value":{"geometry":{"kind":"partial","points":[],"reader":"rxing"}}},
@@ -593,9 +599,38 @@ fn occurrence_objects_validate_and_their_negatives_do_not() {
             "{count} occurrences"
         );
     }
-    // pipeline 5 always writes the field; older reports may omit it
+    // pipeline 5 and later always write the field; older reports may omit it
     detection.as_object_mut().unwrap().remove("occurrences");
     assert!(occurrences.is_valid(&detection), "an older detection");
+}
+
+/// The pages of the contract state the versions a report carries: the table
+/// and the title of the spec, its wire example, the schema, and the public page.
+#[test]
+fn the_contract_states_the_versions_of_a_report() {
+    let Versions {
+        pipeline,
+        score_contract,
+        ..
+    } = Versions::current();
+    let wire = format!("\"pipeline\": {pipeline}, \"score_contract\": {score_contract} }}");
+    let pipeline_row = format!("| `versions.pipeline` | `{pipeline}` |");
+    let score_row = format!("| `versions.score_contract` | `{score_contract}` |");
+    let title = format!("The decode pipeline v{pipeline} ");
+    let schema = format!("(versions.pipeline={pipeline}, score_contract={score_contract})");
+    let field = format!("`pipeline` ({pipeline}: ");
+    for (page, stated) in [
+        ("README.md", &pipeline_row),
+        ("README.md", &score_row),
+        ("07-pipeline.md", &title),
+        ("01-report.md", &wire),
+        ("scan-report.schema.json", &schema),
+        ("../docs/api/report.mdx", &wire),
+        ("../docs/api/report.mdx", &field),
+    ] {
+        let text = std::fs::read_to_string(spec_path(page)).unwrap();
+        assert!(text.contains(stated), "{page} does not state {stated}");
+    }
 }
 
 #[test]

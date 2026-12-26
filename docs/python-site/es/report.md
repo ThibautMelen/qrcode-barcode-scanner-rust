@@ -1,5 +1,5 @@
 ---
-english: fbbf69c1a94a
+english: a5e71feece3d
 myst:
   html_meta:
     description: Todos los campos del informe de lectura en Python. Códigos encontrados, texto exacto y bytes, significado, posición, nota, consejos, pasos y versiones, con valores reales.
@@ -82,7 +82,7 @@ code128
 | `content.text` | el texto del código |
 | `content.raw` | los bytes que hay detrás del texto, en base64. Úsalos cuando `charset` valga `unknown` |
 | `payload` | lo que significa el texto: su tipo, `kind`, y campos como `url`, `ssid` o `gtin` |
-| `occurrences` | dónde está cada copia impresa, en píxeles de la imagen original |
+| `occurrences` | dónde está cada copia impresa, en píxeles de la imagen original, y en una imagen en color su `red_ratio`: la luz roja de su parte oscura dividida entre la de su parte clara, `0.0` para negro sobre blanco |
 | `meta` | en un código QR, su versión, su nivel de corrección de errores y su máscara |
 
 Para recuperar los bytes originales, decodifica `raw`:
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
+{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
 ```
 
 Cuando `budget_exhausted` vale `True`, ha faltado tiempo. Una lista vacía significa entonces «sin terminar» y no «sin códigos».

@@ -1,5 +1,5 @@
 ---
-english: ad83eff94128
+english: c3ce3e78b747
 myst:
   html_meta:
     description: Installez le lecteur QR code et code-barres pour Python depuis PyPI. Des wheels prêts pour Linux, macOS et Windows, CPython 3.9 ou plus, sans bibliothèque système.
@@ -22,7 +22,7 @@ print(qr.__version__)
 ```
 
 ```text
-0.14.2
+0.15.0
 ```
 
 Si Python répond `ModuleNotFoundError`, le paquet est allé dans un autre interpréteur. Installez-le avec le `python` qui lance votre programme, comme ci-dessus, et non avec une commande `pip` à part. `python -c "import sys; print(sys.executable)"` affiche le chemin de cet interpréteur ; dans un environnement virtuel, ce chemin est dans le dossier de l’environnement.
@@ -32,7 +32,7 @@ Si Python répond `ModuleNotFoundError`, le paquet est allé dans un autre inter
 Figez la version exacte et refusez la compilation depuis les sources. Un wheel déjà construit n’a pas besoin du compilateur Rust :
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.15.0
 ```
 
 ## Systèmes avec un wheel prêt à installer
@@ -46,9 +46,9 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
 
 Quand aucun wheel ne convient, pip répond par cette erreur. Ici, avec Python 3.8 :
 
-> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.2
+> ERROR: No matching distribution found for qrcode-barcode-scanner==0.15.0
 
-La ligne au-dessus donne les versions que votre Python peut installer. Comparez votre version de Python et votre système avec les [fichiers de cette version](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/#files), puis prenez un Python plus récent. Il n’y a pas de wheel pour Alpine sur ARM64 : partez d’une image Debian, ou compilez depuis les sources avec un compilateur Rust.
+La ligne au-dessus donne les versions que votre Python peut installer. Comparez votre version de Python et votre système avec les [fichiers de cette version](https://pypi.org/project/qrcode-barcode-scanner/0.15.0/#files), puis prenez un Python plus récent. Il n’y a pas de wheel pour Alpine sur ARM64 : partez d’une image Debian, ou compilez depuis les sources avec un compilateur Rust.
 
 ## Quels formats sont lus ?
 
@@ -93,6 +93,6 @@ Tous ces outils viennent de [QR Code AI](https://qrcode-ai.com/fr-FR), comme ce 
 
 ## Licence
 
-Le paquet est gratuit, usage commercial compris, sous `MIT AND Apache-2.0`. Le code du projet est sous licence MIT. Le GS1 Barcode Syntax Dictionary et le code de lecture tiré de rxing gardent leur licence Apache-2.0, et leurs mentions sont dans le wheel.
+Le paquet est gratuit, usage commercial compris, sous `MIT AND Apache-2.0 AND ISC`. Le code du projet est sous licence MIT. Le GS1 Barcode Syntax Dictionary et le code de lecture tiré de rxing gardent leur licence Apache-2.0, la recherche des QR codes tirée de quirc garde sa licence ISC, et leurs mentions sont dans le wheel.
 
 La suite : [lire un QR code](read-qr-codes.md) ou [scanner un code-barres](read-barcodes.md).

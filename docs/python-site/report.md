@@ -81,7 +81,7 @@ code128
 | `content.text` | the text of the code |
 | `content.raw` | the bytes behind the text, in base64. Use them when `charset` is `unknown` |
 | `payload` | what the text means: its `kind`, and fields such as `url`, `ssid` or `gtin` |
-| `occurrences` | where each printed copy is, in pixels of the original image |
+| `occurrences` | where each printed copy is, in pixels of the original image, and in a colour picture its `red_ratio`: the red light of its dark part over that of its light part, `0.0` for black on white |
 | `meta` | for a QR code, its version, error correction level and mask |
 
 To get the original bytes, decode `raw`:
@@ -162,7 +162,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
+{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
 ```
 
 When `budget_exhausted` is `True`, time ran out. An empty list then means "not finished", not "no code".

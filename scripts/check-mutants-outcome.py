@@ -849,17 +849,17 @@ def self_test() -> int:
             core = "crates/qrcode-ai-scanner/src"
             black = "Binarized<'a>::black"
             excluded = [
-                f"{core}/lib.rs:70:9: replace fuzzing::classify_text with ()",
+                f"{core}/lib.rs:71:9: replace fuzzing::classify_text with ()",
                 f"{core}/rescue/mod.rs:474:9: replace fuzz_api::parse_bitstream with ()",
                 f"{core}/rescue/mod.rs:489:32: replace + with * in fuzz_api::parse_bitstream",
                 f"{core}/rescue/mod.rs:494:38: replace == with != in fuzz_api::parse_bitstream",
                 f"{core}/rescue/mod.rs:499:45: replace % with / in fuzz_api::parse_bitstream",
-                f"{core}/lib.rs:86:17: delete ! in fuzzing::correct_block",
+                f"{core}/lib.rs:87:17: delete ! in fuzzing::correct_block",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(false)",
-                f"{core}/ladder.rs:1318:49: replace * with / in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1657:49: replace * with / in Run<'_>::stage",
+                f"{core}/ladder.rs:1321:49: replace * with / in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1659:49: replace * with / in Run<'_>::stage",
             ]
             outside = [
                 f"{core}/rescue/bitstream.rs:299:32: replace + with * in parse",
@@ -867,9 +867,9 @@ def self_test() -> int:
                 f"{core}/payload.rs:40:5: replace classify -> Payload with Default::default()",
                 f"{core}/engine/locate.rs:295:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:310:24: replace < with <= in {black}",
-                f"{core}/ladder.rs:1318:49: replace * with + in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1657:49: replace * with + in Run<'_>::stage",
-                f"{core}/ladder.rs:2421:59: replace * with / in Run<'_>::finish",
+                f"{core}/ladder.rs:1321:49: replace * with + in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1659:49: replace * with + in Run<'_>::stage",
+                f"{core}/ladder.rs:2369:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]
             dropped = [n for n in outside if versioned.matching(mutant_key({"name": n})) is not None]

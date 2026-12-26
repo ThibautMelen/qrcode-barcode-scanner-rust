@@ -43,20 +43,20 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a képet:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Egyetlen beolvasás mindkét kódot megadja: a QR-kódban lévő hivatkozást és a vonalkódban lévő cikkszámot.
 
 ```text
-["qr_code","https://qrcode-ai.com/hu-HU"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/hu-HU
+code128	STOCK-4827
 ```
 
-Itt a [`jq`](https://jqlang.org) két mezőt választ ki a jelentésből. Nélküle a `qrscan parcel.jpg` a teljes jelentést írja ki JSON formátumban, minden kód helyével együtt, a `qrscan parcel.jpg --pretty` pedig könnyen olvasható összefoglalót ad.
+Itt a `--plain` kódonként egy sort ír ki, a kód formátumával és szövegével. Nélküle a `qrscan parcel.jpg` a teljes jelentést írja ki JSON formátumban, minden kód helyével együtt, a `qrscan parcel.jpg --pretty` pedig könnyen olvasható összefoglalót ad.
 
 Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
 
@@ -92,14 +92,14 @@ Ha Ön is be szeretné olvasni a piaci képet, kapcsolja ki az időkorlátot a `
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 A nyolc [mintakép](../assets/scenes/README.md) és a kódjaik pontos szövege a tárolóban található (angolul).
 
 ## Telepítés
 
-Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.14.2. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
+Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.15.0. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
 
 ### Parancssor
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Telepítés |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# és .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
@@ -328,6 +328,6 @@ A részletes dokumentáció angol nyelvű: az [útmutató és gyakorlatai](https
 
 Nem olvasható egy kód? Nyisson egy [hibajegyet](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) a fényképpel és a használt verzióval. A biztonsági réseket a [biztonsági szabályzat](../../SECURITY.md) (angolul) szerint jelentse.
 
-A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
+A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0 AND ISC`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
 
 <sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A képeken látható márkák, az esemény és az árak kitaláltak.</sub>
