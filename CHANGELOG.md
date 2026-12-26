@@ -38,6 +38,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the symbol itself. A code with four light modules around it could answer
   `false`, and one with a single light module on a dark ground `true`. From
   two pixels a module on, the ring stays where it was.
+- **Long GS1 element strings and Digital Link URIs are read in time proportional to
+  their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
+  elements, the issues, their order and the URIs are those of 0.15.0.
 
 ## 0.15.0 — 2026-12-26
 
