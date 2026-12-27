@@ -93,14 +93,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   package, the agents, GitHub Actions, the Firefox add-on, VS Code, Obsidian, Joomla,
   ComfyUI, WordPress and n8n, with captions in 40 languages. Each package page names
   the packages for the other languages, and says where to report a problem.
-- **The HTTP service, the Node-RED node and the Rust crate have their films too.** A
-  container answers with the text of delivery photos, a flow turns a lamp green when
-  the code of a box is on the list, and one scan is shown slowly from the inside. The
-  captions are in 40 languages.
+- **The HTTP service, the Node-RED node, the Rust crate, the .NET package and the PHP
+  package have their films too.** A container answers with the text of delivery photos,
+  a flow turns a lamp green when the code of a box is on the list, one scan is shown
+  slowly from the inside, short C# programs read a shelf of instruments and add up
+  invoices, and a few lines of PHP read words that a piano can play. The captions are in
+  40 languages.
 - **The license lines speak to the reader of a package.** They say what covers the
   package and what covers the engine in it, without the paths of a checkout.
 - **The Python site, the notebooks and the two demos show a film too.** Each one is
   in the language of its page. The two demos load the player after a click only.
+- **The pages of Nix, of the container and of the Apify Actor show a film too.** It shows
+  the `qrscan` command reading five codes in one photo, and each page says how its own
+  install differs from the one in the film.
+- **Commands and code read in their order on the Arabic and Hebrew film pages.** On five
+  of them, `npm install`, `npx -y`, `pip install`, `uses:` or the options of `docker run`
+  stood on the wrong side of the name they come with, and the last signs of a line of Rust
+  stood before it.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
   the bundle and shows the skill. The plugin has its own version and its own
   repository.
@@ -213,6 +222,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   when nothing else shows beside the codes read: a small Data Matrix, Aztec or
   PDF417, some QR Codes of modules under two pixels wide, and a barcode under
   about 40 pixels high (spec/07, property 2).
+- **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
+  and that of `php` in the official Docker image. The `PATH` of cron often leaves
+  `/usr/local/bin` out.
 
 ## 0.15.0 — 2026-12-26
 
