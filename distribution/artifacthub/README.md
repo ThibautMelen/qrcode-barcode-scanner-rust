@@ -111,6 +111,8 @@ Artifact Hub processes an immutable tag once and keeps the page it read then, so
 
 From 0.12.0 on, once `oci-publish.yml` has published a version tag, `0.12.0`, `0.12.1`, `0.12.2`, `0.12.3`, `0.13.0`, `0.14.0`, `0.14.1`, `0.14.2` then `0.15.0`, and the **public-pull** dispatch on its `oci-v` tag has passed, the owner adds that version tag to the repository in the Artifact Hub control panel. Nothing is pushed by hand.
 
+The recipe of the next image adds two annotations to its index, which Artifact Hub [reads](https://artifacthub.io/docs/topics/repositories/container-images/): `io.artifacthub.package.alternative-locations`, with the two mirrors of the tag as one comma-separated value (`public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:VERSION,registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:VERSION`), so that its page names the other places of the image, and `io.artifacthub.package.contains-security-updates`, with `true` when the version repairs a vulnerability. `LISTING_KEYS` in its `publish.py` names both.
+
 For 0.11.0, publication is the owner's step. It needs an account that can write to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, the `oras` client and the Artifact Hub account that added the repository. A new page goes under the next listing tag, here `0.11.0-r2`:
 
 1. Merge the page, then note the full 40-character commit of `main` that holds this LISTING.md.
@@ -128,8 +130,8 @@ The email in artifacthub-repo.yml must be the email of the Artifact Hub account 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-dark.gif?v=d2a1fed91c26">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-light.gif?v=87909de2a95f" alt="Run the scanner in a container from GitHub Container Registry, on Linux AMD64 or ARM64, in three steps: choose the version and architecture, mount the image file, read the result on the host." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-dark.gif?v=0c2e5a9944e9">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-light.gif?v=b435767bb0c1" alt="Run the scanner in a container from GitHub Container Registry, on Linux AMD64 or ARM64, in three steps: choose the version and architecture, mount the image file, read the result on the host." width="100%">
   </picture>
 </p>
 
@@ -191,10 +193,10 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->
