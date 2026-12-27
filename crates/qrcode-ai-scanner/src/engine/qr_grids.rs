@@ -56,7 +56,7 @@ use super::qr_surface::{Led, Surface, led};
 use crate::matrix::version_db::alignment_centers;
 
 mod hidden;
-pub(super) use hidden::{Hidden, look as look_past};
+pub(super) use hidden::{Hidden, look as look_past, solved};
 
 /// Pixels the search may look at for each pixel of the image while it tries
 /// three finder patterns together, and what the grids found count for
@@ -1767,6 +1767,14 @@ pub(super) mod fuzz_api {
         if let Some((_, before)) = charges.split_last() {
             assert!(before.iter().sum::<u64>() <= search.work.most);
         }
+    }
+
+    /// The image drawn in black on white.
+    pub(in crate::engine) fn drawn(image: Bitmap<'_>) -> crate::input::LumaImage {
+        let light = |&black: &bool| if black { 0 } else { 255 };
+        let light = image.black[..image.width * image.height].iter().map(light);
+        let side = |v: usize| u32::try_from(v).unwrap_or(0);
+        crate::input::LumaImage::new(light.collect(), side(image.width), side(image.height))
     }
 }
 

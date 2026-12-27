@@ -402,6 +402,15 @@
 # ladder.rs and in ReadStore::places are caught. Now 71 equivalent · 18
 # timeout-structural · 2 debt.
 
+# Extended (2026-12-27) on the tree of the commit that carries this paragraph.
+# The look for small and blurred codes moved the anchors of ladder.rs and
+# lib.rs (an earlier commit gives them), and brought engine/qr_blurred.rs: its
+# 675 mutants were judged by its own unit tests, in a crate that held the file
+# alone. They kill all but one hang, entered below. The mutants of the lines
+# changed in ladder.rs, lib.rs, engine/mod.rs, qr_grid_engine.rs, qr_grids.rs
+# and qr_grids/hidden.rs are caught. Now 71 equivalent · 19
+# timeout-structural · 2 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -878,7 +887,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1453
+line = 1489
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -890,7 +899,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1531
+line = 1567
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -905,7 +914,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1843
+line = 1901
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -917,7 +926,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2317
+line = 2375
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1062,6 +1071,16 @@ reason = """\
   a slot is only an index into Schedule::trials, which every read and write reaches through this \
   function: with the comparison reversed the two readers of a variant swap places, the pairs \
   still map to different slots, and each trial is found where it was stored"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/score/shown.rs"
+line = 296
+column = 82
+mutation = "replace <= with > in Line::read"
+category = "equivalent"
+reason = """\
+  it turns every answer of `tone` into its opposite, and the only reader compares two of them for \
+  a change: a sample that is neither dark nor light is None before the comparison, and stays None"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/score/structural.rs"
@@ -1345,7 +1364,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1300
+line = 1336
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1353,6 +1372,16 @@ reason = """\
   `i *= 1` keeps the index on a read the re-read skips (no hint, no re-read left, withheld, or \
   nothing left to learn), so the loop visits it forever — the first such read hangs the walk \
   (TIMEOUT in run 38105646991)"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_blurred.rs"
+line = 131
+column = 41
+mutation = "replace >= with < in look"
+category = "timeout-structural"
+reason = """\
+  an image too small for a code goes in instead of out, and half of it is too small again, down \
+  to none at all and for ever: `an_image_without_a_code_gives_nothing` hangs"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/matrix/zigzag.rs"
