@@ -20,7 +20,7 @@
 
 use super::content::{EciEvidence, EngineReading, Segments};
 use super::occurrence::{UNIT_PIXEL, grid_footprint};
-use super::qr_grids::{self, Bitmap};
+use super::qr_grids::{self, Bitmap, Left};
 use super::qr_modules::{Modules, Orientation, Reading};
 use super::{Ends, Grid, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
@@ -125,33 +125,38 @@ fn binarize_with(luma: &LumaImage, span: u64, decay: impl Fn(u64) -> u64) -> Vec
     black
 }
 
-/// One pass over an image: every grid it holds, read, until `ends` ends it.
+/// One pass over an image: every flat grid it holds, read, until `ends` ends
+/// it. The codes on surfaces that are not flat are left aside.
 pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>) -> Pass {
     let black = binarize(luma);
-    read_within(Bitmap::new(luma.width() as usize, &black), ends)
+    read_flat(Bitmap::new(luma.width() as usize, &black), ends).0
 }
 
-/// [`decode_within`], to its end.
+/// Every grid of an image, flat or not, to its end.
 #[cfg(test)]
 pub(super) fn decode(luma: &LumaImage) -> Pass {
-    decode_within(luma, Ends::NEVER)
+    let black = binarize(luma);
+    read(Bitmap::new(luma.width() as usize, &black))
 }
 
-/// The grids of a black and white image, each read to its end.
+/// The grids of a black and white image, flat or not, each read to its end.
 #[cfg(any(test, fuzzing))]
 pub(super) fn read(image: Bitmap<'_>) -> Pass {
-    read_within(image, Ends::NEVER)
+    let (mut pass, left) = read_flat(image, Ends::NEVER);
+    pass.found.extend(read_bent(left, &[]).0);
+    pass
 }
 
-/// The grids of a black and white image, each read ([`decode_within`]).
-fn read_within(image: Bitmap<'_>, ends: Ends<'_>) -> Pass {
+/// The flat grids of a black and white image, each read ([`decode_within`]),
+/// and what is left of it to look for bent codes in ([`read_bent`]).
+pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b>) {
     let mut pass = Pass {
         found: Vec::new(),
         rescue: Vec::new(),
         refused: Vec::new(),
         cut: false,
     };
-    pass.cut = qr_grids::find(image, ends, |grid| {
+    let left = qr_grids::find(image, ends, |grid| {
         match decide(&grid.modules) {
             Decision::Read {
                 way,
@@ -166,16 +171,60 @@ fn read_within(image: Bitmap<'_>, ends: Ends<'_>) -> Pass {
                 }
                 pass.found
                     .push(detection(grid, way.reading, parsed, margin));
+                margin >= 0
             }
-            Decision::Malformed(port) => pass.refused.push(Refusal {
-                port: port.map(super::port_key),
-                place: Some(corners(grid)),
-                grid: measured(grid),
-            }),
-            Decision::Nothing(way) => pass.rescue.extend(way.map(|way| candidate(grid, way))),
+            Decision::Malformed(port) => {
+                pass.refused.push(Refusal {
+                    port: port.map(super::port_key),
+                    place: Some(corners(grid)),
+                    grid: measured(grid),
+                });
+                true
+            }
+            Decision::Nothing(way) => {
+                pass.rescue.extend(way.map(|way| candidate(grid, way)));
+                false
+            }
         }
     });
-    pass
+    pass.cut = left.is_cut();
+    (pass, left)
+}
+
+/// The codes on surfaces that are not flat ([`super::qr_surface`]), looked
+/// for in what [`read_flat`] left and outside the codes that another reader
+/// read, whose corners `read` holds. `true` when the scan ended first.
+pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetection>, bool) {
+    let mut found = Vec::new();
+    let cut = left.bent(read, |grid| {
+        let read = bent_read(grid);
+        found.extend(read.clone());
+        read.is_some()
+    });
+    (found, cut)
+}
+
+/// What the modules followed one by one of a code whose grid does not read
+/// give ([`super::qr_surface`]): a read inside the Annex B reserve, or
+/// nothing. One that spends the reserve is not kept for another read to
+/// confirm, and a malformed stream refuses nothing. Its corners say where
+/// the code is and frame no flat grid, so the read publishes none: the score
+/// would measure the patterns of a bent code where a flat one has them. Nor
+/// its stream: the score would take what the walk misread for what the code
+/// leaves of its correction, on a code that other reads find whole.
+fn bent_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
+    match decide(&grid.modules) {
+        Decision::Read {
+            way,
+            parsed,
+            margin,
+        } if margin >= 0 => Some(RawDetection {
+            corners: None,
+            masked_stream: None,
+            ..detection(grid, way.reading, parsed, margin)
+        }),
+        _ => None,
+    }
 }
 
 /// A grid read one way round.
@@ -515,8 +564,11 @@ pub(super) mod tests {
     pub(in crate::engine) fn grids_in(luma: &LumaImage) -> Vec<qr_grids::Grid> {
         let (black, mut grids) = (binarize(luma), Vec::new());
         let image = Bitmap::new(luma.width() as usize, &black);
-        let cut = qr_grids::find(image, Ends::NEVER, |grid| grids.push(grid.clone()));
-        assert!(!cut);
+        let left = qr_grids::find(image, Ends::NEVER, |grid| {
+            grids.push(grid.clone());
+            true
+        });
+        assert!(!left.is_cut());
         grids
     }
 
@@ -1061,6 +1113,7 @@ pub(super) mod tests {
             modules: Modules::sampled(25, |row, column| {
                 colors[row * 25 + column] == qrcode::Color::Dark
             }),
+            flat: true,
         }
     }
 
