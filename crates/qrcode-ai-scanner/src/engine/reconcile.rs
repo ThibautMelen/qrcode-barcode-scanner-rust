@@ -651,6 +651,33 @@ impl ReadStore {
         regions
     }
 
+    /// The points measured of each read that stands and that the acceptance
+    /// admits, in original image space (the outline of a matrix code, the
+    /// line a linear one was read along), and whether every read has some.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn places(&self) -> (Vec<Vec<Point>>, bool) {
+        let mut places: Vec<Vec<Point>> = Vec::new();
+        let mut every = true;
+        for read in self.accepted() {
+            let linear = read.symbology.is_linear();
+            let before = places.len();
+            places.extend(read.observations.iter().filter_map(|own| {
+                if linear {
+                    own.footprint.axis().map(|axis| axis.to_vec())
+                } else {
+                    (own.footprint.points.len() > 2).then(|| own.footprint.points.clone())
+                }
+            }));
+            places.extend(
+                read.matrix_regions
+                    .iter()
+                    .map(|region| region.corners.to_vec()),
+            );
+            every &= places.len() > before;
+        }
+        (places, every)
+    }
+
     /// Whether a read of the QR family stands that the acceptance admits.
     pub(crate) fn reads_a_qr_code(&self) -> bool {
         self.accepted()
@@ -1217,6 +1244,63 @@ mod tests {
             store.qr_regions(),
             [region_at(10.0, None), region_at(210.0, None)]
         );
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_places_are_those_of_every_read_and_tell_when_one_has_none() {
+        // a barcode is placed by the line it was read along, a matrix code by
+        // its outline or by its regions; two points outline no matrix code
+        let point = |x: f32, y: f32| Point { x, y };
+        let line = vec![point(10.0, 40.0), point(60.0, 41.0), point(210.0, 42.0)];
+        let pair = vec![point(10.0, 40.0), point(210.0, 42.0)];
+        let outline = square_at(300.0).to_vec();
+        let seen = |n: u32, raw: &[u8], symbology: Symbology, points: &[Point]| {
+            let mut hit = read(n, raw, NoEci, X, None);
+            hit.symbology = symbology;
+            if !points.is_empty() {
+                hit.observations = vec![occurrence::Observation {
+                    footprint: occurrence::Footprint::candidate(
+                        occurrence::Kind::Partial,
+                        points.to_vec(),
+                        X,
+                    ),
+                    ..seen_at(0.0, n, X)
+                }];
+            }
+            hit
+        };
+        let places = |reads: Vec<Read>| {
+            let mut store = ReadStore::default();
+            for hit in reads {
+                store.collect(hit);
+            }
+            store.places()
+        };
+        let bars = || seen(0, b"bars", Symbology::Code128, &line);
+        let matrix = |points: &[Point]| seen(1, b"matrix", Symbology::DataMatrix, points);
+        assert_eq!(places(Vec::new()), (Vec::new(), true));
+        assert_eq!(
+            places(vec![bars(), matrix(&outline)]),
+            (vec![pair.clone(), outline.clone()], true)
+        );
+        assert_eq!(
+            places(vec![bars(), matrix(&outline[..3])]),
+            (vec![pair.clone(), outline[..3].to_vec()], true)
+        );
+        for nothing in [&pair[..], &[]] {
+            assert_eq!(
+                places(vec![bars(), matrix(nothing)]),
+                (vec![pair.clone()], false)
+            );
+            // and one placed after it does not make up for it
+            let mut after = seen(2, b"after", Symbology::DataMatrix, nothing);
+            after.matrix_regions.push(region_at(300.0, None));
+            assert_eq!(
+                places(vec![matrix(nothing), after]),
+                (vec![outline.clone()], false)
+            );
+        }
     }
 
     /// The square at `x` as a measured region, its grid of `modules` there.
