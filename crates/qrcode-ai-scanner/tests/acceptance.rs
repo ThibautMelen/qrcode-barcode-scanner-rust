@@ -578,6 +578,147 @@ fn qr_beside_ean13(url: &str, twelve: &str, at: &Beside) -> (image::GrayImage, S
     (canvas, text)
 }
 
+/// A shelf label: the EAN-13 of `twelve` with bars of `module` px a module
+/// over the price of the shelf, drawn as lines of text would be, and `small`
+/// to its right. With the EAN-13's text.
+fn shelf_label(
+    twelve: &str,
+    module: u32,
+    small: Option<&image::GrayImage>,
+) -> (image::GrayImage, String) {
+    let (text, bars) = ean13_modules(twelve);
+    let large = render_1d(&bars, module, 300);
+    let right = small.map_or(0, |small| small.width() + 60);
+    let mut label = image::GrayImage::from_pixel(large.width() + right, 520, image::Luma([250]));
+    image::imageops::replace(&mut label, &large, 0, 20);
+    if let Some(small) = small {
+        image::imageops::replace(&mut label, small, i64::from(large.width() + 20), 60);
+    }
+    (label, text)
+}
+
+fn small_qr(url: &str, scale: u32) -> image::GrayImage {
+    qrcode::QrCode::new(url.as_bytes())
+        .unwrap()
+        .render::<image::Luma<u8>>()
+        .module_dimensions(scale, scale)
+        .build()
+}
+
+#[test]
+fn a_small_qr_code_beside_a_large_barcode_is_published() {
+    // the EAN-13 is read on the 512 px copy, where the QR Code's modules are
+    // a pixel wide and gone: its finder patterns stand at full size
+    let url = "https://qrcode-ai.com/shelf";
+    let (label, ean) = shelf_label("590123412345", 9, Some(&small_qr(url, 3)));
+    for profile in [ScanProfile::Fast, ScanProfile::Full] {
+        let report = scan(&png(&label), profile.clone().config());
+        let mut found = published(&report);
+        found.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(
+            found,
+            [
+                (Symbology::Ean13, ean.clone()),
+                (Symbology::QrCode, url.to_owned())
+            ],
+            "{profile:?}: {:?}",
+            stages(&report)
+        );
+        assert_eq!(stages(&report)[..2], ["pyramid", "direct"], "{profile:?}");
+    }
+    // a camera has its next picture for a second look: `frame` ends on the copy
+    let report = scan(&png(&label), ScanProfile::Frame.config());
+    assert_eq!(published(&report), [(Symbology::Ean13, ean)]);
+    assert_eq!(stages(&report), ["pyramid"]);
+}
+
+#[test]
+fn a_small_barcode_beside_a_large_one_is_published() {
+    let (small, bars) = ean13_modules("400638133393");
+    let small_bars = render_1d(&bars, 2, 80);
+    let (label, large) = shelf_label("590123412345", 9, Some(&small_bars));
+    for profile in [ScanProfile::Fast, ScanProfile::Full] {
+        let report = scan(&png(&label), profile.clone().config());
+        let mut found = published(&report);
+        found.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(
+            found,
+            [
+                (Symbology::Ean13, small.clone()),
+                (Symbology::Ean13, large.clone())
+            ],
+            "{profile:?}: {:?}",
+            stages(&report)
+        );
+    }
+}
+
+#[test]
+fn four_small_codes_beside_a_large_data_matrix_are_published() {
+    // the Data Matrix is read first, on the 512 px copy, where the others
+    // have modules of a pixel or less. At full size the finder patterns of
+    // the QR Code and the bars show, and the Aztec Code comes with them
+    let url = "https://qrcode-ai.com/shelf";
+    let (number, bars) = ean13_modules("590123412345");
+    let large = upscaled_fixture("symbology/datamatrix.png", 2);
+    // 6 px a module drawn at 3, and 3 px a module drawn at 2
+    let reduced = |rel: &str, to: u32, from: u32| {
+        let code = upscaled_fixture(rel, 1);
+        let (width, height) = (code.width() * to / from, code.height() * to / from);
+        let nearest = image::imageops::FilterType::Nearest;
+        image::imageops::resize(&code, width, height, nearest)
+    };
+    let small = [
+        small_qr(url, 3),
+        render_1d(&bars, 2, 80),
+        reduced("symbology/aztec.png", 1, 2),
+        reduced("symbology/codabar.png", 2, 3),
+    ];
+    let mut page = image::GrayImage::from_pixel(1536, 480, image::Luma([255]));
+    image::imageops::replace(&mut page, &large, 0, 0);
+    let mut left = large.width() + 40;
+    for code in &small {
+        image::imageops::replace(&mut page, code, i64::from(left), 160);
+        left += code.width() + 40;
+    }
+    assert!(left <= page.width(), "{left}");
+    let page = png(&page);
+    let matrix = (Symbology::DataMatrix, "https://qrcode-ai.com/dm".to_owned());
+    for profile in [ScanProfile::Fast, ScanProfile::Full] {
+        let report = scan(&page, profile.clone().config());
+        let mut found = published(&report);
+        found.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(
+            found,
+            [
+                (Symbology::Codabar, "40156".to_owned()),
+                (Symbology::Ean13, number.clone()),
+                (Symbology::Aztec, "https://qrcode-ai.com/aztec".to_owned()),
+                matrix.clone(),
+                (Symbology::QrCode, url.to_owned()),
+            ],
+            "{profile:?}: {:?}",
+            stages(&report)
+        );
+        assert_eq!(stages(&report)[..2], ["pyramid", "direct"], "{profile:?}");
+    }
+    // the copy reads the Data Matrix alone, and `frame` ends there
+    let report = scan(&page, ScanProfile::Frame.config());
+    assert_eq!(published(&report), [matrix]);
+    assert_eq!(stages(&report), ["pyramid"]);
+}
+
+#[test]
+fn a_barcode_alone_ends_the_walk_on_the_small_copy() {
+    // nothing stands beside it: no second look is paid for
+    let (label, ean) = shelf_label("590123412345", 9, None);
+    for profile in [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full] {
+        let report = scan(&png(&label), profile.clone().config());
+        assert_eq!(published(&report), [(Symbology::Ean13, ean.clone())]);
+        assert_eq!(stages(&report), ["pyramid"], "{profile:?}");
+    }
+}
+
 #[test]
 fn an_ean13_in_the_quiet_zone_of_a_large_qr_code_is_published_beside_it() {
     // a version 20 QR Code, 6 px a module, and an EAN-13 of 1 px a module,
