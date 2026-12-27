@@ -4,9 +4,18 @@
     "pages": [
       "crates/qrcode-ai-scanner-cli/README.md",
       "bindings/go/README.md",
-      "bindings/php/README.md"
+      "distribution/nix/README.md",
+      "distribution/docker/README.md",
+      "distribution/artifacthub/LISTING.md",
+      "integrations/apify/README.md"
     ],
     "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
+    "sentences": {
+      "distribution/nix/README.md": "This film shows the same command on Linux, installed with Snap instead of Nix, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/docker/README.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/artifacthub/LISTING.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
+      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds"
+    },
     "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
   },
   "firefox": {
@@ -131,5 +140,21 @@
     ],
     "sentence": "This film reads four codes on a market table with a few lines of Rust, then goes slowly inside one scan, down to six bytes lost under cherry juice and found again, in 37 seconds",
     "poster": "Film: cherry juice splashes on a QR code made of coloured blocks, beside the words Scan codes in Rust"
+  },
+  "dotnet": {
+    "film": "https://www.youtube.com/watch?v=lNQG8PjaLhM",
+    "pages": [
+      "bindings/dotnet/README.md"
+    ],
+    "sentence": "In this film short C# programs read nine codes in one photo of a shelf, add up scanned invoices and check tickets at a door, in 37 seconds",
+    "poster": "Film: four green bars form the sign # around the QR code of a label, beside the words See sharp"
+  },
+  "php": {
+    "film": "https://www.youtube.com/watch?v=taqx5gRnKs8",
+    "pages": [
+      "bindings/php/README.md"
+    ],
+    "sentence": "In this film a few lines of PHP read a photo sent in a form and a folder of labels in five formats, in 37 seconds",
+    "poster": "Film: the letters PHP on a piano with red and white keys, beside a photo of a café table with a QR code"
   }
 }

@@ -37,6 +37,32 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   pixels in RGBA (`to_rgba8`) and the orientation the file asks for, which
   nothing applies. `ImageInput::opened` scans it, as often as wanted and from
   several threads, with the report of the bytes. A scan of bytes is as before.
+- **The `full` profile reads a QR Code with one of its three corner patterns
+  covered, torn off or outside the picture.** These squares are what a QR Code
+  is found by, and a sticker or a reflection over one of them lost the code.
+  The scanner now works out the place of the third from the two others. There
+  is no option to set. For a caller:
+  - of 40 codes drawn with a sticker over 15 to 100 % of one square, `full`
+    read 9 and now reads 40. On 964 photographs without a time budget, it reads
+    6 codes more;
+  - the scanner looks for these codes last of all, after the second look in
+    uneven light, in the time its budget has left, so nothing else waits for
+    it. A scan whose budget ends before that says so in
+    `trace.budget_exhausted`. A scan that finds no such code gives the
+    detections and the score it gave;
+  - `fast` and `frame` do not look for them, and give the reports they gave. A
+    `ScanProfile::Custom` does when it sets `deep`;
+  - such a code is held to more than the others: to both its timing patterns,
+    to the copy of its format that the hidden square leaves whole, from version
+    7 on to its version information, and to its error correction (spec/07
+    property 10). 100 pictures and 480 drawings without a readable QR Code gave
+    no text more than before;
+  - `engines` names `qr_grid`. The `corners` are those of the whole code, the
+    hidden one included, which can lie outside the picture;
+  - its score is low, often 0, and its hints can speak of contrast or size:
+    the stress tests ask what a reader that needs the three squares would read.
+    `fix_finder_pattern` comes when more than half of the modules of a square
+    are wrong, which a sticker does not always do.
 
 ### Changed
 
@@ -93,14 +119,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   package, the agents, GitHub Actions, the Firefox add-on, VS Code, Obsidian, Joomla,
   ComfyUI, WordPress and n8n, with captions in 40 languages. Each package page names
   the packages for the other languages, and says where to report a problem.
-- **The HTTP service, the Node-RED node and the Rust crate have their films too.** A
-  container answers with the text of delivery photos, a flow turns a lamp green when
-  the code of a box is on the list, and one scan is shown slowly from the inside. The
-  captions are in 40 languages.
+- **The HTTP service, the Node-RED node, the Rust crate, the .NET package and the PHP
+  package have their films too.** A container answers with the text of delivery photos,
+  a flow turns a lamp green when the code of a box is on the list, one scan is shown
+  slowly from the inside, short C# programs read a shelf of instruments and add up
+  invoices, and a few lines of PHP read words that a piano can play. The captions are in
+  40 languages.
 - **The license lines speak to the reader of a package.** They say what covers the
   package and what covers the engine in it, without the paths of a checkout.
 - **The Python site, the notebooks and the two demos show a film too.** Each one is
   in the language of its page. The two demos load the player after a click only.
+- **The pages of Nix, of the container and of the Apify Actor show a film too.** It shows
+  the `qrscan` command reading five codes in one photo, and each page says how its own
+  install differs from the one in the film.
+- **Commands and code read in their order on the Arabic and Hebrew film pages.** On five
+  of them, `npm install`, `npx -y`, `pip install`, `uses:` or the options of `docker run`
+  stood on the wrong side of the name they come with, and the last signs of a line of Rust
+  stood before it.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
   the bundle and shows the skill. The plugin has its own version and its own
   repository.
@@ -213,6 +248,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   when nothing else shows beside the codes read: a small Data Matrix, Aztec or
   PDF417, some QR Codes of modules under two pixels wide, and a barcode under
   about 40 pixels high (spec/07, property 2).
+- **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
+  and that of `php` in the official Docker image. The `PATH` of cron often leaves
+  `/usr/local/bin` out.
 
 ## 0.15.0 — 2026-12-26
 
