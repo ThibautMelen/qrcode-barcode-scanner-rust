@@ -12,6 +12,7 @@
 //! | You want to | Open |
 //! |---|---|
 //! | Scan an image | [`Scanner::scan`] with [`ImageInput::encoded`] |
+//! | Keep the pixels of the image you scan | [`Scanner::open`], [`ImageInput::opened`] and [`OpenedImage`] |
 //! | Scan pixels you already hold, or a camera frame | [`ImageInput::rgba8`], [`ImageInput::luma8`] and [`ScanProfile::Frame`] |
 //! | Choose the formats, the time and the limits | [`ScanConfig`], [`ScannerBuilder::budget_ms`] and [`Limits`] |
 //! | Read the answer | [`ScanReport`], then [`Detection`], [`DecodedContent`] and [`Payload`] |
@@ -65,6 +66,7 @@ use qrcode_ai_gs1 as gs1; // the GS1 layer: its own crate, `qrcode-ai-gs1`
 mod input;
 mod ladder;
 mod matrix;
+mod opened;
 pub mod options;
 mod payload;
 mod red_ratio;
@@ -72,6 +74,7 @@ mod report;
 mod rescue;
 mod retail;
 mod score;
+mod surface;
 mod transform;
 
 pub use capabilities::Capabilities;
@@ -81,14 +84,16 @@ pub use input::{ImageInput, Limits};
 pub use ladder::{
     AlphaBackground, CancelToken, ScanConfig, ScanProfile, ScoreCheck, ScoreDepth, ScorePreset,
 };
+pub use opened::OpenedImage;
 pub use payload::{FNC1_MISSING_HEADER, LINKED_COMPOSITE_NOT_READ, Payload, RestrictedCirculation};
 pub use report::{
     AlphaEnvelope, AlphaMode, AlphaPaletteProbe, AlphaPlacement, AlphaProbe, AlphaReport,
     AxisScore, Charset, DecodedContent, Detection, EcLevel, EciSegment, EngineKind, Fnc1Position,
     GeometryKind, Grade, Hint, Iso15415Report, IsoGrade, IsoParameter, Occurrence,
-    OccurrenceGeometry, PipelineTrace, PlateColor, Point, QrMeta, RetailMode, RetailPack,
-    RetailReport, RetailRestricted, RetailTransmission, Saturation, ScanReport, Score, StageTrace,
-    StressAxis, StructuralReport, Symbology, TransmitSyntax, UecGrade, UecReport, Versions,
+    OccurrenceGeometry, OccurrenceSurface, PipelineTrace, PlateColor, Point, QrMeta, QuietSide,
+    RetailMode, RetailPack, RetailReport, RetailRestricted, RetailTransmission, Saturation,
+    ScanReport, Score, StageTrace, StressAxis, StructuralReport, Symbology, TransmitSyntax,
+    UecGrade, UecReport, Versions,
 };
 
 /// Fuzz-only entry points — cargo-fuzz builds the whole graph with
@@ -201,6 +206,43 @@ impl Scanner {
     /// ```
     pub fn scan(&self, input: ImageInput<'_>) -> Result<ScanReport> {
         self.scan_cancellable(input, &CancelToken::new())
+    }
+
+    /// Open an image file and keep its picture: scan it with [`ImageInput::opened`], and read its
+    /// pixels beside the report without a second decoder.
+    ///
+    /// The file goes through the checks a scan of its bytes makes, under the limits of this
+    /// scanner, and each scan of the picture asks its own limits again. The time budget starts with
+    /// the scan, once the file is open, as it does for bytes.
+    ///
+    /// # Errors
+    /// What [`Scanner::scan`] refuses of the same bytes, with the same codes: an option outside its
+    /// domain (`QRS-006`) and an invalid or oversized file (`QRS-001..003`).
+    ///
+    /// # Examples
+    /// ```
+    /// use qrcode_barcode_scanner::{ImageInput, Scanner};
+    ///
+    /// # let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/clean/gen_v5_q.png");
+    /// let scanner = Scanner::default();
+    /// let picture = scanner.open(&std::fs::read(path)?)?;
+    /// let report = scanner.scan(ImageInput::opened(&picture))?;
+    ///
+    /// // the picture to show, and the places to draw on it
+    /// let (width, height, pixels) = (picture.width(), picture.height(), picture.to_rgba8());
+    /// assert_eq!(pixels.len(), width as usize * height as usize * 4);
+    /// for code in &report.detections {
+    ///     for copy in &code.occurrences {
+    ///         println!("{} at {:?}", code.symbology.name(), copy.geometry.points);
+    ///     }
+    /// }
+    /// # assert_eq!(report.detections.len(), 1);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn open(&self, bytes: &[u8]) -> Result<OpenedImage> {
+        self.config.validate()?;
+        self.limits.validate()?;
+        OpenedImage::new(bytes, &self.limits)
     }
 
     /// Scan with a cooperative cancellation token (checked between decode
@@ -648,9 +690,9 @@ fn routed_payload(
 /// its observed account, `text` and `charset` per spec/01 rules 1-3. The
 /// payload is routed by FNC1 position, symbology and charset (spec/05): no
 /// structured reading is ever built from text the scanner could not read.
-/// Each occurrence's `red_ratio` is read from `planes`, except over a
-/// background the scanner chose itself (`alpha`): that red is not the
-/// picture's.
+/// Each occurrence's `red_ratio` and the `surface` of a QR Code's copies are
+/// read from `planes`, except over a background the scanner chose itself
+/// (`alpha`): that red and that ground are not the picture's.
 fn build_report(
     outcome: ladder::LadderOutcome,
     planes: &transform::SourcePlanes,
@@ -682,7 +724,7 @@ fn build_report(
             },
         });
     }
-    let colours = alpha.is_none().then_some(planes);
+    let own_pixels = alpha.is_none().then_some(planes);
     let detections = outcome
         .merged
         .into_iter()
@@ -717,8 +759,13 @@ fn build_report(
                     .into_iter()
                     .map(|footprint| {
                         let red_ratio =
-                            colours.and_then(|planes| red_ratio::ratio(planes, &footprint));
-                        wire_occurrence(footprint, red_ratio)
+                            own_pixels.and_then(|planes| red_ratio::ratio(planes, &footprint));
+                        let surface = own_pixels
+                            .filter(|_| m.symbology == Symbology::QrCode)
+                            .and_then(|planes| {
+                                surface::measure(&planes.luma, &footprint, m.version)
+                            });
+                        wire_occurrence(footprint, red_ratio, surface)
                     })
                     .collect(),
             }
@@ -735,11 +782,12 @@ fn build_report(
     }
 }
 
-/// A validated footprint, and the red measured there, as a published
-/// occurrence.
+/// A validated footprint, with the red measured there and what the picture
+/// shows there, as a published occurrence.
 fn wire_occurrence(
     footprint: engine::occurrence::Footprint,
     red_ratio: Option<f32>,
+    surface: Option<report::OccurrenceSurface>,
 ) -> report::Occurrence {
     use engine::occurrence::Kind;
     report::Occurrence {
@@ -754,6 +802,7 @@ fn wire_occurrence(
             reader: footprint.detector,
         },
         red_ratio,
+        surface,
     }
 }
 

@@ -1,7 +1,7 @@
 # 07 · The decode pipeline v6 (normative behavior)
 
 ```
-ImageInput (Encoded | Rgba8 | Luma8)
+ImageInput (Encoded | Opened | Rgba8 | Luma8)
   → validate Limits
   → alpha flatten (pipeline v2 — 01-report § Alpha): transparent pixels
     composite over the declared background BEFORE luma/RGB extraction;
@@ -126,7 +126,9 @@ Normative properties:
    read again one linear format at a time, each asked of the budget and of
    the cancellation first, and each panic met there counts. All of it needs
    panics that unwind: in a build whose panics abort, WebAssembly among
-   them, a reader that panics ends the scan, and none of this applies.
+   them, a reader that panics ends the scan, and none of this applies. The
+   call then throws, and the browser package runs the next one on a fresh
+   instance of its module.
 5. **Photometric polarity travels with geometry** — a grid decoded on an
    INVERTED attempt is sampled/scored in that polarity and reports
    `meta.inverted: true`.

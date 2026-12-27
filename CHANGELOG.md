@@ -8,10 +8,56 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **Each copy of a QR code says what the picture shows there.** The new
+  optional field `occurrences[].surface` holds three things that the report
+  left out. `light_on_dark` says the polarity of every copy it describes, also
+  when the engine that read the symbol does not (`meta.inverted` is then
+  `null`). `dark_reflectance` and `light_reflectance` are the linear light of
+  its two tones, from 0 to 1. `quiet_zone` reads the space beside each of the
+  four sides to four modules: `clear` is how far out it keeps the tone of the
+  ground, and `seen` how far out it lies in the picture, so a picture cut at
+  the edge of the code no longer looks like a picture with a light margin. A
+  place is dark or light by the tones that the code has beside it, so light
+  that falls unevenly makes no mark, and `clear` is absent where a shadow may
+  be what darkens the space.
+  They are numbers without a grade, and no detection, score, grade or hint
+  reads them. The key is absent for the other symbologies, a geometry that is
+  not a `quad`, a transparent picture, and an outline on which the finders and
+  the timing lines of the symbol are not found (spec/01 § Occurrences). The
+  TypeScript, Python and Flutter types follow (`Occurrence.surface`).
 - **The Ruby gem has its own release tag.** `gem-vX.Y.Z` publishes the gem of a
   released engine to rubygems.org, on a commit whose engine sources are the ones
   of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
   the first push names the account that owns the gem, as rubygems.org asks.
+- **Rust: `Scanner::open` hands over the picture the scanner opened.** A program
+  that also needs the pixels, to show the picture with the places of its codes
+  or to read it again at another size, opened the file a second time, and
+  without the checks of the scanner. `open` makes them once and refuses what a
+  scan refuses, with the same codes. The new `OpenedImage` gives the size, the
+  pixels in RGBA (`to_rgba8`) and the orientation the file asks for, which
+  nothing applies. `ImageInput::opened` scans it, as often as wanted and from
+  several threads, with the report of the bytes. A scan of bytes is as before.
+
+### Fixed
+
+- **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
+  two pixels a module too.** The ring was read half a pixel off, which is half
+  a module at one pixel a module: its inner row took a part of its light from
+  the symbol itself. A code with four light modules around it could answer
+  `false`, and one with a single light module on a dark ground `true`. From
+  two pixels a module on, the ring stays where it was.
+- **Long GS1 element strings and Digital Link URIs are read in time proportional to
+  their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
+  elements, the issues, their order and the URIs are those of 0.15.0.
+- **A scan that stops no longer wears out the browser module.** When a reader
+  fails inside the WebAssembly module, the call throws, most often
+  `RuntimeError: unreachable`. What it had taken stayed taken, and with time
+  the module read nothing more until the page was loaded again. The next call
+  now runs on a fresh instance of the module that is already compiled. The
+  caller keeps the same `scanner` and the same functions, and nothing is
+  fetched or compiled again. The error is the one thrown before, and the
+  reports and the time of the other scans do not change. Every entry of the
+  npm package has it: `/auto`, `/node`, `/scan` and the root.
 
 ## 0.15.0 — 2026-12-26
 
