@@ -550,8 +550,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-dark.gif?v=d2a1fed91c26">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-light.gif?v=87909de2a95f" alt="Run the scanner in a container from GitHub Container Registry, on Linux AMD64 or ARM64, in three steps: choose the version and architecture, mount the image file, read the result on the host." width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-dark.gif?v=0c2e5a9944e9">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-containers-light.gif?v=b435767bb0c1" alt="Run the scanner in a container from GitHub Container Registry, on Linux AMD64 or ARM64, in three steps: choose the version and architecture, mount the image file, read the result on the host." width="100%">
     </picture>
   </a>
 </p>
@@ -769,7 +769,9 @@ To make the codes that you will scan, use the [QR code generator](https://qrcode
 a web address, the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or the
 [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for EAN, UPC, Data Matrix and Code 128. The developer guides
 for [QR code scanning](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and for [barcode scanning](https://qrcode-ai.com/en-US/barcode-scanner/sdk) cover
-each language in turn.
+each language in turn. For a tool you already use, start from the
+[QR code scanner integrations](https://qrcode-ai.com/en-US/qr-code-scanner/integrations) or the
+[barcode scanner integrations](https://qrcode-ai.com/en-US/barcode-scanner/integrations).
 
 Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of [SuperNovae Studio](https://github.com/supernovae-st).
 

@@ -16,8 +16,8 @@ Scan QR codes and barcodes in the image files of your workspace. Right-click a P
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=d8135b71ba9f">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=c967f1f2707a" alt="QR code scanner in VS Code: the sample picture of a yellow parcel of lemons is open in the editor, and the list above it shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, with the same two texts in the Output panel" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/five-codes-dark.png?v=f8233262b31d">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/five-codes-light.png?v=a6bfffddfae6" alt="QR code scanner in VS Code: a photo of a green market table is open in the editor, and the list above it shows the texts of its five codes, the QR code https://qrcode-ai.com, the Data Matrix CRATE-07, the Aztec code PAID 14.50, the EAN-13 barcode 2400612002405 and the Code 128 barcode 48120612, with the same texts in the Output panel" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -64,6 +64,10 @@ To check your own artwork, make a code whose text you know. The [QR code generat
 The [QR code guide for VS Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode) and the [barcode guide for VS Code](https://qrcode-ai.com/en-US/barcode-scanner/integrations/vscode) show the same steps for each kind of code.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+This film copies the barcode number of a drink from its photo into a line of code, in 36 seconds: [watch it on YouTube](https://www.youtube.com/watch?v=4WcCA1qpAgY), with captions in 40 languages.
+
+[![Film: the bars of the barcode leave a can of soda and become the number 2400482700159 in a line of code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/vscode.jpg?v=8eec68cd0f2e)](https://www.youtube.com/watch?v=4WcCA1qpAgY)
 
 **The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 

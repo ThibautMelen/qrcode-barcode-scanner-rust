@@ -143,8 +143,9 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
   assert.deepEqual(ask, ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Perplexity', 'Copilot', 'DeepSeek', 'Meta AI', 'Qwen']);
   // The six pictures the listings show: each one a light image and its dark variant.
   assert.equal(readme.match(/<picture>/g).length, 6);
+  assert.equal(readme.match(/<video controls /g).length, 1);
   const pictures = [...readme.matchAll(/<img src="https:\/\/[^"]+\/([a-z-]+)-light\.(?:gif|png)\?v=[0-9a-f]+"/g)].map((match) => match[1]);
-  assert.deepEqual(pictures, ['banner-vscode', 'scan-result', 'scan-menu', 'formats', 'examples-mixed', 'runtimes']);
+  assert.deepEqual(pictures, ['banner-vscode', 'five-codes', 'scan-menu', 'formats', 'examples-mixed', 'runtimes']);
   assert.equal(readme.match(/<source media="\(prefers-color-scheme: dark\)" srcset="https:\/\//g).length, 6);
   // The extension is MIT and its engine MIT AND Apache-2.0 AND ISC; AGPL is named only for the history of version 0.1.0.
   for (const paragraph of readme.split('\n\n').filter((part) => /AGPL/.test(part))) {
