@@ -1050,28 +1050,35 @@ pub struct AlphaReport {
 }
 
 /// Machine-actionable improvement hint — the generator/agent feedback loop.
+/// Each names a cause measured on the picture, never deduced from the stress
+/// axes of the score (spec/06).
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(tag = "hint", rename_all = "snake_case"))]
 #[non_exhaustive]
 pub enum Hint {
-    /// Regenerate with a higher error-correction level.
+    /// Regenerate with a higher error-correction level: the published UEC
+    /// margin grades D or F, on squares that are not small and tones that are
+    /// not close.
     RaiseErrorCorrection {
         /// Level observed in the symbol.
         current: EcLevel,
     },
-    /// Module contrast is the limiting factor.
+    /// Fewer than 80 grey levels lie between the two tones of the symbol.
     IncreaseContrast,
-    /// Modules are too dense/small for reliable sampling.
+    /// The squares of the symbol, or its narrowest bars, are under 2.75 pixels
+    /// of the picture.
     EnlargeModules,
-    /// A finder pattern is damaged.
+    /// A finder pattern is damaged, on squares large enough to be sampled.
     FixFinderPattern {
         /// Corner index: 0 top-left, 1 top-right, 2 bottom-left.
         corner: u8,
     },
-    /// The quiet zone is violated.
+    /// The quiet zone is violated, and an uneven light does not explain it.
     RestoreQuietZone,
-    /// Artistic texture overwhelms module structure.
+    /// What is drawn, or lies, over the squares costs the symbol: a logo, an
+    /// image or a pattern leaves a published UEC margin graded D or F, or marks
+    /// 30 % of the squares or more.
     ReduceArtTexture,
     /// The published UEC margin is 0: the worst RS block's errors spent all
     /// its parity (on a rescued read, its errors-only count reached it), so
@@ -1094,9 +1101,11 @@ pub enum Hint {
     /// The canonical REMEDY for a background-dependent transparent design:
     /// add an opaque plate (rounded rectangle + quiet-zone margin) behind
     /// the symbol in the artwork — robust everywhere, transparent look
-    /// preserved around it. Fires alongside `alpha_background_dependent`.
+    /// preserved around it. Fires alongside `alpha_background_dependent`, when
+    /// the design was read over white or over black.
     AddBackgroundPlate {
-        /// Plate color that maximizes contrast with the design's content.
+        /// A plate color the design was read over; the one that contrasts most
+        /// with its content when it was read over both.
         color: PlateColor,
     },
 }
