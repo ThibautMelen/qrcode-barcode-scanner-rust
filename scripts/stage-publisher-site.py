@@ -14,7 +14,8 @@ at REV, read from git and never from the working tree:
   - the pages of our films, which have no fragment. A film is one block of `films` in site.json and
     one file, films/<name>.json, with its texts in each language: the stage writes one page for each
     of those languages, one page that lists the films of a language, and the sections {{films}} and
-    {{films.line}} of the home and install pages. film-words.json holds the sentences they share;
+    {{films.line}} of the home and install pages. film-words.json holds the sentences they share, and
+    scripts/add-film.py adds a film;
   - the languages of site.json, English first: a page that carries a `group` exists once in each of
     them, names each translation with `hreflang`, English as `x-default`, and every page shows the
     one menu of languages. `not_translated`, in site.json or in the block of a film, lists the languages
@@ -122,6 +123,7 @@ PLAYER = "https://www.youtube-nocookie.com/embed/"
 FILM_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 FILMS, FILM_WORDS = "films", "film-words.json"  # the texts of each film, and the sentences of all their pages
 FILM_TEXTS = {"slug", "title", "description", "picture", "heading", "intro", "steps", "result", "privacy", "note", "lines"}
+FILM_ADDRESS = re.compile(r"(.+?)\s*[:：]\s*(https://\S+)")  # a line of a film's text that gives an address
 FILM_CARDS = 3  # the films a page shows beside its own subject; the list of a language shows them all
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -563,20 +565,51 @@ def product_links(config, lang):
     return "\n".join([*lines, "</div>"])
 
 
+def store_of(entry, lang):
+    """The link of a film to a store, for a page in LANG: the store's own page in that language if it has one."""
+    return {"lang": lang, **entry, "url": entry.get("urls", {}).get(lang, entry["url"])}
+
+
+def said(config, lang, text):
+    """TEXT for a film page in LANG. In a page read from right to left, the name of a package keeps its own
+    direction: its first sign would stand after it."""
+    text = html.escape(text, quote=False)
+    return re.sub(r"@[\w.-]+/[\w.-]*\w", r'<bdi dir="ltr">\g<0></bdi>', text) if config["languages"][lang].get("dir") == "rtl" else text
+
+
+def address_language(url, lang):
+    """The language of the page at URL: LANG when its address names it, as /fr-FR/ on our site or /pt-br/ in the
+    documentation, else the one that it names, and English when it names none."""
+    named = re.match(r"https://(?:qrcode-ai[.]com|qrcode-barcode-scanner[.]readthedocs[.]io)/([A-Za-z]{2}(?:-[A-Za-z]{2})?)/", url)
+    own = named[1] if named else ENGLISH
+    return lang if {"nb": "no"}.get(lang, lang).lower() in (own.lower(), own[:2].lower()) else own
+
+
+def film_result(config, lang, text):
+    """What a film page says after its steps. A last line that gives an address, `Guide: https://…`, as the text on
+    YouTube has them, becomes a link with the words of that line."""
+    lines = text.split("\n")
+    links = [found for line in lines if (found := FILM_ADDRESS.fullmatch(line))]
+    told = "\n".join(line for line in lines if not FILM_ADDRESS.fullmatch(line))
+    return "\n".join([f"<p>{said(config, lang, told)}</p>", *(["<ul>", *[
+        f'<li><a {attributes_of({"url": url, "lang": address_language(url, lang)}, lang)}>{said(config, lang, words)}</a></li>'
+        for words, url in (found.groups() for found in links)], "</ul>"] if links else [])])
+
+
 def film_page(config, page):
-    """The body of a film page: the player, the three steps, and the words of the film, each of which
+    """The body of a film page: the player, the steps, and the words of the film, each of which
     starts the player where they are said, with no script."""
     film, lang = config["films"][page["film"]], language_of(page)
     text, words = film["texts"][lang], config["film_words"][lang]
     frame = " ".join(f'{key}="{html.escape(value)}"' if value else key for key, value in film_frame(config, page).items())
     watch = f'<a href="https://www.youtube.com/watch?v={film["id"]}">\\1</a>'
+    say = functools.partial(said, config, lang)
+    stores = {word: attributes_of(store_of(entry, lang), lang) for word, entry in film["links"].items()}
     first = html.escape(text["steps"][0], quote=False)
-    for word, entry in film["links"].items():
-        first = first.replace(word, f"<a {attributes_of(dict({'lang': lang}, **entry), lang)}>{word}</a>", 1)
-    store = attributes_of(dict({"lang": lang}, **next(iter(film["links"].values()))), lang)
+    for word, store in stores.items():
+        first = first.replace(html.escape(word, quote=False), f"<a {store}>{say(word)}</a>", 1)
     more = film_cards(config, lang, "h3", but=page["film"], most=FILM_CARDS)
     address, every = all_films(config, lang, words["all"])
-    say = functools.partial(html.escape, quote=False)
     return "\n".join([
         f'<h1>{say(text["heading"])}</h1>', f'<p class="lead">{say(text["intro"])}</p>',
         # The player and the lines share one block, in which the player stays in view: a line that starts it is seen.
@@ -589,8 +622,8 @@ def film_page(config, page):
         "</ol>", "</section>", "</div>",
         '<section class="film-steps" aria-labelledby="steps">', f'<h2 id="steps">{say(words["steps"])}</h2>', '<ol class="guide-steps">',
         f"<li>{first}</li>", *[f"<li>{say(step)}</li>" for step in text["steps"][1:]], "</ol>",
-        f'<div>\n<p>{say(text["result"])}</p>', f'<p>{say(text["privacy"])}</p>',
-        f'<p><a class="guide-action" {store}>{say(words["install"])}</a></p>\n</div>', "</section>",
+        f'<div>\n{film_result(config, lang, text["result"])}', f'<p>{say(text["privacy"])}</p>',
+        f'<p><a class="guide-action" {next(iter(stores.values()))}>{say(words["install"])}</a></p>\n</div>', "</section>",
         *(['<section class="film-more" aria-labelledby="more">', f'<h2 id="more">{say(words["others"])}</h2>', more,
            f'<p class="films-all"><a {address}>{every}</a></p>', "</section>"] if more else []),
         product_links(config, lang), f'<p class="film-note">{say(text["note"])}</p>'])
@@ -1637,6 +1670,17 @@ def self_test(archive):
                 for page in films:
                     if language_of(page) == spoken and f'<a href="{html.escape(page["url"])}">{html.escape(page["title"])}</a>' not in listed:
                         failures.append(f"the list of films in {spoken} does not name {page['url']}")
+            for page in films:
+                for word, entry in config["films"][page["film"]]["links"].items():
+                    link = f"<a {attributes_of(store_of(entry, language_of(page)), language_of(page))}>{said(config, language_of(page), word)}</a>"
+                    if link not in files[page["path"]].decode():
+                        failures.append(f"the first step of {page['url']} does not open the store of {word}")
+                shown, given = files[page["path"]].decode(), config["films"][page["film"]]["texts"][language_of(page)]["result"]
+                if re.search(r">[^<]*https://", shown[shown.index("<main"):shown.index("</main>")]):
+                    failures.append(f"{page['url']} shows an address that is no link")
+                for url in re.findall(r"https://\S+", given):
+                    if f'<li><a href="{html.escape(url)}"' not in shown:
+                        failures.append(f"{page['url']} has no link to {url}")
             film = next(iter(config["films"]))
             texts = json.loads(source[f"{FILMS}/{film}.json"])
 

@@ -4129,6 +4129,222 @@
         "fr-CA",
         "zh-HK"
       ]
+    },
+    "comfyui": {
+      "id": "ENBCaY-R1iA",
+      "lang": "en",
+      "published": "2026-12-27T02:27:19Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "QR Code & Barcode Scanner": {
+          "url": "https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes",
+          "lang": "en"
+        }
+      },
+      "times": [0, 5, 7, 8, 11, 14, 17, 19, 21, 23, 25, 27, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "wordpress": {
+      "id": "v5ir2bSVHMo",
+      "lang": "en",
+      "published": "2026-12-27T02:31:38Z",
+      "seconds": 34,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "QR Code AI": {
+          "url": "https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+          "urls": {
+            "af": "https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "id": "https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ms": "https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ca": "https://ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "cs": "https://cs.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "da": "https://da.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "de": "https://de.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "es": "https://es.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "fr": "https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "is": "https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "it": "https://it.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "lt": "https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "hu": "https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "nl": "https://nl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "nb": "https://nb.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pl": "https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pt-BR": "https://br.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pt-PT": "https://pt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ro": "https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sk": "https://sk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sl": "https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sr": "https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "fi": "https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sv": "https://sv.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "vi": "https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "tr": "https://tr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "el": "https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "bg": "https://bg.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ru": "https://ru.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "uk": "https://uk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "he": "https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ar": "https://ar.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "hi": "https://hi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ta": "https://ta.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "th": "https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ko": "https://ko.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ja": "https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "zh-CN": "https://cn.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "zh-TW": "https://tw.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/"
+          }
+        }
+      },
+      "times": [0, 8, 10, 12, 14, 16, 17, 19, 21, 23, 25, 27, 29],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "n8n": {
+      "id": "IadBN76VTu4",
+      "lang": "en",
+      "published": "2026-12-27T02:51:26Z",
+      "seconds": 37,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 10, 12, 15, 17, 19, 21, 23, 25, 27, 30, 32],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "agents": {
+      "id": "VS0ejJbG1rA",
+      "lang": "en",
+      "published": "2026-12-27T03:55:00Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/qrcode-barcode-scanner-mcp": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 10, 13, 16, 17, 20, 21, 23, 25, 27, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "web": {
+      "id": "pNo1yQArn6o",
+      "lang": "en",
+      "published": "2026-12-27T04:02:00Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/qrcode-barcode-scanner-wasm": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm",
+          "lang": "en"
+        }
+      },
+      "times": [0, 1, 2, 7, 8, 11, 14, 16, 18, 19, 21, 24, 26, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "python": {
+      "id": "-jW8lIWXmTo",
+      "lang": "en",
+      "published": "2026-12-27T04:15:00Z",
+      "seconds": 37,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "qrcode-barcode-scanner": {
+          "url": "https://pypi.org/project/qrcode-barcode-scanner/",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 8, 9, 11, 13, 15, 19, 21, 23, 25, 30, 32],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "action": {
+      "id": "8rZXhtEaiGg",
+      "lang": "en",
+      "published": "2026-12-27T04:47:46Z",
+      "seconds": 37,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "qrcode-ai-com/qrcode-barcode-scanner-action@v1": {
+          "url": "https://github.com/marketplace/actions/qr-code-barcode-scanner",
+          "lang": "en"
+        }
+      },
+      "times": [0, 2, 6, 7, 9, 11, 15, 17, 20, 23, 25, 27, 30, 32],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "obsidian": {
+      "id": "9E3O3EegT_8",
+      "lang": "en",
+      "published": "2026-12-27T05:05:47Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "QR Code and Barcode Scanner": {
+          "url": "https://community.obsidian.md/plugins/qrcode-barcode-scanner",
+          "lang": "en"
+        }
+      },
+      "times": [0, 1, 2, 6, 7, 10, 12, 13, 15, 18, 19, 23, 24, 27, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
     }
   },
   "not_translated": {
@@ -10079,6 +10295,46 @@
     },
     "assets/zh-tw/cut.webp": {
       "from": "docs/assets/scan-from-photo/zh-tw/cut.webp"
+    },
+    "assets/film-comfyui-small.webp": {
+      "from": "distribution/publisher/assets/film-comfyui.jpg",
+      "size": [720, 405],
+      "made": "447cf0cf05bf10a6837253559ec1340cd05ed3a263d2b99532bdceb372d2a75b"
+    },
+    "assets/film-wordpress-small.webp": {
+      "from": "distribution/publisher/assets/film-wordpress.jpg",
+      "size": [720, 405],
+      "made": "739edd6ee419b31f492079a07af1610025ffe1b23f7ed8040c76ecf024ad33c3"
+    },
+    "assets/film-n8n-small.webp": {
+      "from": "distribution/publisher/assets/film-n8n.jpg",
+      "size": [720, 405],
+      "made": "fdd803bcce5609301aaa1ef0939718f31072807b3fad378e87838eb4c52d77bd"
+    },
+    "assets/film-agents-small.webp": {
+      "from": "distribution/publisher/assets/film-agents.jpg",
+      "size": [720, 405],
+      "made": "f9da7d64a5cf35dc0af7366bb53281c5ed470b750ca131c13e22e7303fdad204"
+    },
+    "assets/film-web-small.webp": {
+      "from": "distribution/publisher/assets/film-web.jpg",
+      "size": [720, 405],
+      "made": "537f325aaea0e04cf6877c297c68f635e02f69a641be14aac186a6709e1ea3f4"
+    },
+    "assets/film-python-small.webp": {
+      "from": "distribution/publisher/assets/film-python.jpg",
+      "size": [720, 405],
+      "made": "7bd7855d12d61ab48b0863867db7ce3fa513def2e08d769e1103509e6d4b92c7"
+    },
+    "assets/film-action-small.webp": {
+      "from": "distribution/publisher/assets/film-action.jpg",
+      "size": [720, 405],
+      "made": "8812a8735edaad9b30e553b97cfd2ddb0fcc0758b76334c76dce553f9d042be1"
+    },
+    "assets/film-obsidian-small.webp": {
+      "from": "distribution/publisher/assets/film-obsidian.jpg",
+      "size": [720, 405],
+      "made": "c0f8c210afbe712633783d06984b64ab93ea6305762ce1c6987b230b0df7b55a"
     }
   },
   "skill": {
@@ -10809,6 +11065,194 @@
     "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/docker": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
-    "https://zh-hk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://zh-hk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/mcp": "QR Code AI guide in Afrikaans. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/sdk/javascript": "QR Code AI guide in Afrikaans. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/sdk/python": "QR Code AI guide in Afrikaans. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/mcp": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/sdk/javascript": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/sdk/python": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/mcp": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/sdk/javascript": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/sdk/python": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/mcp": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/sdk/javascript": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/sdk/python": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/mcp": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/sdk/javascript": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/sdk/python": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/da-DK/qr-kode-scanner/mcp": "QR Code AI guide in Danish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/da-DK/qr-kode-scanner/sdk/javascript": "QR Code AI guide in Danish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/da-DK/qr-kode-scanner/sdk/python": "QR Code AI guide in Danish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/mcp": "QR Code AI guide in German. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/sdk/javascript": "QR Code AI guide in German. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/mcp": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/sdk/javascript": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/sdk/python": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/mcp": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/sdk/javascript": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fi-FI/qr-koodinlukija/mcp": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fi-FI/qr-koodinlukija/sdk/javascript": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fi-FI/qr-koodinlukija/sdk/python": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/mcp": "QR Code AI guide in French. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/javascript": "QR Code AI guide in French. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/he-IL/sorek-qr-code/mcp": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/he-IL/sorek-qr-code/sdk/javascript": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/he-IL/sorek-qr-code/sdk/python": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/mcp": "QR Code AI guide in Hindi. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/sdk/javascript": "QR Code AI guide in Hindi. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/sdk/python": "QR Code AI guide in Hindi. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/mcp": "QR Code AI guide in Hungarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/javascript": "QR Code AI guide in Hungarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/python": "QR Code AI guide in Hungarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/id-ID/scan-qr-code/mcp": "QR Code AI guide in Indonesian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/id-ID/scan-qr-code/sdk/javascript": "QR Code AI guide in Indonesian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/id-ID/scan-qr-code/sdk/python": "QR Code AI guide in Indonesian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/mcp": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/sdk/javascript": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/sdk/python": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/mcp": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/sdk/javascript": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/mcp": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/sdk/javascript": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/mcp": "QR Code AI guide in Korean. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/sdk/javascript": "QR Code AI guide in Korean. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/sdk/python": "QR Code AI guide in Korean. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/mcp": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/sdk/javascript": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/sdk/python": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/mcp": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/sdk/javascript": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/sdk/python": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/mcp": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/sdk/javascript": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/sdk/python": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/mcp": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/sdk/javascript": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/sdk/python": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/mcp": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/sdk/javascript": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/sdk/python": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/mcp": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/sdk/javascript": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/mcp": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/sdk/javascript": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/sdk/python": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/mcp": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/sdk/javascript": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/sdk/python": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/mcp": "QR Code AI guide in Russian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/sdk/javascript": "QR Code AI guide in Russian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/sdk/python": "QR Code AI guide in Russian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/mcp": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/sdk/javascript": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/sdk/python": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/mcp": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/sdk/javascript": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/sdk/python": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/mcp": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/sdk/javascript": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/sdk/python": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/mcp": "QR Code AI guide in Swedish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/sdk/javascript": "QR Code AI guide in Swedish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/sdk/python": "QR Code AI guide in Swedish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/mcp": "QR Code AI guide in Tamil. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/sdk/javascript": "QR Code AI guide in Tamil. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/sdk/python": "QR Code AI guide in Tamil. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/mcp": "QR Code AI guide in Thai. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/sdk/javascript": "QR Code AI guide in Thai. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/sdk/python": "QR Code AI guide in Thai. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/mcp": "QR Code AI guide in Turkish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/sdk/javascript": "QR Code AI guide in Turkish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/sdk/python": "QR Code AI guide in Turkish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/mcp": "QR Code AI guide in Ukrainian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/sdk/javascript": "QR Code AI guide in Ukrainian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/sdk/python": "QR Code AI guide in Ukrainian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/vi-VN/quet-ma-qr/mcp": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/vi-VN/quet-ma-qr/sdk/javascript": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/vi-VN/quet-ma-qr/sdk/python": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/sdk/javascript": "QR Code AI guide in Simplified Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/sdk/python": "QR Code AI guide in Simplified Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/mcp": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/sdk/javascript": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/sdk/python": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations/github-actions": "QR Code AI guide in Afrikaans. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations/github-actions": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations/github-actions": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations/github-actions": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations/github-actions": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations/github-actions": "QR Code AI guide in Danish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/integrations/github-actions": "QR Code AI guide in German. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations/github-actions": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/integrations/github-actions": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations/github-actions": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations/github-actions": "QR Code AI guide in French. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/he-IL/sorek-qr-code/integrations/github-actions": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations/github-actions": "QR Code AI guide in Hindi. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations/github-actions": "QR Code AI guide in Hungarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/id-ID/scan-qr-code/integrations/github-actions": "QR Code AI guide in Indonesian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations/github-actions": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations/github-actions": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/github-actions": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations/github-actions": "QR Code AI guide in Korean. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations/github-actions": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations/github-actions": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations/github-actions": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations/github-actions": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations/github-actions": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations/github-actions": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations/github-actions": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations/github-actions": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations/github-actions": "QR Code AI guide in Russian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations/github-actions": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations/github-actions": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations/github-actions": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations/github-actions": "QR Code AI guide in Swedish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations/github-actions": "QR Code AI guide in Tamil. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations/github-actions": "QR Code AI guide in Thai. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations/github-actions": "QR Code AI guide in Turkish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations/github-actions": "QR Code AI guide in Ukrainian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations/github-actions": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/github-actions": "QR Code AI guide in Simplified Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations/github-actions": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations/obsidian": "QR Code AI guide in Afrikaans. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations/obsidian": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations/obsidian": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations/obsidian": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations/obsidian": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations/obsidian": "QR Code AI guide in Danish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/integrations/obsidian": "QR Code AI guide in German. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations/obsidian": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/integrations/obsidian": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations/obsidian": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations/obsidian": "QR Code AI guide in French. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/he-IL/sorek-qr-code/integrations/obsidian": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations/obsidian": "QR Code AI guide in Hindi. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations/obsidian": "QR Code AI guide in Hungarian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/id-ID/scan-qr-code/integrations/obsidian": "QR Code AI guide in Indonesian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations/obsidian": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations/obsidian": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/obsidian": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations/obsidian": "QR Code AI guide in Korean. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations/obsidian": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations/obsidian": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations/obsidian": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations/obsidian": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations/obsidian": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations/obsidian": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations/obsidian": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations/obsidian": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations/obsidian": "QR Code AI guide in Russian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations/obsidian": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations/obsidian": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations/obsidian": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations/obsidian": "QR Code AI guide in Swedish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations/obsidian": "QR Code AI guide in Tamil. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations/obsidian": "QR Code AI guide in Thai. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations/obsidian": "QR Code AI guide in Turkish. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations/obsidian": "QR Code AI guide in Ukrainian. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations/obsidian": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/obsidian": "QR Code AI guide in Simplified Chinese. HTTP 200 without a redirect, read on 27 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations/obsidian": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 27 December 2026"
   }
 }

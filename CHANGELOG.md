@@ -88,10 +88,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   more**, whatever is left of the picture. It is asked before each region
   and before each of its readers. What was read until then is kept, and
   `trace.budget_exhausted` says that the scan was cut.
-- **The package pages lead further.** Four short films show the scanner at work on
-  the pages of the command line, Go, PHP, the agents, the Firefox add-on, VS Code
-  and Joomla, with captions in 40 languages. Each package page names the packages
-  for the other languages, and says where to report a problem.
+- **The package pages lead further.** Twelve short films show the scanner at work
+  on the pages of the command line, Go, PHP, Python, napari, JupyterLab, the browser
+  package, the agents, GitHub Actions, the Firefox add-on, VS Code, Obsidian, Joomla,
+  ComfyUI, WordPress and n8n, with captions in 40 languages. Each package page names
+  the packages for the other languages, and says where to report a problem.
 - **The license lines speak to the reader of a package.** They say what covers the
   package and what covers the engine in it, without the paths of a checkout.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
