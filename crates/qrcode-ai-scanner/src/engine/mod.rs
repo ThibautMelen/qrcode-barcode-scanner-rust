@@ -26,6 +26,8 @@ mod qr_grids;
 mod qr_modules;
 #[cfg(all(test, feature = "engine-qr-grid"))]
 mod qr_record;
+#[cfg(feature = "engine-qr-grid")]
+mod qr_surface;
 pub(crate) mod reconcile;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
@@ -548,6 +550,13 @@ pub(crate) fn decode_within(
     decode_narrowed(luma, filter, ends, |_| Some(RxingPass::Whole(filter)))
 }
 
+/// [`decode_within`] that leaves aside the codes on surfaces that are not
+/// flat: the pass of an attempt that is not made for them.
+pub(crate) fn decode_flat(luma: &LumaImage, filter: FormatFilter, ends: Ends<'_>) -> EngineOutcome {
+    let whole = |_: &EngineOutcome| Some(RxingPass::Whole(filter));
+    decode_lying(luma, filter, false, ends, whole)
+}
+
 /// What the rxing pass of [`decode_narrowed`] reads (07-pipeline
 /// property 8).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -569,31 +578,52 @@ pub(crate) enum RxingPass {
 /// in the outcome, so the pass answered `Some(RxingPass::Whole(filter))` is
 /// the pass of [`decode_within`]. Neither engine reads what the other one
 /// found, so the order they run in changes none of their reads (rxing's
-/// PDF417 tie-break, spec/04 § Determinism, varies in either order).
+/// PDF417 tie-break, spec/04 § Determinism, varies in either order). The
+/// codes on surfaces that are not flat come after both, where neither read
+/// one ([`qr_grid_engine::read_bent`]): `rxing` does not see them.
 pub(crate) fn decode_narrowed(
     luma: &LumaImage,
     filter: FormatFilter,
     ends: Ends<'_>,
     rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
 ) -> EngineOutcome {
+    decode_lying(luma, filter, true, ends, rxing)
+}
+
+/// [`decode_narrowed`], or with `bent` false the same without the look for
+/// the codes on surfaces that are not flat.
+fn decode_lying(
+    luma: &LumaImage,
+    filter: FormatFilter,
+    bent: bool,
+    ends: Ends<'_>,
+    rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
+) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
 
+    #[cfg(feature = "engine-qr-grid")]
+    let black = std::cell::OnceCell::new();
+    #[cfg(feature = "engine-qr-grid")]
+    let mut left_over = None;
     #[cfg(feature = "engine-qr-grid")]
     if (matches!(
         filter,
         FormatFilter::All | FormatFilter::QrFamily | FormatFilter::Only(Symbology::QrCode)
     ) || matches!(filter, FormatFilter::Set(set) if set.contains(Symbology::QrCode)))
-        && let Some(pass) = run_engine(&mut outcome.panics, || {
-            qr_grid_engine::decode_within(luma, ends)
+        && let Some((pass, left)) = run_engine(&mut outcome.panics, || {
+            let black = black.get_or_init(|| qr_grid_engine::binarize(luma));
+            let image = qr_grids::Bitmap::new(luma.width() as usize, black);
+            qr_grid_engine::read_flat(image, ends)
         })
     {
+        left_over = bent.then_some(left);
         outcome.detections.extend(pass.found);
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
         outcome.cut = pass.cut;
     }
     #[cfg(not(feature = "engine-qr-grid"))]
-    let _ = filter;
+    let _ = (filter, bent);
 
     #[cfg(feature = "engine-rxing")]
     if let Some(pass) = rxing(&outcome) {
@@ -625,7 +655,66 @@ pub(crate) fn decode_narrowed(
     #[cfg(not(feature = "engine-rxing"))]
     let _ = rxing;
 
+    // the codes that no reader read may lie on a surface that is not flat:
+    // the last thing looked for, and the first that a scan short of time
+    // goes without
+    #[cfg(feature = "engine-qr-grid")]
+    if let Some(left) = left_over.filter(|_| !outcome.cut) {
+        let read = standing(luma, &mut outcome.detections, &left);
+        let found = run_engine(&mut outcome.panics, || {
+            qr_grid_engine::read_bent(left, &read)
+        });
+        if let Some((found, cut)) = found {
+            outcome.detections.extend(found);
+            outcome.cut |= cut;
+        }
+    }
+
     outcome
+}
+
+/// The reads of rxing's that one pass asks about, at most ([`standing`]).
+#[cfg(feature = "engine-qr-grid")]
+const MOST_ASKED: usize = 16;
+
+/// Where the QR Codes lie that rxing read, among those with a pattern `left`:
+/// what the look for the codes on surfaces that are not flat leaves aside. A
+/// code whose read spends the Annex B reserve is not one of them. The walk
+/// refuses that read ([`crate::rescue::Margin`], 07-pipeline § Acceptance),
+/// and one of the same code with its modules at their places may keep the
+/// reserve. The margin is the one the walk would measure; it stays with the
+/// read, and the walk measures none of zero or more again.
+#[cfg(feature = "engine-qr-grid")]
+fn standing(
+    luma: &LumaImage,
+    reads: &mut [RawDetection],
+    left: &qr_grids::Left<'_>,
+) -> Vec<[Point; 4]> {
+    let plane = locate::Binarized::of(luma);
+    let mut standing = Vec::new();
+    let mut asked = 0;
+    for read in reads {
+        if read.engine != EngineKind::Rxing || read.symbology != Symbology::QrCode {
+            continue;
+        }
+        let Some(code) = read.location.filter(|code| left.holds(code)) else {
+            continue;
+        };
+        if asked < MOST_ASKED
+            && let Some(hint) = read.locate.as_ref().and_then(LocateHint::for_margin)
+        {
+            asked += 1;
+            let located = run_isolated(|| locate::locate_in(&plane, &hint, &read.raw).0);
+            if let Some(Located::Parsed { margin, .. }) = located {
+                read.margin = crate::rescue::Margin::Known(margin);
+                if margin < 0 {
+                    continue;
+                }
+            }
+        }
+        standing.push(code);
+    }
+    standing
 }
 
 /// What one reader answered a probe ([`probe`]).
@@ -655,8 +744,11 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// accepts — one reader's share of the question a score cell or an envelope
 /// probe asks, which keeps nothing else of the pass. Over
 /// [`probe_readers`] the answer is that of
-/// `decode_filtered(luma, FormatFilter::Only(symbology))`: a read one of
-/// them makes is accepted or none is. Only the work differs: the caller
+/// `decode_filtered(luma, FormatFilter::Only(symbology))` for a code that
+/// lies flat: a read one of them makes is accepted or none is. The grid
+/// reader follows no curved surface here: a cell asks how far a code is from
+/// being lost to a reader of flat grids, and what is recovered past that
+/// point is no margin of the code. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, rxing's pass ends
 /// at that read, and either where `ends` ends it. A reader the build lacks, or
 /// one that does not read `symbology`, accepts nothing; a decoder panic is
