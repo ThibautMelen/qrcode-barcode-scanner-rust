@@ -1,0 +1,109 @@
+{
+  "qrscan": {
+    "film": "https://www.youtube.com/watch?v=xjEwnzV0dQE",
+    "pages": [
+      "crates/qrcode-ai-scanner-cli/README.md",
+      "bindings/go/README.md",
+      "bindings/php/README.md"
+    ],
+    "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
+    "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
+  },
+  "firefox": {
+    "film": "https://www.youtube.com/watch?v=AQG6EoAth6g",
+    "pages": [
+      "integrations/browser-extension/README.md"
+    ],
+    "sentence": "This film reads the codes of the pictures on a web page with a right-click in Firefox, in 32 seconds",
+    "poster": "Film: a right-click on the QR code of a concert poster, and the command Scan this image"
+  },
+  "vscode": {
+    "film": "https://www.youtube.com/watch?v=4WcCA1qpAgY",
+    "pages": [
+      "integrations/vscode/README.md"
+    ],
+    "sentence": "This film copies the barcode number of a drink from its photo into a line of code, in 36 seconds",
+    "poster": "Film: the bars of the barcode leave a can of soda and become the number 2400482700159 in a line of code"
+  },
+  "joomla": {
+    "film": "https://www.youtube.com/watch?v=lkBBN72l4_s",
+    "pages": [
+      "integrations/joomla/README.md"
+    ],
+    "sentence": "This film installs the module on a Joomla site and reads five codes in one photo, in 27 seconds",
+    "poster": "Film: a page of a Joomla site reads the photo of a market table and lists the text of each code"
+  },
+  "comfyui": {
+    "film": "https://www.youtube.com/watch?v=ENBCaY-R1iA",
+    "pages": [
+      "integrations/comfyui/README.md"
+    ],
+    "sentence": "This film tests twelve artistic QR codes in ComfyUI and keeps the ones that scan, in 36 seconds",
+    "poster": "Film: a picture of an octopus gets the answer no code found, and a beach with a palm tree scans with a score of 72"
+  },
+  "wordpress": {
+    "film": "https://www.youtube.com/watch?v=v5ir2bSVHMo",
+    "pages": [
+      "integrations/wordpress/README.md"
+    ],
+    "sentence": "This film adds the scanner to a WordPress page, where a visitor reads the code of an image, in 34 seconds",
+    "poster": "Film: a QR code between four wooden piers on turquoise water, and the words Scan it in WordPress"
+  },
+  "n8n": {
+    "film": "https://www.youtube.com/watch?v=IadBN76VTu4",
+    "pages": [
+      "integrations/n8n/README.md"
+    ],
+    "sentence": "This film turns the codes of a box, a medicine, a train ticket and sixteen labels into data in n8n, in 37 seconds",
+    "poster": "Film: a medicine box in an n8n workflow, and a table with its product number, its lot and its expiry date"
+  },
+  "agents": {
+    "film": "https://www.youtube.com/watch?v=VS0ejJbG1rA",
+    "pages": [
+      "integrations/agent-plugin/README.md",
+      "integrations/mcp/README.md",
+      "distribution/glama/README.md",
+      "integrations/openclaw/README.md",
+      "integrations/pi/README.md"
+    ],
+    "sentence": "In this film an AI agent renames six photos by their barcode, checks a poster before it is printed and counts the stock of a shelf, in 36 seconds",
+    "poster": "Film: a blue parcel with a barcode on its label, and the words Your agent can read this"
+  },
+  "web": {
+    "film": "https://www.youtube.com/watch?v=pNo1yQArn6o",
+    "pages": [
+      "crates/qrcode-ai-scanner-wasm/README.md",
+      "examples/web-vite/README.md"
+    ],
+    "sentence": "In this film the camera of a web page reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds",
+    "poster": "Film: the orange eye of an owl, a camera view on the QR code of a plant label, and the words Your web page can see"
+  },
+  "python": {
+    "film": "https://www.youtube.com/watch?v=-jW8lIWXmTo",
+    "pages": [
+      "crates/qrcode-ai-scanner-py/README.md",
+      "integrations/napari/README.md",
+      "integrations/jupyterlab/README.md",
+      "examples/notebooks/README.md",
+      "examples/streamlit/README.md"
+    ],
+    "sentence": "This film scans one photo in Python, then a folder of ten photos with eleven codes, in a notebook and in 37 seconds",
+    "poster": "Film: three lit orange arrows, a concert poster with a QR code, and the words Scan codes in Python"
+  },
+  "action": {
+    "film": "https://www.youtube.com/watch?v=8rZXhtEaiGg",
+    "pages": [
+      "integrations/github-action/README.md"
+    ],
+    "sentence": "This film finds the one menu out of 48 whose code cannot be read, then checks labels, a slide, passes and a poster, in 37 seconds",
+    "poster": "Film: a sheet of blue menus with green ticks, a red cross on one, and the words One code is broken"
+  },
+  "obsidian": {
+    "film": "https://www.youtube.com/watch?v=9E3O3EegT_8",
+    "pages": [
+      "integrations/obsidian/README.md"
+    ],
+    "sentence": "This film turns a wine label, four books and three finds from a pocket into lines of text in Obsidian notes, in 36 seconds",
+    "poster": "Film: a photo of four books whose codes fly into a note as lines of text, and the words From photo to note"
+  }
+}
