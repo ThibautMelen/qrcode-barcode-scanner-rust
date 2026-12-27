@@ -20,7 +20,7 @@
 
 # QRコード読み取り・バーコードリーダー（オープンソース）
 
-QRコード読み取りを、お使いのパソコンや自作のプログラムですぐに使えるようにするオープンソースのソフトウェアです。写真、スクリーンショット、カメラの映像を渡すと、写っているすべてのQRコードとバーコードについて、文字列、種類、位置を返します。`qrscan`コマンドのほか、JavaScript、Python、Rust、.NET、Go、PHP、Swift、Kotlin、Flutter用のライブラリがあります。読み取りはお使いの端末の中で行われ、画像が外部に送信されることはありません。
+QRコード読み取りを、お使いのパソコンや自作のプログラムですぐに使えるようにするオープンソースのソフトウェアです。写真、スクリーンショット、カメラの映像を渡すと、写っているQRコードとバーコードについて、文字列、種類、位置を返します。`qrscan`コマンドのほか、JavaScript、Python、Rust、.NET、Go、PHP、Swift、Kotlin、Flutter用のライブラリがあります。読み取りはお使いの端末の中で行われ、画像が外部に送信されることはありません。
 
 [![バージョン](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MITライセンス](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9)](../../LICENSING.md)
 
@@ -59,6 +59,15 @@ code128	STOCK-4827
 ここでは`--plain`を付けて、コードごとに種類と文字列を1行で出力しています。`qrscan parcel.jpg`だけで実行すると、画像の中での位置も含むレポート全体をJSONで出力します。`qrscan parcel.jpg --pretty`なら、読みやすい要約になります。
 
 インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/)では、同じエンジンがブラウザの中で画像を読み取ります。
+
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ja/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="スキャナーの動きを動画で見る" width="640"></a>
+</p>
+
+**[スキャナーの動きを動画で見る](https://qrcode-ai-com.github.io/ja/videos/rust-read-qr-codes-barcodes-image/)**<br>
+この動画では、1回のスキャンの中をゆっくり見ていきます。四角、角の目印、文字、そしてコードにさくらんぼの果汁が落ちたとき何が起こるか。日本語字幕付き。<!-- /qrcode-ai-readme-film:v1 -->
 
 ## 画像で見る読み取り例
 

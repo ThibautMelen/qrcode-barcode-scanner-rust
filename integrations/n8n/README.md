@@ -156,7 +156,7 @@ Put the node after any step that gives an image: a form upload, an email attachm
 | --- | --- |
 | **Operation** | `Scan Image`, the only one. |
 | **Input Binary Field** | The field that holds the image, `data` by default. PNG, JPEG, WebP and GIF are read. |
-| **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
+| **Profile** | `Fast` by default: the codes and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Output** | `One Item per Image`, or `One Item per Code` to send each code to the next step on its own. |
 | **Options › Budget (Ms)** | How long one image may take, from 0 to 60000 milliseconds. Without this option it is 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Options › Include Report** | Keeps or drops the engine's full report: positions, scores and trace. |
@@ -213,6 +213,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.9**: what the node does and its engine are as in 0.1.8. The packages for n8n, Node-RED and Activepieces share one version number, and this one corrects the Node-RED node.
 - **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error. `versions.pipeline` in the report is now 6: a workflow that compares it with 5 has to accept 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: the same node and the same engine as 0.1.5. The packages for n8n, Node-RED and Activepieces share one version number; nothing changes in this one.

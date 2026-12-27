@@ -14,8 +14,8 @@ Read the QR codes and barcodes in an image from an Activepieces flow. The piece 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-dark.png?v=d44be9319fe7">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=8e6f8878eba8" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the sample picture of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-dark.png?v=74b47f2e3709">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=59f63b2262f7" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the sample picture of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -115,7 +115,7 @@ How do I read the QR codes and barcodes of an uploaded image in an Activepieces 
 | Setting | What to choose |
 | --- | --- |
 | **Image** | A PNG, JPEG, WebP or GIF file from an earlier step, such as a form upload or an email attachment, or the web address of an image. |
-| **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
+| **Profile** | `Fast` by default: the codes and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Budget (ms)** | How long the scan may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Include the full report** | Adds the engine's full report: positions, scores and trace. |
 
@@ -173,6 +173,7 @@ Delete the flows that use the piece first. On a plan that manages pieces, the **
 
 ## What changed
 
+- **0.1.9**: what the piece does and its engine are as in 0.1.8. The packages for n8n, Node-RED and Activepieces share one version number, and this one corrects the Node-RED node.
 - **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error. `versions.pipeline` in the report is now 6: a flow that compares it with 5 has to accept 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: the action and its settings are in the languages of Activepieces. The values, the output and the engine 0.14.0 do not change.

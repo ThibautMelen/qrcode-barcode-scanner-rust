@@ -20,7 +20,7 @@
 
 # QR코드 스캔과 바코드 스캔을 위한 오픈 소스 스캐너
 
-내 컴퓨터나 직접 만드는 프로그램에서 QR코드 스캔과 바코드 스캔을 할 수 있는 오픈 소스 스캐너입니다. 사진이나 스크린샷, 카메라 화면을 넣으면 그 안에 있는 모든 QR코드와 바코드의 내용, 종류, 위치를 알려 줍니다. `qrscan` 명령어로 쓸 수 있고, JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin, Flutter용 라이브러리도 있습니다. 코드는 사용하는 기기에서 바로 읽으며, 이미지를 외부로 보내지 않습니다.
+내 컴퓨터나 직접 만드는 프로그램에서 QR코드 스캔과 바코드 스캔을 할 수 있는 오픈 소스 스캐너입니다. 사진이나 스크린샷, 카메라 화면을 넣으면 그 안에 있는 QR코드와 바코드의 내용, 종류, 위치를 알려 줍니다. `qrscan` 명령어로 쓸 수 있고, JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin, Flutter용 라이브러리도 있습니다. 코드는 사용하는 기기에서 바로 읽으며, 이미지를 외부로 보내지 않습니다.
 
 [![버전](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%EB%B2%84%EC%A0%84&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT 라이선스](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)](../../LICENSING.md)
 
@@ -59,6 +59,15 @@ code128	STOCK-4827
 여기서는 `--plain`을 붙여 코드마다 종류와 내용을 한 줄로 출력했습니다. `--plain` 없이 `qrscan parcel.jpg`만 실행하면 이미지 속 각 코드의 위치까지 담긴 전체 결과가 JSON으로 나옵니다. `qrscan parcel.jpg --pretty`는 읽기 쉬운 요약을 보여 줍니다.
 
 설치하지 않고 먼저 써 보고 싶다면 [데모 페이지](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/)를 열어 보세요. 같은 엔진이 브라우저 안에서 이미지를 읽습니다.
+
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ko/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="스캐너가 작동하는 모습 보기" width="640"></a>
+</p>
+
+**[스캐너가 작동하는 모습 보기](https://qrcode-ai-com.github.io/ko/videos/rust-read-qr-codes-barcodes-image/)**<br>
+이 영상은 한 번의 스캔 속으로 천천히 들어갑니다. 네모 칸, 모서리, 글자, 그리고 코드에 체리즙이 떨어지면 어떤 일이 생기는지 보여 줍니다. 한국어 자막 제공.<!-- /qrcode-ai-readme-film:v1 -->
 
 ## 이미지로 보는 예시
 

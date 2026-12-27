@@ -1,4 +1,4 @@
-"""Take a sample or upload an image, and read every QR code and barcode in it.
+"""Take a sample or upload an image, and read the QR codes and barcodes in it.
 
 Run it with `streamlit run examples/streamlit/streamlit_app.py`. The engine runs in the process of
 this app, on the machine that serves it. The image is read in memory and is not stored. With the
@@ -36,7 +36,9 @@ def number(value: int) -> str:
     return f"{value:,}".replace(",", say("thousands"))
 
 
-st.set_page_config(page_title=say("tab_title"), page_icon="🔎", layout="wide")
+# Beside this file, wherever the app starts: a path that Streamlit cannot read would leave the tab without a picture.
+ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "icon.png")
+st.set_page_config(page_title=say("tab_title"), page_icon=ICON, layout="wide")
 UPLOAD = "upload"
 SAMPLE_ONLY = os.environ.get("QRSCAN_SAMPLE_ONLY") == "1"
 MEGABYTES = scan_view.MAX_BYTES // (1024 * 1024)

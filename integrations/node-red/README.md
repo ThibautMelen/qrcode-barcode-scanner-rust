@@ -14,8 +14,8 @@ Read the QR codes and barcodes in an image from a Node-RED flow. The node takes 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=4b265aca059e">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2a9e1b17128b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the sample picture of a red drink can, the qr &amp; barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=df099ba73760">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2e35790e691b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the sample picture of a red drink can, the qr and barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -28,7 +28,7 @@ In the Node-RED editor, open **Manage palette › Install**, search for `qrcode-
 npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner
 ```
 
-The node appears in the **parser** group of the palette as **qr & barcode scan**. It works with Node-RED 4 and 5, on Node.js 22.9 or later.
+The node appears in the **parser** group of the palette as **qr and barcode scan**. It works with Node-RED 4 and 5, on Node.js 22.9 or later.
 
 ## Try it with a known result
 
@@ -109,7 +109,7 @@ Wire the node after any node that gives an image: **http request** with a binary
 | Setting | What to choose |
 | --- | --- |
 | **Image** | The message property that holds the image, `msg.payload` by default: a Buffer of PNG, JPEG, WebP or GIF bytes, or a file path. |
-| **Profile** | `fast` by default: every code and a short QR quality score. `full` gives the full score and takes longer. `frame` gives no score. |
+| **Profile** | `fast` by default: the codes and a short QR quality score. `full` gives the full score and takes longer. `frame` gives no score. |
 | **Budget (ms)** | How long one image may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 
 A message can change them for one image with `msg.profile` and `msg.budgetMs`.
@@ -170,6 +170,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.9**: the node is named **qr and barcode scan** in English and **QR- und Barcode-Scan** in German. The title of its edit panel read `Edit qr &amp; barcode scan node`, because the editor of Node-RED escapes an `&` twice. The flows you have keep working, and the engine is the same.
 - **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error. `versions.pipeline` in the report is now 6: a flow that compares it with 5 has to accept 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: the form and the help of the node follow the language of the editor, in the ten languages of Node-RED. The settings, the message and the status keep their values. Engine 0.14.0, as in 0.1.5.

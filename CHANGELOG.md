@@ -63,6 +63,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     the stress tests ask what a reader that needs the three squares would read.
     `fix_finder_pattern` comes when more than half of the modules of a square
     are wrong, which a sticker does not always do.
+- **The Flutter package works with Swift Package Manager on iOS.** Flutter 3.44 and
+  later take it as a Swift package that holds the library already built: the Mac that
+  builds needs neither CocoaPods nor Rust for it, and Flutter no longer names it among
+  the plugins that do not support Swift Package Manager. An app has nothing to change.
+  With an earlier Flutter, or with Swift Package Manager turned off, it is a CocoaPods
+  pod as before, and the minimum stays Flutter 3.35.3. The download from pub.dev grows
+  from 2.6 MB to about 8 MB.
 
 ### Changed
 
@@ -167,6 +174,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   A scan whose budget ends before it says so in `trace.budget_exhausted`.
   `fast` and `full` take this second look. `frame` does not: the next picture
   of the camera is one.
+- **The Flutter package leaves out what no app uses.** The package on pub.dev carried
+  the macOS, Linux and Windows build files of Flutter's plugin template, and two
+  sample C functions that every iOS build compiled. A check keeps them out.
 
 ### Fixed
 
@@ -248,9 +258,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   when nothing else shows beside the codes read: a small Data Matrix, Aztec or
   PDF417, some QR Codes of modules under two pixels wide, and a barcode under
   about 40 pixels high (spec/07, property 2).
+- **The JupyterLab extension 0.1.8 asks for JupyterLab 4.0.0 or later**, as its
+  `package.json` always did. The built files of 0.1.7 asked for 4.6.6, the JupyterLab
+  that the builder knows: the browser console of an older one said "Unsatisfied
+  version", and the scan worked all the same.
+- **The edit panel of the Node-RED node has a clean title.** It read `Edit qr
+  &amp; barcode scan node`, because the editor escapes an `&` twice. The node is now
+  named "qr and barcode scan" in English and "QR- und Barcode-Scan" in German.
 - **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
   and that of `php` in the official Docker image. The `PATH` of cron often leaves
   `/usr/local/bin` out.
+- **The pages no longer promise to read every code of a picture.** No reader can
+  promise that. The READMEs, the package and store pages and their translations now
+  speak of the QR codes and barcodes of a picture. The help of `qrscan` says the same.
+- **The Dify pages say which address a self-hosted Dify needs.** Without
+  `INTERNAL_FILES_URL` or `FILES_URL`, the plugin gets a picture without an address and
+  answers `Invalid file URL`, then `Request URL is missing an 'http://' or 'https://'
+  protocol`. In Docker, one line in `docker/.env` is enough.
 
 ## 0.15.0 — 2026-12-26
 

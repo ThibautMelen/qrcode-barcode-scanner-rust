@@ -29,7 +29,7 @@ Read QR codes and barcodes from an image or a camera frame, in Rust, Node.js, th
 
 ## Quick start
 
-Read every code of a picture on the command line, with Homebrew on macOS or Linux
+Read the QR codes and barcodes of a picture on the command line, with Homebrew on macOS or Linux
 ([Windows, Debian, Arch, Fedora and others](#command-line)):
 
 ```sh
@@ -81,6 +81,15 @@ In a program, install the package of your language:
 [Release and CLI downloads](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0)
 · [Changelog](CHANGELOG.md)
 · [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#install).
+
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Watch the scanner at work" width="640"></a>
+</p>
+
+**[Watch the scanner at work](https://qrcode-ai-com.github.io/videos/rust-read-qr-codes-barcodes-image/)**<br>
+This film goes inside one scan, slowly: the squares, the corners, the letters, and what happens when cherry juice falls on the code. With subtitles.<!-- /qrcode-ai-readme-film:v1 -->
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -268,7 +277,7 @@ These directories list it, so you can add it from inside the tool you work in:
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-github-dark.png?v=1beef6411e01"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-github-light.png?v=84629428944a" alt="" width="24" height="24" align="absmiddle"></picture> GitHub Marketplace | [`qr-code-barcode-scanner`](https://github.com/marketplace/actions/qr-code-barcode-scanner) | A workflow step reads the codes in your repository's images, and can fail the build when a payload you expect is missing. [Guide](integrations/github-action/README.md) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-vscode-dark.png?v=46ba2f064426"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-vscode-light.png?v=05ea2460ec2d" alt="" width="24" height="24" align="absmiddle"></picture> Visual Studio Marketplace and Open VSX | [`qrcode-ai-com.qrcode-barcode-scanner`](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), also on [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) for VSCodium, Cursor and other editors | Right-click an image file of your workspace and choose Scan QR codes and barcodes: each decoded text appears in an output channel. [Guide](integrations/vscode/README.md) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-obsidian-dark.png?v=43f72b4f65c1"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-obsidian-light.png?v=1e44702b653c" alt="" width="24" height="24" align="absmiddle"></picture> Obsidian community plugins | [`qrcode-barcode-scanner`](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Reads the codes in an image of your vault and writes their text into a note. [Guide](integrations/obsidian/README.md) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-comfyui-dark.png?v=96af9ee25553"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-comfyui-light.png?v=56a787fd873c" alt="" width="24" height="24" align="absmiddle"></picture> Comfy Registry | [`qrcode-barcode-scanner-nodes`](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) | A node reads every code in an image batch, to check that a generated code still decodes to the text you meant. [Guide](integrations/comfyui/README.md) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-comfyui-dark.png?v=96af9ee25553"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-comfyui-light.png?v=56a787fd873c" alt="" width="24" height="24" align="absmiddle"></picture> Comfy Registry | [`qrcode-barcode-scanner-nodes`](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) | A node reads the codes in an image batch, to check that a generated code still decodes to the text you meant. [Guide](integrations/comfyui/README.md) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-glama-dark.png?v=cd36fc162618"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-glama-light.png?v=edbf6212f964" alt="" width="24" height="24" align="absmiddle"></picture> Glama MCP directory | [`qrcode-barcode-scanner-mcp`](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) | Lists the MCP server, whose `scan_image` tool reads the codes in image bytes, offline. [Guide](distribution/glama/README.md) |
 
 The Dify tool plugin has been on the [Dify Marketplace](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner) since 22 November 2026: in
@@ -413,7 +422,7 @@ sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-c
 sudo zypper install qrcode-barcode-scanner
 ```
 
-The [openSUSE guide](distribution/obs/README.md) shows a first scan and says what to use on Leap and on ARM.
+On an ARM computer, write `openSUSE_Factory_ARM` instead of `openSUSE_Tumbleweed` in the address. The [openSUSE guide](distribution/obs/README.md) shows a first scan and says what to use on Leap.
 
 With [Wasmer](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner), run `qrscan` as a WebAssembly module on an
 image of the current folder. The [Wasmer guide](distribution/wasmer/README.md) gives its limits.
