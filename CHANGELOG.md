@@ -258,15 +258,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   when nothing else shows beside the codes read: a small Data Matrix, Aztec or
   PDF417, some QR Codes of modules under two pixels wide, and a barcode under
   about 40 pixels high (spec/07, property 2).
+- **The JupyterLab extension 0.1.8 asks for JupyterLab 4.0.0 or later**, as its
+  `package.json` always did. The built files of 0.1.7 asked for 4.6.6, the JupyterLab
+  that the builder knows: the browser console of an older one said "Unsatisfied
+  version", and the scan worked all the same.
+- **The edit panel of the Node-RED node has a clean title.** It read `Edit qr
+  &amp; barcode scan node`, because the editor escapes an `&` twice. The node is now
+  named "qr and barcode scan" in English and "QR- und Barcode-Scan" in German.
 - **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
   and that of `php` in the official Docker image. The `PATH` of cron often leaves
   `/usr/local/bin` out.
 - **The pages no longer promise to read every code of a picture.** No reader can
   promise that. The READMEs, the package and store pages and their translations now
   speak of the QR codes and barcodes of a picture. The help of `qrscan` says the same.
-- **The Dify pages say which address a self-hosted Dify needs.** Without `FILES_URL`,
-  the plugin gets a picture without an address and answers `Request URL is missing an
-  'http://' or 'https://' protocol`.
+- **The Dify pages say which address a self-hosted Dify needs.** Without
+  `INTERNAL_FILES_URL` or `FILES_URL`, the plugin gets a picture without an address and
+  answers `Invalid file URL`, then `Request URL is missing an 'http://' or 'https://'
+  protocol`. In Docker, one line in `docker/.env` is enough.
 
 ## 0.15.0 — 2026-12-26
 
