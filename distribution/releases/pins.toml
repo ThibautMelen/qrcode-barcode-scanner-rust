@@ -253,7 +253,7 @@ paths = [
 
 [[file]]
 held = "the publisher site: its pages state the licences of the published releases and move when the owner reviews them again"
-paths = ["distribution/publisher/**", "scripts/stage-publisher-site.py", ".github/workflows/publisher-site.yml"]
+paths = ["distribution/publisher/**", "scripts/joomla_demo.py", "scripts/stage-publisher-site.py", ".github/workflows/publisher-site.yml"]
 
 [[file]]
 held = "the Python host kit: the engine the Python hosts under integrations/ and examples/ run, moved with them"
@@ -443,6 +443,11 @@ match = 'IMAGE_ENGINE: '
 held = "the Wasmer package, published by the owner after the release: moved once its registry serves it"
 paths = ["README.md", "distribution/README.md", "docs/guides/choosing-a-surface.mdx"]
 match = '^\| \[Wasmer registry\]|wasmer run --volume .* qrcode-ai-com/qrcode-barcode-scanner@'
+
+[[line]]
+held = "the Ubuntu archive, uploaded by the owner with their signing key after the release: moved once Launchpad serves it"
+paths = ["distribution/README.md"]
+match = '^\| \[Ubuntu PPA\]|^\| Ubuntu PPA \|'
 
 [[line]]
 held = "the Termux User Repository, whose maintainers merge each version"
