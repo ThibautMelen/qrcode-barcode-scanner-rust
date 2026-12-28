@@ -224,7 +224,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
-| iOS in macOS, v Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| iOS in macOS, v Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# in .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Bi raje začeli pri svojem programskem jeziku? Slovenski strani o [SDK-ju za kod
 | Kje | Kaj lahko naredite |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), za podobne urejevalnike pa [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Z desno tipko kliknete sliko v projektu in vidite besedilo vsake kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/) | Preberete kodo QR ali črtno kodo s spletne strani, posnetka zaslona ali datoteke |
+| [Firefox](https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Preberete kodo QR ali črtno kodo s spletne strani, posnetka zaslona ali datoteke |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | V zapisek vstavite besedilo kod s slike v svojem sefu |
 | [WordPress](https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Na stran svojega spletišča postavite bralnik z blokom ali kratko kodo |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Na strani spletišča dodate modul z bralnikom |

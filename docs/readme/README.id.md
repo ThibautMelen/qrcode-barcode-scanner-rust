@@ -224,7 +224,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
-| iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Kalau ingin mulai dari bahasa pemrograman Anda, buka halaman berbahasa Indonesia
 | Di mana | Yang bisa Anda lakukan |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), dan [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) untuk editor sejenis | Klik kanan gambar di proyek Anda: teks setiap kode langsung tampil<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggris) | Membaca kode QR atau barcode di halaman web, tangkapan layar, atau berkas |
+| [Firefox](https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggris)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Membaca kode QR atau barcode di halaman web, tangkapan layar, atau berkas |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Menyisipkan teks kode dari gambar di vault ke dalam catatan |
 | [WordPress](https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Menambahkan pemindai ke halaman situs dengan blok atau shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Menambahkan modul pemindai ke halaman situs |

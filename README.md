@@ -290,14 +290,16 @@ and its [guide](integrations/node-red/README.md) gives the two ways to install i
 The scanner is also public as an [Apify actor](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner), a
 [napari plugin](https://napari-hub.org/plugins/napari-qrcode-barcode-scanner), a
 [JupyterLab extension](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/), a
-[Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) and a
+[Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/), a
+[Microsoft Edge add-on](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg), a
+[WordPress plugin](https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) and a
 [Joomla extension](https://extensions.joomla.org/extension/qr-code-barcode-scanner/). The
 [n8n node](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) and the
 [Activepieces piece](https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner) install from npm.
 
-The extensions for Raycast, WordPress, Replicate, Chrome, Edge, Safari, Zapier, Make, Canva, Adobe Express and
-Photoshop are in [`integrations/`](integrations/) and are not in their stores yet. The [distribution guide](distribution/README.md) gives the
-state of each package and recipe.
+The extensions for Raycast, Replicate, Chrome, Safari, Zapier, Make, Canva, Adobe Express and Photoshop are in
+[`integrations/`](integrations/) and are not in their stores yet. The [distribution guide](distribution/README.md)
+gives the state of each package and recipe.
 
 <sub>Language, platform and host names and logos belong to their owners. They identify a runtime, a destination or a host and imply no endorsement.</sub>
 
@@ -761,7 +763,7 @@ The following agent integrations are published: the MCP server 0.4.4, the ClawHu
 - For a version-pinned install of the portable skill 0.2.12, use the [GitHub route for Codex](distribution/README.md#install-the-portable-skill-from-git-in-a-codex-project). [OpenCode setup](distribution/README.md#connect-the-published-mcp-adapter-to-opencode) uses the published npm adapter 0.4.4.
 - The [Docker Hub image](https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner) is a historical mirror for 0.10.0. Its pinned digest is in the [historical installation guide](distribution/README.md#docker-run-the-local-cli).
 - The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) is on pub.dev, under the verified publisher `qrcode-ai.com`. An app build uses a signed native library, so it needs no Rust. The [Flutter guide](docs/api/flutter.mdx) says which systems were tested.
-- The Swift package `QRCodeBarcodeScanner` 0.15.0 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.15.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.15.0) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
+- The Swift package `QRCodeBarcodeScanner` 0.16.0 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.16.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.16.0) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
 - The [Android package](bindings/kotlin/README.md) installs from JitPack with one Gradle line: `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")`.
 
 </details>

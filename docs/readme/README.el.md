@@ -224,7 +224,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, σε Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
-| iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| iOS και macOS, σε Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# και .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Πού | Τι κάνετε εκεί |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), και [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) για παρόμοιους επεξεργαστές | Κάνετε δεξί κλικ σε μια εικόνα του έργου και εμφανίζεται το κείμενο κάθε κωδικού<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/) | Διαβάζετε έναν κωδικό QR ή ένα barcode από ιστοσελίδα, στιγμιότυπο οθόνης ή αρχείο |
+| [Firefox](https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Διαβάζετε έναν κωδικό QR ή ένα barcode από ιστοσελίδα, στιγμιότυπο οθόνης ή αρχείο |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Εισάγετε στη σημείωση το κείμενο των κωδικών μιας εικόνας από το θησαυροφυλάκιό σας |
 | [WordPress](https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Βάζετε έναν σαρωτή σε μια σελίδα του ιστότοπού σας, με μπλοκ ή με shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Προσθέτετε ένα ένθεμα σαρωτή στις σελίδες του ιστότοπου |
