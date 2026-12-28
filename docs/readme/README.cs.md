@@ -108,7 +108,7 @@ Osm [ukázkových obrázků](../assets/scenes/README.md) a přesný text každé
 
 ## Instalace
 
-Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.15.0. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
+Všechny balíčky používají stejné jádro a zpráva má všude stejnou podobu. Vydaná verze je 0.16.0. Stránky balíčků a obchody s rozšířeními jsou většinou v angličtině.
 
 ### Příkazový řádek
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobilní aplikace a další jazyky
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Instalace |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS a macOS, ve Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Raději začnete od svého programovacího jazyka? České stránky o [SDK pro Q
 | Kde | Co tam můžete dělat |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), pro podobné editory [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kliknout pravým tlačítkem na obrázek v projektu a zobrazit text každého kódu<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/cs/firefox/addon/qr-code-barcode-scanner/) | Přečíst QR kód nebo čárový kód z webové stránky, snímku obrazovky nebo souboru |
+| [Firefox](https://addons.mozilla.org/cs/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Přečíst QR kód nebo čárový kód z webové stránky, snímku obrazovky nebo souboru |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Vložit do poznámky text kódů z obrázku ve vašem trezoru |
 | [WordPress](https://cs.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Přidat čtečku na stránku webu pomocí bloku nebo shortcodu |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Přidat modul čtečky na stránky webu |

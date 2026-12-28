@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.16.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-dark.gif?v=278205e3ab47">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-light.gif?v=1efd6c0c4953" alt="QR Code &amp; Barcode Scanner CLI as one Linux file: the AppImage logo, the commands that run the file, and a QR code and a barcode being read" width="100%">
@@ -15,7 +15,7 @@ This AppImage is `qrscan` in one file: it reads QR codes and barcodes from image
 
 ```sh
 curl -fL -o qrscan.AppImage \
-  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.15.0/qrcode-barcode-scanner-0.15.0-$(uname -m).AppImage"
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.16.0/qrcode-barcode-scanner-0.16.0-$(uname -m).AppImage"
 chmod +x qrscan.AppImage
 ./qrscan.AppImage --version
 ```
@@ -93,7 +93,7 @@ Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qr
 
 ## Which systems it runs on
 
-The file holds the static musl program of the 0.15.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
+The file holds the static musl program of the 0.16.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
 
 ## Update it
 
@@ -105,8 +105,8 @@ On a Linux machine of the target architecture, with `bash`, `coreutils`, `tar`, 
 
 | File | From |
 | --- | --- |
-| `qrcode-barcode-scanner-cli-0.15.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0) |
-| `qrcode-barcode-scanner-cli-0.15.0-<architecture>-unknown-linux-musl.tar.gz` | the same release |
+| `qrcode-barcode-scanner-cli-0.16.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.16.0) |
+| `qrcode-barcode-scanner-cli-0.16.0-<architecture>-unknown-linux-musl.tar.gz` | the same release |
 | `appimagetool-<architecture>.AppImage` | [appimagetool 1.9.1](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
 | `runtime-<architecture>` | [type2-runtime 20251108](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
 
@@ -149,7 +149,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.15.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
+qrscan 0.16.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

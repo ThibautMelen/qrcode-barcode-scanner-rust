@@ -15,7 +15,7 @@
 
 ```sh
 pkg install tur-repo
-pkg install qrcode-barcode-scanner jq
+pkg install qrcode-barcode-scanner
 ```
 
 `pkg upgrade` updates it with your other packages, and `pkg uninstall qrcode-barcode-scanner` removes it.
@@ -33,18 +33,18 @@ pkg install qrcode-barcode-scanner jq
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-Without `jq`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your phone.
+Without `--plain`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your phone.
 
 ## Scan the photos of your phone
 
@@ -102,7 +102,7 @@ Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qr
 
 ## What the package builds
 
-[build.sh](qrcode-barcode-scanner/build.sh) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. TUR builds from its own copy of this script, and its update job moves that copy when a new command line release is public, so TUR can be a few days behind. The Termux linter checks the script in this repository; the build itself runs at TUR.
+[build.sh](qrcode-barcode-scanner/build.sh) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.16.0/qrcode-barcode-scanner-cli-0.16.0-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. TUR builds from its own copy of this script, and its update job moves that copy when a new command line release is public, so TUR can be a few days behind. The Termux linter checks the script in this repository; the build itself runs at TUR.
 
 ## What it reads
 
@@ -134,7 +134,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.15.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts and the third-party notices with the command.
+qrscan 0.16.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

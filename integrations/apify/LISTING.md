@@ -1,7 +1,7 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
-is public. Build 0.1.5, on engine 0.15.0, is public since 26 December 2026: Apify builds it
+is public. Build 0.1.7, on engine 0.16.0, is public since 28 December 2026: Apify builds it
 from this folder on `main`. A new build is public only once it carries the tag `latest`, which
 is added on the page of the build.
 Apify marked it as listed on 22 December 2026 (`isListed` in its
@@ -20,7 +20,7 @@ On 25 December the Store's search still did not return it: search is a separate 
   The README links to eleven QR Code AI pages, the scanner repository and the online demo. The
   address of the film stands alone on its line: Apify puts its player there.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
-  0.15.0, published under `MIT AND Apache-2.0 AND ISC`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
+  0.16.0, published under `MIT AND Apache-2.0 AND ISC`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
   `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0 AND ISC`.
 
 The workflow `integration-apify.yml` proves it on every pull request that touches the Actor:
@@ -80,7 +80,7 @@ place of another.
 Each task was run once before it went public, and gave one row per picture with the values its page
 announces. To change one, open it under **Tasks** in Console, then its **Publishing** tab. A title
 holds 63 characters, a description 400, an SEO title 60, an SEO description 160, a question 120 and
-an answer 250. The sample pictures come from the tag `demos-v0.15.0`: a task keeps working when `main`
+an answer 250. The sample pictures come from the tag `demos-v0.16.0`: a task keeps working when `main`
 moves.
 
 ## Verify an update

@@ -8,6 +8,47 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **The `full` profile reads small codes in large photographs.** A picture of
+  more than 2,048 pixels a side is made smaller before the readers see it, and a
+  small code in a photograph of 12 megapixels could lose its modules there. The
+  scanner now goes back to the pixels of the picture where the smaller image
+  shows a corner pattern or bars that nothing read. There is no option to set.
+  For a caller:
+  - of 220 photographs larger than that, without a time budget, `full` read 405
+    codes and now reads 417. No code that it read is lost, and 1,019 large
+    photographs without a code still give none;
+  - it does so last of all, in the time that its budget has left. A scan whose
+    budget ends before that says so in `trace.budget_exhausted`;
+  - `fast` and `frame` do not, and read the same codes as before. A
+    `ScanProfile::Custom` does when it sets `deep` and `direct`;
+  - there is an end to it: the parts read hold 1,048,576 pixels between them at
+    most, and a picture of more than 4,096 pixels a side is read at 4,096. These
+    parts are the only images larger than 2,048 pixels a side that the readers
+    see;
+  - some codes stay out of its reach (spec/07 property 12): a Data Matrix, an
+    Aztec or a MaxiCode symbol too small for the smaller image; a QR Code of
+    version 14 or more, 73 modules a side and up, which it rarely reads; a small
+    light QR Code on a dark ground beside a code that was read; and a large sheet
+    of small codes close together, which is one part with too many pixels;
+  - like the rest of the scanner, it can give a piece of an ITF barcode for the
+    whole one: the reader checks no digit that would tell them apart;
+  - the reads count with the `direct` stage in the trace, and the places are
+    those of the original picture. A code read before can gain one or more
+    copies, a place where it had none, or a second reader.
+
+### Changed
+
+- **`versions.pipeline` is 8: the `full` profile does not read as the one
+  before.** The entry above says what changes. The fields of the report keep
+  their names and their meaning, and the score its contract, 6. A program that
+  compares `versions.pipeline` with 7 has to accept 8, and
+  `spec/scan-report.schema.json` asks for 8: check a report you stored with the
+  schema of the version that wrote it.
+
+## 0.16.0 — 2026-12-28
+
+### Added
+
 - **Each copy of a QR code says what the picture shows there.** The new
   optional field `occurrences[].surface` holds three things that the report
   left out. `light_on_dark` says the polarity of every copy it describes, also
@@ -20,8 +61,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   place is dark or light by the tones that the code has beside it, so light
   that falls unevenly makes no mark, and `clear` is absent where a shadow may
   be what darkens the space.
-  They are numbers without a grade, and no detection, score, grade or hint
-  reads them. The key is absent for the other symbologies, a geometry that is
+  They are numbers without a grade, and no detection, score or grade reads
+  them. The key is absent for the other symbologies, a geometry that is
   not a `quad`, a transparent picture, and an outline on which the finders and
   the timing lines of the symbol are not found (spec/01 § Occurrences). The
   TypeScript, Python and Flutter types follow (`Occurrence.surface`).
@@ -59,8 +100,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     no text more than before;
   - `engines` names `qr_grid`. The `corners` are those of the whole code, the
     hidden one included, which can lie outside the picture;
-  - its score is low, often 0, and its hints can speak of contrast or size:
-    the stress tests ask what a reader that needs the three squares would read.
+  - its score is low, often 0: the stress tests ask what a reader that needs
+    the three squares would read.
     `fix_finder_pattern` comes when more than half of the modules of a square
     are wrong, which a sticker does not always do.
 - **The Flutter package works with Swift Package Manager on iOS.** Flutter 3.44 and
@@ -70,6 +111,48 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   With an earlier Flutter, or with Swift Package Manager turned off, it is a CocoaPods
   pod as before, and the minimum stays Flutter 3.35.3. The download from pub.dev grows
   from 2.6 MB to about 8 MB.
+- **An EAN or UPC barcode cropped to its bars reads.** The readers ask for
+  light before the first bar and past the last, and a picture cut out around
+  the bars holds none. The scanner now adds that light itself, in the three
+  profiles. There is no option to set. For a caller:
+  - an EAN-13 and a UPC-A read with an edge of the picture at both ends, an
+    EAN-8 and a UPC-E with an edge at one end and their light margin at the
+    other. Of 319 barcodes on photographs, cut out at the bars by a program,
+    none read before and 198 read now. Cut at the left side alone, 229 read,
+    where 12 did;
+  - a barcode that the picture cuts, even by one bar, is not read in its
+    place, and does not become the number of another product: the light is
+    added only around as many bars as a whole barcode has;
+  - an EAN-8 or a UPC-E cut at both ends is not read, since a longer barcode
+    cut at both ends can have the same bars. Nor is a UPC-E of number system
+    1 without both margins, for the left half of an EAN-13 has its bars;
+  - a cropped barcode is looked for in the picture as a whole. In a picture
+    that also holds a code of another kind, it needs its margins as before.
+    A printed barcode still needs them too: other readers ask for them.
+- **The `full` profile reads QR Codes that were too small or too blurred.** The
+  readers cut a picture in black and white before they look for a code, and a
+  code whose modules take a pixel or two, or which is out of focus, does not
+  survive the cut. When nothing at all is read, `full` now looks once more at
+  the light itself. There is no option to set. For a caller:
+  - of 588 codes drawn small, fine or blurred, `full` read 356 and now reads
+    484. It reads a code in 681 of 785 photographs, where it did in 645, without
+    a time budget. No code that it read is lost. On 11,000 pages without a QR
+    Code and on 2,500 codes too damaged to be read it gives nothing more than
+    before;
+  - the scanner looks for these codes last of all, and only when it has read
+    nothing: a blurred code beside one that reads stays unread. It takes the
+    time that its budget has left, and a scan whose budget ends before that
+    says so in `trace.budget_exhausted`;
+  - `fast` and `frame` do not look for them, and give the reports they gave. A
+    `ScanProfile::Custom` does when it sets `deep`;
+  - there is an end to it: modules under one pixel and a half begin to be lost,
+    and so do codes whose light runs over more than about 0.6 of a module. A
+    light code on a dark ground and one on a strongly bent surface are not
+    looked for this way (spec/07 property 11);
+  - `engines` names `qr_grid`, and the reads count with the `direct` stage in
+    the trace;
+  - its score is 0 nearly always: the score says how much more a code can take
+    before a phone fails, and this one is past that.
 
 ### Changed
 
@@ -180,6 +263,32 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **A hint names what the picture shows, and no longer guesses it from the
+  score.** The hints came from the stress tests, which say that a code fails
+  and not why. A code with large squares in a large page was told to enlarge
+  them, and a code whose logo spends the correction at level H was told
+  nothing. The scanner now measures the squares, the two tones and what is
+  drawn over the code, on the picture as given. Every score, grade and axis
+  stays as it was. For a caller:
+  - `enlarge_modules` comes when a square, or the narrowest bar, is under 2.75
+    pixels of the picture, whatever the score;
+  - `increase_contrast` comes when fewer than 80 grey levels lie between the
+    two tones;
+  - `reduce_art_texture` comes when a logo, an image or a pattern leaves a
+    correction margin graded `d` or `f`, at every level, or when it marks 30 %
+    of the squares or more;
+  - `raise_error_correction` comes with that same margin only, no longer with
+    every score under 70;
+  - `restore_quiet_zone` is not given when the space beside the code is clear
+    and the light uneven, and `fix_finder_pattern` when the squares are too
+    small to be sampled. The score keeps its two caps;
+  - a weak score can come without a hint: none of these causes was found,
+    often because a small code lies in a large picture;
+  - a gate that asks for no hint at all refuses more codes than before: most
+    codes with a large logo now have one. The rules and how the three numbers
+    were chosen are in spec/06.
+- **`add_background_plate` names a colour the design was read over.** It could
+  name white for white squares beside a dark drawing.
 - **MCP server: scans sent together wait their turn.** An agent that sent six
   pictures at once got two answers and four `QRSMCP_BUSY` errors, and had to
   guess that it should send them again. Two scans still run at a time in one
@@ -187,6 +296,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `QRSMCP_BUSY` is the answer only past that. A waiting call holds no decoded
   picture, does not use its `budgetMs`, and leaves the queue as soon as it is
   cancelled. `qrscan://limits` gives the new limit as `waiting`.
+- **The digits inside a UPC-A that the picture cuts are no longer read as an
+  EAN-8.** Eight digits in the middle of a UPC-A can have the right check digit
+  of an EAN-8, and its widest spaces were taken for light margins. An EAN-8 or a
+  UPC-E whose bars go on to the edge of the picture is now refused, and so is one
+  that has other bars nearer than a margin at one end and a margin at neither.
+  One that has no margin at one end needs clearer bars than before. An EAN-8 or a
+  UPC-E is no longer read where it is printed closer than six modules to other
+  bars on both sides, or on one side when no light margin parts those bars from
+  the edge of the picture.
 - **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
   two pixels a module too.** The ring was read half a pixel off, which is half
   a module at one pixel a module: its inner row took a part of its light from

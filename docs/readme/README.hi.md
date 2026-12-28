@@ -108,7 +108,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## इंस्टॉल करना
 
-सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.15.0 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
+सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.16.0 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
 
 ### कमांड लाइन
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### मोबाइल ऐप और दूसरी भाषाएँ
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | प्लैटफ़ॉर्म | इंस्टॉल करना |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# और .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Go और PHP के पैकेज `qrscan` कमांड चलाते �
 | कहाँ | क्या कर सकते हैं |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), और इसी तरह के एडिटर के लिए [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | प्रोजेक्ट की किसी तस्वीर पर राइट-क्लिक करके हर कोड का टेक्स्ट देखिए<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (अंग्रेज़ी में) | वेब पेज, स्क्रीनशॉट या फ़ाइल से QR कोड या बारकोड पढ़िए |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (अंग्रेज़ी में)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | वेब पेज, स्क्रीनशॉट या फ़ाइल से QR कोड या बारकोड पढ़िए |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | अपने वॉल्ट की किसी तस्वीर के कोड का टेक्स्ट नोट में डालिए |
 | [WordPress](https://hi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | ब्लॉक या शॉर्टकोड से अपनी साइट के किसी पेज पर स्कैनर लगाइए |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | साइट के पेजों में स्कैनर मॉड्यूल जोड़िए |

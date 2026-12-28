@@ -108,7 +108,7 @@ Sekiz [örnek görsel](../assets/scenes/README.md) ve kodlarının tam metinleri
 
 ## Kurulum
 
-Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.15.0’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
+Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.16.0’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
 
 ### Komut satırı
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobil uygulamalar ve diğer diller
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Ne için | Kurulum |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# ve .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Kendi programlama dilinizden başlamak isterseniz Türkçe [QR kod okuyucu SDK](
 | Nerede | Ne yaparsınız |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), benzer editörler için [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Projedeki bir görsele sağ tıklarsınız, her kodun metni görünür<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/tr/firefox/addon/qr-code-barcode-scanner/) | Bir web sayfasındaki, ekran görüntüsündeki veya dosyadaki QR kodu ya da barkodu okursunuz |
+| [Firefox](https://addons.mozilla.org/tr/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Bir web sayfasındaki, ekran görüntüsündeki veya dosyadaki QR kodu ya da barkodu okursunuz |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Kasanızdaki bir görselin kodlarını okuyup metinlerini nota eklersiniz |
 | [WordPress](https://tr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sitenizin bir sayfasına blok veya kısa kodla okuyucu eklersiniz |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Sitenizin sayfalarına okuyucu modülü eklersiniz |

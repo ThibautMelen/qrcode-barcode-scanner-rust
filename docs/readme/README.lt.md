@@ -108,7 +108,7 @@ Aštuoni [pavyzdiniai vaizdai](../assets/scenes/README.md) ir tikslus kiekvieno 
 
 ## Diegimas
 
-Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.15.0. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
+Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.16.0. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
 
 ### Komandų eilutė
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobiliosios programos ir kitos kalbos
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Diegimas |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# ir .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Norite pradėti nuo savo programavimo kalbos? Lietuviški puslapiai apie [QR kod
 | Kur | Ką galite daryti |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), o panašiems redaktoriams [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Dešiniuoju pelės mygtuku spustelėti projekto vaizdą ir pamatyti kiekvieno kodo tekstą<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (anglų kalba) | Nuskaityti QR kodą arba brūkšninį kodą iš tinklalapio, ekrano nuotraukos ar failo |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (anglų kalba)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Nuskaityti QR kodą arba brūkšninį kodą iš tinklalapio, ekrano nuotraukos ar failo |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Įterpti į užrašą kodų tekstą iš jūsų saugykloje esančio vaizdo |
 | [WordPress](https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Įdėti skaitytuvą į savo svetainės puslapį bloku arba trumpuoju kodu |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Pridėti skaitytuvo modulį svetainės puslapiuose |

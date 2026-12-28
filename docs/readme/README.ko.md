@@ -108,7 +108,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## 설치
 
-모든 패키지가 같은 엔진을 쓰고, 결과의 구조도 어디서나 같습니다. 지금 받을 수 있는 버전은 0.15.0입니다. 패키지 저장소와 확장 프로그램 스토어의 페이지는 대부분 영어로 되어 있습니다.
+모든 패키지가 같은 엔진을 쓰고, 결과의 구조도 어디서나 같습니다. 지금 받을 수 있는 버전은 0.16.0입니다. 패키지 저장소와 확장 프로그램 스토어의 페이지는 대부분 영어로 되어 있습니다.
 
 ### 명령줄
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### 모바일 앱과 다른 언어
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 대상 | 설치 방법 |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android(Kotlin)<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS와 macOS(Swift)<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android(Kotlin)<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS와 macOS(Swift)<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C#과 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Go와 PHP 패키지는 `qrscan` 명령어를 실행하므로 명령어부터 설
 | 사용하는 곳 | 할 수 있는 일 |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), 비슷한 편집기는 [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | 프로젝트의 이미지를 마우스 오른쪽 버튼으로 누르면 코드마다 내용이 표시됩니다<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/ko/firefox/addon/qr-code-barcode-scanner/) | 웹 페이지, 스크린샷, 파일에 있는 QR코드나 바코드를 읽습니다 |
+| [Firefox](https://addons.mozilla.org/ko/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | 웹 페이지, 스크린샷, 파일에 있는 QR코드나 바코드를 읽습니다 |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 보관소에 있는 이미지에서 코드 내용을 읽어 노트에 넣습니다 |
 | [WordPress](https://ko.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | 블록이나 단축코드로 사이트 페이지에 스캐너를 넣습니다 |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | 사이트 페이지에 스캐너 모듈을 넣습니다 |

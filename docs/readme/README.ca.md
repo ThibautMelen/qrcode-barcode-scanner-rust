@@ -108,7 +108,7 @@ Les vuit [imatges d'exemple](../assets/scenes/README.md) i el text exacte de cad
 
 ## Instal·lació
 
-Tots els paquets fan servir el mateix motor i l'informe té la mateixa forma a tot arreu. La versió publicada és la 0.15.0. Les pàgines dels paquets i les botigues d'extensions són gairebé totes en anglès.
+Tots els paquets fan servir el mateix motor i l'informe té la mateixa forma a tot arreu. La versió publicada és la 0.16.0. Les pàgines dels paquets i les botigues d'extensions són gairebé totes en anglès.
 
 ### Línia d'ordres
 
@@ -215,7 +215,7 @@ La [imatge pública](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rus
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Aplicacions mòbils i altres llenguatges
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Plataforma | Instal·lació |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, en Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS i macOS, en Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, en Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS i macOS, en Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# i .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ T'estimes més començar pel teu llenguatge de programació? Les pàgines en cat
 | On | Què hi pots fer |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), i [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) per a editors semblants | Fer clic amb el botó dret en una imatge del projecte i veure el text de cada codi<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (en anglès) | Llegir un codi QR o un codi de barres d'una pàgina web, d'una captura de pantalla o d'un fitxer |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (en anglès)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Llegir un codi QR o un codi de barres d'una pàgina web, d'una captura de pantalla o d'un fitxer |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Inserir a la nota el text dels codis d'una imatge de la teva arca |
 | [WordPress](https://ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Posar un escàner en una pàgina del teu lloc web, amb un bloc o un codi de substitució |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Afegir un mòdul d'escàner a les pàgines del lloc web |

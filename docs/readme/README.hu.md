@@ -108,7 +108,7 @@ A nyolc [mintakép](../assets/scenes/README.md) és a kódjaik pontos szövege a
 
 ## Telepítés
 
-Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.15.0. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
+Minden csomag ugyanazt a motort használja, és a jelentés mindenhol ugyanúgy épül fel. A letölthető verzió a 0.16.0. A csomagok oldalai és a bővítményáruházak többnyire angol nyelvűek.
 
 ### Parancssor
 
@@ -215,7 +215,7 @@ A [nyilvános lemezkép](https://github.com/qrcode-ai-com/qrcode-barcode-scanner
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobilalkalmazások és más nyelvek
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Telepítés |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, Kotlin nyelven<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS és macOS, Swift nyelven<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# és .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Ha inkább a programozási nyelvéből indulna ki, a [QR-kód-olvasó SDK](https
 | Hol | Mit tehet ott |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), hasonló szerkesztőkhöz pedig az [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kattintson a jobb gombbal a projekt egyik képére, és megjelenik minden kód szövege<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
+| [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A széfben lévő képek kódjainak szövegét közvetlenül a jegyzetbe illesztheti |
 | [WordPress](https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Olvasó egy weboldalon, blokkal vagy rövidkóddal |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Olvasómodul a webhely oldalain |

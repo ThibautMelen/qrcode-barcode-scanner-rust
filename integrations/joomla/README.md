@@ -15,7 +15,7 @@ Add a QR code and barcode scanner to a Joomla page. A visitor chooses an image o
 
 You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 
-1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.10/pkg_qrcodebarcodescanner-0.1.10.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
+1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.11/pkg_qrcodebarcodescanner-0.1.11.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
 2. In the Joomla administrator, open **System › Install › Extensions** and drop the zip under **Upload Package File**.
 3. Open **Content › Site Modules** and open **QR Code & Barcode Scanner**. Choose a **Position** (for the Cassiopeia template, `main-top` is above the article), set **Status** to **Published**, choose the pages under **Menu Assignment**, then **Save & Close**.
 
@@ -26,6 +26,8 @@ To update later, open **System › Update › Extensions**. Your module settings
 </p>
 
 ## Try it with a known result
+
+Before you install it, you can [try the module on its demo page](https://qrcode-ai-com.github.io/joomla-demo/).
 
 Save [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) on your device, open the page and choose it. It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode. The module shows one card for each:
 
@@ -136,6 +138,7 @@ Open **System › Manage › Extensions**, search for **QR Code & Barcode Scanne
 
 ## What changed
 
+- **0.1.11**: the scanner engine is 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars, and so does a QR code with a covered corner. More small and blurred QR codes are found.
 - **0.1.10**: the keyboard enters the full report in every browser, Safari included, and a screen reader says its title. Your settings are kept. The scanner engine is 0.15.0: a picture with several QR codes gives more of them, and fewer barcodes that are not there are shown.
 - **0.1.9**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)). The words of the module are corrected in eighteen languages. Your settings are kept.
 - **0.1.8**: the module, its settings and its description follow the language of the site, in 33 languages and their regional varieties. The credit line, still off by default, opens the QR Code AI website in that language. Your settings are kept, and the engine is still 0.14.0.
@@ -160,13 +163,13 @@ node node_modules/playwright/cli.js install chromium
 npm run test:page
 ```
 
-`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.10.zip` and its update file, which holds its SHA-256. Every site reads [updates.xml](updates.xml), so that file keeps the published version: until the next one is published, its update file is `updates-next.xml`. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, in English, French and Japanese, then uninstalls it.
+`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.11.zip` and its update file, which holds its SHA-256. Every site reads [updates.xml](updates.xml), so that file keeps the published version: until the next one is published, its update file is `updates-next.xml`. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, in English, French and Japanese, then uninstalls it.
 
 To add a language, see [scripts/languages.mjs](scripts/languages.mjs). A test fails when a text has no translation, loses a placeholder or stays in English.
 
 ## Licensing
 
-The module's own source in this folder is under the MIT License, in [LICENSE](LICENSE). In the package, the same files are distributed under the GNU General Public License version 3 or later, as the Joomla Extensions Directory asks of an extension, and stay available under the MIT License, in `LICENSE-MIT.txt`. The package also carries the engine files of `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0, unchanged, under `MIT AND Apache-2.0 AND ISC`, with their `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. `LICENSE-ENGINE.txt` lists each part.
+The module's own source in this folder is under the MIT License, in [LICENSE](LICENSE). In the package, the same files are distributed under the GNU General Public License version 3 or later, as the Joomla Extensions Directory asks of an extension, and stay available under the MIT License, in `LICENSE-MIT.txt`. The package also carries the engine files of `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.16.0, unchanged, under `MIT AND Apache-2.0 AND ISC`, with their `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. `LICENSE-ENGINE.txt` lists each part.
 
 Joomla is a trademark of Open Source Matters, Inc. This module is not affiliated with or endorsed by the Joomla! Project or Open Source Matters.
 

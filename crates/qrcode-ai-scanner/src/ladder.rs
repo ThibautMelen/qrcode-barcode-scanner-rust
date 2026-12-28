@@ -38,6 +38,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use web_time::Instant;
 
+#[cfg(feature = "engine-rxing")]
+use crate::beside::Finder;
 use crate::engine::content::{self, ContentKey, EciEvidence, Fnc1, Reading, Segments};
 use crate::engine::locate::{LocateHint, Located};
 use crate::engine::occurrence::{self, Footprint, Kind, Observation};
@@ -119,14 +121,21 @@ pub struct ScanConfig {
     pub enhance: bool,
     /// S4 — curated deep grid (size × contrast × binarization). A scan that
     /// plans it also looks, once everything else is done, for a QR Code with a
-    /// corner pattern out of sight (spec/07 property 10).
+    /// corner pattern out of sight (spec/07 property 10), when it has read
+    /// nothing, for one too small or too blurred to be cut in black and white
+    /// (spec/07 property 11), and, when it plans the direct stage too, for
+    /// codes that an image larger than `max_engine_side` shows too small there
+    /// (spec/07 property 12).
     pub deep: bool,
     /// Longest side of the S1 pyramid attempt.
     pub pyramid_side: u32,
-    /// Hard cap on the longest side of ANY image handed to the engines —
+    /// Hard cap on the longest side of the images handed to the engines —
     /// the wall-clock of one reading is otherwise unbounded (a single rxing
-    /// `TryHarder` reading of 64MP is not interruptible). Detections are
-    /// rescaled to original coordinates.
+    /// `TryHarder` reading of 64MP is not interruptible). They see no larger
+    /// one, but for parts of the image that hold 1,048,576 pixels between
+    /// them at most, read at twice this scale at most (spec/07 property 12, a
+    /// scan that plans `deep`). Detections are rescaled to original
+    /// coordinates.
     pub max_engine_side: u32,
     /// Stress-scoring depth applied after a successful decode.
     pub score_depth: ScoreDepth,
@@ -212,9 +221,9 @@ pub struct ScanConfig {
 pub enum ScoreCheck {
     /// Unused-error-correction margin (`score.uec`) — skipping it also
     /// withholds the ISO `unused_error_correction` parameter and silences
-    /// the two hints it drives (the thin-margin priority path of
-    /// `raise_error_correction`, and `low_correction_margin`). The margin is
-    /// still measured: it caps the composite either way.
+    /// the hints it drives (`raise_error_correction`, `low_correction_margin`
+    /// and the margin path of `reduce_art_texture`). The margin is still
+    /// measured: it caps the composite either way.
     Uec,
     /// ISO 15415-informed parameters (`score.iso15415`). Independent of
     /// [`ScoreCheck::Uec`]: skipping UEC alone nulls only the
@@ -571,6 +580,19 @@ const SMALL_SIDE: u32 = 224;
 /// default `pyramid_side` holds.
 const SMALL_PIXELS: u64 = 512 * 512;
 
+/// The pixels that the look at the picture itself reads
+/// ([`LadderOutcome::look_finer`]), all its places together: a quarter of a
+/// working plane of the profiles. A place that would take more than what is
+/// left of them is left out.
+#[cfg(feature = "engine-rxing")]
+const FINER_PIXELS: u64 = 1_024 * 1_024;
+
+/// How much larger than the working plane the picture is read there at most. A
+/// module that the plane shows at all has a pixel or more in it, and reads at
+/// twice that: a larger picture would only take longer.
+#[cfg(feature = "engine-rxing")]
+const FINER: u32 = 2;
+
 /// One S4 deep-recovery transform recipe. The SAME enumeration drives the
 /// ladder and the score probe ([`crate::score`]'s `CellProbe`) — a symbol
 /// that only decodes via rung N must measure its stress margin in that
@@ -816,7 +838,39 @@ pub(crate) struct LadderOutcome {
     /// The images of the last look, two at most ([`LadderOutcome::look_past`]);
     /// `None` when the scan plans none.
     last: Option<Vec<Kept>>,
+    /// The longest side of the image that a scan without a read looks closer
+    /// at ([`LadderOutcome::look_closer`]); `None` when it plans no such look.
+    closer: Option<u32>,
+    /// What the look at the picture itself starts from
+    /// ([`LadderOutcome::look_finer`]); `None` when the scan plans none.
+    finer: Option<Finer>,
     pub trace: PipelineTrace,
+}
+
+/// What the look at a picture larger than its working plane starts from
+/// ([`LadderOutcome::look_finer`]).
+#[derive(Debug)]
+#[cfg_attr(
+    not(feature = "engine-rxing"),
+    allow(dead_code, reason = "planned with every reader only")
+)]
+struct Finer {
+    /// The working plane of the walk.
+    plane: LumaImage,
+    /// The finder patterns the walk left on it in no code: the middle of each
+    /// and the pixels of its modules.
+    patterns: Vec<(Point, f32)>,
+    /// What is read where a finder pattern shows, and where bars do.
+    qr_family: Option<engine::FormatFilter>,
+    others: Option<engine::FormatFilter>,
+}
+
+/// The part of the original image that the attempts of a look read.
+#[derive(Debug, Clone, Copy)]
+struct Window {
+    /// Its first pixel.
+    at: (u32, u32),
+    size: (u32, u32),
 }
 
 /// The reads of a walk as its report publishes them.
@@ -943,6 +997,7 @@ impl LadderOutcome {
             self.kept = fallback.kept.map(after);
             let last = fallback.last;
             self.last = last.map(|images| images.into_iter().map(after).collect());
+            self.finer = fallback.finer;
         }
         found
     }
@@ -965,19 +1020,23 @@ impl LadderOutcome {
         let Some(kept) = self.kept.take() else {
             return Ok(false);
         };
-        let is_new = self.look(&kept, Look::Again, luma, cancel, deadline)?;
+        let is_new = self.look(kept.stage, luma, cancel, deadline, |run| {
+            run.look(&kept, Look::Again)
+        })?;
         if let Some(last) = &mut self.last {
             last.push(kept);
         }
         Ok(is_new)
     }
 
-    /// The last look of a scan (07-pipeline property 10), for a code that
-    /// shows two of its finder patterns: at the image of the walk that was the
+    /// The look of a scan for a code that shows two of its finder patterns
+    /// (07-pipeline property 10): at the image of the walk that was the
     /// first to show some in no code read, then at the one of the second look,
-    /// each when two of its patterns are still in none. Nothing comes after
-    /// it. It does not start past the deadline and stops there. Returns what
-    /// [`LadderOutcome::look_again`] does.
+    /// each when two of its patterns are still in none. No other reader comes
+    /// after it but the one of a scan without a read
+    /// ([`LadderOutcome::look_closer`]) and the one at the picture itself
+    /// ([`LadderOutcome::look_finer`]). It does not start past the deadline
+    /// and stops there. Returns what [`LadderOutcome::look_again`] does.
     pub(crate) fn look_past(
         &mut self,
         luma: &LumaImage,
@@ -986,20 +1045,74 @@ impl LadderOutcome {
     ) -> Result<bool> {
         let mut is_new = false;
         for kept in self.last.take().into_iter().flatten() {
-            is_new |= self.look(&kept, Look::Past, luma, cancel, deadline)?;
+            is_new |= self.look(kept.stage, luma, cancel, deadline, |run| {
+                run.look(&kept, Look::Past)
+            })?;
+            #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+            if let Some(finer) = &mut self.finer {
+                let size = |img: &LumaImage| (img.width(), img.height());
+                if size(&finer.plane) == size(&kept.image) {
+                    finer.patterns.extend(kept.unread.measured());
+                }
+            }
         }
         Ok(is_new)
     }
 
-    /// One look at `kept`, and what it reads published after what was read
-    /// before. Returns whether the first detection is another one now.
-    fn look(
+    /// The last look of a scan that has read nothing (07-pipeline property 11),
+    /// for the codes too small or too blurred to be cut in black and white: at
+    /// the working plane, whose light it reads. Its time and its reads count
+    /// with the direct stage, the one that looks at the same image. It does not
+    /// start past the deadline and stops there. Returns whether there is a
+    /// first detection now.
+    pub(crate) fn look_closer(
         &mut self,
-        kept: &Kept,
-        what: Look,
         luma: &LumaImage,
         cancel: &CancelToken,
         deadline: Option<Instant>,
+    ) -> Result<bool> {
+        let Some(side) = self.closer.take().filter(|_| self.merged.is_empty()) else {
+            return Ok(false);
+        };
+        let mut stages = self.trace.stages.iter();
+        let stage = stages.position(|stage| stage.stage == "direct");
+        self.look(stage.unwrap_or(0), luma, cancel, deadline, |run| {
+            run.look_closer(luma, side)
+        })
+    }
+
+    /// The look of a scan at the picture itself (07-pipeline property 12),
+    /// where the working plane of a larger one shows a code too fine for it
+    /// ([`crate::fine`]): once everything else the scan planned is done. Its
+    /// time and its reads count with the direct stage, whose image shows these
+    /// places. It does not start past the deadline and stops there. Returns
+    /// what [`LadderOutcome::look_again`] does.
+    pub(crate) fn look_finer(
+        &mut self,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+    ) -> Result<bool> {
+        let Some(finer) = self.finer.take() else {
+            return Ok(false);
+        };
+        let mut stages = self.trace.stages.iter();
+        let stage = stages.position(|stage| stage.stage == "direct");
+        self.look(stage.unwrap_or(0), luma, cancel, deadline, |run| {
+            run.look_finer(luma, &finer)
+        })
+    }
+
+    /// One look (`what`) at an image of the stage in this place of the trace,
+    /// and what it reads published after what was read before. Returns whether
+    /// the first detection is another one now.
+    fn look(
+        &mut self,
+        stage: usize,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+        what: impl FnOnce(&mut Run<'_>) -> Result<u32>,
     ) -> Result<bool> {
         let started = Instant::now();
         let mut run = Run {
@@ -1012,7 +1125,7 @@ impl LadderOutcome {
                 Seed::default(),
             )
         };
-        let found = run.look(kept, what)?;
+        let found = what(&mut run)?;
         self.attempts = run.attempts;
         let trace = &mut self.trace;
         trace.engine_panics = trace.engine_panics.saturating_add(run.panics);
@@ -1021,7 +1134,7 @@ impl LadderOutcome {
         }
         let ms = started.elapsed().as_secs_f64() * 1_000.0;
         trace.total_ms += ms;
-        if let Some(stage) = trace.stages.get_mut(kept.stage) {
+        if let Some(stage) = trace.stages.get_mut(stage) {
             stage.ms += ms;
             stage.detections_found = stage.detections_found.saturating_add(found);
         }
@@ -1092,6 +1205,11 @@ struct Run<'a> {
     /// The first one kept before it, if any, in a scan that takes a last look
     /// ([`StageFormats::looks_past`]).
     last: Option<Vec<Kept>>,
+    /// The longest side of the image that a scan without a read looks closer
+    /// at, in a scan that plans it ([`StageFormats::looks_closer`]).
+    closer: Option<u32>,
+    /// The part of the original image its attempts read; `None`: all of it.
+    window: Option<Window>,
     /// The walk's working plane, once [`run_seeded`] built it: the image
     /// several attempts hand the engines unchanged ([`Run::engine_pass`]).
     plane: Option<&'a LumaImage>,
@@ -1111,6 +1229,9 @@ thread_local! {
     /// Engine passes the walks of this thread ran ([`Run::engine_pass`]) —
     /// the witness that an attempt reused one.
     static ENGINE_PASSES: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+    /// Test-only: the engine pass, counted as [`ENGINE_PASSES`] does, that
+    /// cancels its scan as it starts.
+    static CANCELLED_IN: std::cell::Cell<Option<u32>> = const { std::cell::Cell::new(None) };
     /// Test-only: while set, every attempt runs the engines — the walk a
     /// reusing walk is held to.
     static EVERY_PASS_RUNS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -1188,8 +1309,10 @@ impl<'a> Run<'a> {
             cut: false,
             deep: false,
             looks_twice: false,
+            closer: None,
             kept: None,
             last: None,
+            window: None,
             plane: None,
             plane_passes: Vec::new(),
         }
@@ -1227,6 +1350,52 @@ impl Run<'_> {
         attempt
     }
 
+    /// Four corners of an attempt image of the size `dims`, in the original one.
+    fn placed(&self, corners: [Point; 4], dims: (u32, u32)) -> [Point; 4] {
+        let Some(window) = self.window else {
+            return rescaled(corners, dims, self.orig);
+        };
+        let (x, y) = window.start();
+        rescaled(corners, dims, window.size).map(|p| Point {
+            x: p.x + x,
+            y: p.y + y,
+        })
+    }
+
+    /// Four corners of the original image, in an attempt image of the size
+    /// `dims`.
+    fn seen(&self, corners: [Point; 4], dims: (u32, u32)) -> [Point; 4] {
+        let Some(window) = self.window else {
+            return rescaled(corners, self.orig, dims);
+        };
+        let (x, y) = window.start();
+        let inside = corners.map(|p| Point {
+            x: p.x - x,
+            y: p.y - y,
+        });
+        rescaled(inside, window.size, dims)
+    }
+
+    /// The part of the original image that the attempts read.
+    fn part(&self) -> (u32, u32) {
+        self.window.map_or(self.orig, |window| window.size)
+    }
+
+    /// The longest side the whole image has at the scale of an attempt image
+    /// of the size `dims`.
+    fn side(&self, dims: (u32, u32)) -> u32 {
+        let longest = |(w, h): (u32, u32)| w.max(h);
+        let own = longest(dims);
+        match self.window {
+            None => own,
+            Some(window) => {
+                let whole = u64::from(own) * u64::from(longest(self.orig));
+                let side = whole / u64::from(longest(window.size).max(1));
+                u32::try_from(side).unwrap_or(u32::MAX)
+            }
+        }
+    }
+
     /// An engine hit as a read of this walk: original-space place and
     /// geometry, the photometry of its attempt travelling with its
     /// corners, the footprint its reader measured (validated in original
@@ -1238,7 +1407,7 @@ impl Run<'_> {
         dims: (u32, u32),
         inverts: bool,
     ) -> (Read, Option<LocateHint>) {
-        let place = |corners: [Point; 4]| rescaled(corners, dims, self.orig);
+        let place = |corners: [Point; 4]| self.placed(corners, dims);
         let stream = match (hit.version, hit.ec, hit.mask) {
             (Some(version), Some(ec), Some(mask)) => Some((hit.masked_stream, version, ec, mask)),
             _ => None,
@@ -1261,13 +1430,17 @@ impl Run<'_> {
         read.needs_confirmation = hit.needs_confirmation;
         read.linked_composite = hit.linked_composite;
         read.identifier = hit.identifier;
-        let side = dims.0.max(dims.1);
+        let side = self.side(dims);
         read.scales = Some((side, side));
         read.geometry = geometry;
         read.matrix_regions
             .extend(hit.matrix_region.map(|region| region.mapped(place)));
+        let footprint = hit.footprint.rescaled(dims, self.part());
         read.observations.extend(observation(
-            hit.footprint.rescaled(dims, self.orig),
+            match self.window {
+                Some(window) => footprint.moved(window.start()),
+                None => footprint,
+            },
             rank,
             self.orig,
             side,
@@ -1471,8 +1644,8 @@ impl Run<'_> {
                 return;
             }
             if attempt_dims != self.orig {
-                candidate.corners = rescaled(candidate.corners, attempt_dims, self.orig);
-                candidate.pixel = rescaled_pixel(candidate.pixel, attempt_dims, self.orig);
+                candidate.corners = self.placed(candidate.corners, attempt_dims);
+                candidate.pixel = rescaled_pixel(candidate.pixel, attempt_dims, self.part());
             }
             if self.rescue_candidates.iter().any(|c| {
                 (c.version, c.ec, c.mask, c.inverted, c.transposed)
@@ -1527,10 +1700,10 @@ impl Run<'_> {
         // recorded before the re-reads: a read they withhold is not re-read
         for refusal in outcome.refused {
             let refusal = Refusal {
-                place: refusal.place.map(|place| rescaled(place, dims, self.orig)),
+                place: refusal.place.map(|place| self.placed(place, dims)),
                 grid: refusal
                     .grid
-                    .map(|grid| grid.mapped(|outer| rescaled(outer, dims, self.orig))),
+                    .map(|grid| grid.mapped(|outer| self.placed(outer, dims))),
                 ..refusal
             };
             self.store.refuse(refusal, index);
@@ -1611,7 +1784,10 @@ impl Run<'_> {
         let delivered = outcome.detections.len();
         let cancelled = || self.cancel.is_cancelled();
         let side = |img: &LumaImage| img.width().max(img.height());
-        let own_size = self.plane.is_none_or(|plane| side(img) >= side(plane));
+        let own_size = match self.window {
+            Some(window) => side(img) >= window.size.0.max(window.size.1),
+            None => self.plane.is_none_or(|plane| side(img) >= side(plane)),
+        };
         outcome
             .detections
             .retain(|hit| engine::scan_line::keeps(img, hit, own_size, &cancelled, &mut panics));
@@ -1670,7 +1846,7 @@ impl Run<'_> {
             .store
             .qr_regions()
             .into_iter()
-            .map(|region| region.mapped(|corners| rescaled(corners, self.orig, dims)));
+            .map(|region| region.mapped(|corners| self.seen(corners, dims)));
         let read = qr_grid
             .detections
             .iter()
@@ -1727,7 +1903,12 @@ impl Run<'_> {
             return (outcome.clone(), *single_line);
         }
         #[cfg(test)]
-        ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
+        {
+            ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
+            if CANCELLED_IN.get() == Some(ENGINE_PASSES.get()) {
+                self.cancel.cancel();
+            }
+        }
         let mut outcome = self.decode(img, filter);
         let single_line = self.hold_to_second_line(img, &mut outcome);
         if plain {
@@ -1781,6 +1962,100 @@ impl Run<'_> {
         let outcome = self.within(look);
         self.check_cancel()?;
         Ok(self.collect_attempt(&kept.image, outcome, kept.inverts))
+    }
+
+    /// The reads of the look for small and blurred codes at the working plane,
+    /// `luma` with a longest side of `side`, collected as those of an attempt
+    /// past every other: how many. None when the deadline prevents it, and the
+    /// plane is not made then.
+    #[cfg(feature = "engine-qr-grid")]
+    fn look_closer(&mut self, luma: &LumaImage, side: u32) -> Result<u32> {
+        self.check_cancel()?;
+        if !self.admit() {
+            return Ok(0);
+        }
+        #[cfg(test)]
+        DONE.with_borrow_mut(|done| done.push("closer"));
+        let work = transform::downscale_to(luma, side);
+        let outcome = self.within(|ends| engine::look_closer(&work, ends));
+        self.check_cancel()?;
+        Ok(self.collect_attempt(&work, outcome, false))
+    }
+
+    /// The reads of the look at the picture itself, `luma`, where the working
+    /// plane shows a code too fine for it: how many. Each place is read once, as
+    /// an attempt past every other over that part of the picture, for the family
+    /// that what shows there belongs to, with the codes already read painted
+    /// over. The smallest come first, [`FINER_PIXELS`] in all.
+    ///
+    /// Like the look around the QR Codes ([`Run::look_around`]) it adds codes
+    /// and takes none away.
+    #[cfg(feature = "engine-rxing")]
+    fn look_finer(&mut self, luma: &LumaImage, finer: &Finer) -> Result<u32> {
+        self.check_cancel()?;
+        // the question takes a while of its own: none is asked past the deadline
+        if !self.admit() {
+            return Ok(0);
+        }
+        let plane = (finer.plane.width(), finer.plane.height());
+        let (mut read, every) = self.store.places();
+        for place in &mut read {
+            for point in place {
+                *point = rescaled_pixel(*point, self.orig, plane);
+            }
+        }
+        let left: Vec<Finder> = finer
+            .patterns
+            .iter()
+            .map(|&(Point { x, y }, module)| Finder { x, y, module })
+            .collect();
+        // the bars of a code read at a place no reader measured would be taken
+        // for another's
+        let bars = every && finer.others.is_some();
+        let before = self.store.clone();
+        let mut pixels = FINER_PIXELS;
+        let mut stages = Vec::new();
+        for place in crate::fine::places(&finer.plane, &read, &left, bars) {
+            let filter = if place.bars {
+                finer.others
+            } else {
+                finer.qr_family
+            };
+            let window = Window::over(&place, plane, self.orig);
+            let side = window.read_side(plane, self.orig);
+            let Some((filter, rest)) = filter.zip(pixels.checked_sub(window.pixels(side))) else {
+                continue;
+            };
+            pixels = rest;
+            self.window = Some(window);
+            #[cfg(test)]
+            DONE.with_borrow_mut(|done| done.push("finer"));
+            let own = window.of(luma);
+            let known = self.known_places(&own);
+            let part = || transform::downscale_to(&exclude_matrix_regions(&own, &known), side);
+            if self.stage("direct", vec![Attempt::plain(part)], filter, &mut stages)? {
+                break;
+            }
+        }
+        // a scan cancelled while the last part was read says so
+        self.check_cancel()?;
+        if !self.store.publishes_all_of(&before) {
+            self.store = before;
+            return Ok(0);
+        }
+        Ok(stages.iter().map(|stage| stage.detections_found).sum())
+    }
+
+    /// Such a look is planned with every reader only.
+    #[cfg(not(feature = "engine-rxing"))]
+    fn look_finer(&mut self, _: &LumaImage, _: &Finer) -> Result<u32> {
+        self.check_cancel().map(|()| 0)
+    }
+
+    /// Without the scanner's own reader there is no such look.
+    #[cfg(not(feature = "engine-qr-grid"))]
+    fn look_closer(&mut self, _: &LumaImage, _: u32) -> Result<u32> {
+        self.check_cancel().map(|()| 0)
     }
 
     /// Without the scanner's own reader no pass leaves a pattern.
@@ -1853,7 +2128,7 @@ impl Run<'_> {
         self.store
             .qr_regions()
             .iter()
-            .map(|region| rescaled(region.corners, self.orig, size))
+            .map(|region| self.seen(region.corners, size))
             .collect()
     }
 
@@ -2112,6 +2387,73 @@ fn deep_attempts(luma: &LumaImage, longest: u32) -> Vec<Attempt<'_>> {
         }
     }
     attempts
+}
+
+#[cfg(feature = "engine-rxing")]
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss,
+    reason = "places inside an image whose sides Limits::max_dimension bounds"
+)]
+impl Window {
+    /// The part of an image of the size `orig` that the place `at` of its working
+    /// plane, of the size `plane`, covers.
+    fn over(at: &crate::fine::Place, plane: (u32, u32), orig: (u32, u32)) -> Self {
+        let span = |low: f32, high: f32, own: u32, whole: u32| {
+            let times = whole as f32 / own as f32;
+            let from = ((low * times) as u32).min(whole - 1);
+            let to = ((high * times).ceil() as u32).clamp(from + 1, whole);
+            (from, to - from)
+        };
+        let (x, width) = span(at.low.x, at.high.x, plane.0, orig.0);
+        let (y, height) = span(at.low.y, at.high.y, plane.1, orig.1);
+        Self {
+            at: (x, y),
+            size: (width, height),
+        }
+    }
+
+    /// The longest side at which this part of an image of the size `orig` is
+    /// read: its own, or what it has in the image [`FINER`] times the working
+    /// plane, of the size `plane`.
+    fn read_side(self, plane: (u32, u32), orig: (u32, u32)) -> u32 {
+        let own = self.size.0.max(self.size.1);
+        let most = u64::from(plane.0.max(plane.1)) * u64::from(FINER);
+        let side = u64::from(own) * most / u64::from(orig.0.max(orig.1));
+        own.min(side.max(1) as u32)
+    }
+
+    /// The pixels of this part read at the longest side `side`.
+    fn pixels(self, side: u32) -> u64 {
+        let own = u64::from(self.size.0.max(self.size.1));
+        let at = |length: u32| u64::from(length) * u64::from(side) / own;
+        at(self.size.0) * at(self.size.1)
+    }
+
+    /// This part of `img`.
+    fn of(self, img: &LumaImage) -> LumaImage {
+        let (stride, width) = (img.width() as usize, self.size.0 as usize);
+        let rows = img.data().chunks_exact(stride);
+        let data = rows
+            .skip(self.at.1 as usize)
+            .take(self.size.1 as usize)
+            .flat_map(|row| &row[self.at.0 as usize..][..width])
+            .copied()
+            .collect();
+        LumaImage::new(data, self.size.0, self.size.1)
+    }
+}
+
+impl Window {
+    /// Where it starts.
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "dimensions bounded by Limits::max_dimension — exact in f32"
+    )]
+    fn start(self) -> (f32, f32) {
+        (self.at.0 as f32, self.at.1 as f32)
+    }
 }
 
 /// Whether two grids (original-space corners) are one symbol: the centre
@@ -2428,6 +2770,48 @@ impl StageFormats {
         config.deep
     }
 
+    /// Has a walk keep what the looks that the scan takes last are at.
+    fn plan_looks(&self, config: &ScanConfig, run: &mut Run<'_>) {
+        run.looks_twice = Self::looks_twice(config);
+        run.last = Self::looks_past(config).then(Vec::new);
+        run.closer = self.looks_closer(config);
+    }
+
+    /// The longest side of the image that the scan looks closer at when it has
+    /// read nothing ([`LadderOutcome::look_closer`]): the one that goes the
+    /// farthest does, unless it is for other symbologies than QR Code.
+    fn looks_closer(&self, config: &ScanConfig) -> Option<u32> {
+        let is_for_them = |set: engine::Formats| set.contains(Symbology::QrCode);
+        let looks = config.deep && self.listed.is_none_or(is_for_them);
+        looks.then_some(config.max_engine_side)
+    }
+
+    /// What the look at the picture itself starts from
+    /// ([`LadderOutcome::look_finer`]): the scan that goes the farthest takes it,
+    /// at a picture larger than its working plane, `plane`.
+    #[cfg(feature = "engine-rxing")]
+    fn looks_finer(
+        &self,
+        config: &ScanConfig,
+        plane: LumaImage,
+        orig: &LumaImage,
+    ) -> Option<Finer> {
+        let looks = config.direct && config.deep && plane.data().len() < orig.data().len();
+        looks.then(|| Finer {
+            plane,
+            patterns: Vec::new(),
+            qr_family: self.qr_family,
+            others: self.non_qr,
+        })
+    }
+
+    /// Such a look is planned with every reader only.
+    #[cfg(not(feature = "engine-rxing"))]
+    #[expect(clippy::unused_self, reason = "called as with every reader")]
+    fn looks_finer(&self, _: &ScanConfig, _: LumaImage, _: &LumaImage) -> Option<Finer> {
+        None
+    }
+
     /// What the small copy ([`Run::small_copy`]) is read for, on a working
     /// plane whose longest side is `longest`. It belongs to the pyramid: one
     /// switch for both, and none where the pyramid's own copy, or the plane,
@@ -2461,8 +2845,8 @@ pub(crate) fn run_seeded(
     seed: Seed,
 ) -> Result<LadderOutcome> {
     let started = Instant::now();
-    // Engines never see anything bigger than max_engine_side: one reading of
-    // a huge image is an unbounded, uninterruptible burn.
+    // The walk reads nothing bigger than max_engine_side: one reading of a
+    // huge image is an unbounded, uninterruptible burn.
     let work = transform::downscale_to(&planes.luma, config.max_engine_side);
     let mut run = Run::new(
         cancel,
@@ -2473,10 +2857,9 @@ pub(crate) fn run_seeded(
     let mut stages = Vec::new();
     let luma = &work;
     run.plane = Some(luma);
-    run.looks_twice = StageFormats::looks_twice(config);
-    run.last = StageFormats::looks_past(config).then(Vec::new);
     let longest = luma.width().max(luma.height());
     let reads = StageFormats::of(config);
+    reads.plan_looks(config, &mut run);
 
     // Each gate admits a stage the walk reaches and plans (`Run::admit`):
     // one the deadline already prevents is a cut, not a skip.
@@ -2598,6 +2981,7 @@ pub(crate) fn run_seeded(
     let small = reads.small_copy(config, longest).map(|qr| (luma, qr));
     let mut outcome = run.finish(stages, started, &planes.luma, small)?;
     outcome.trace.formats = reads.listed();
+    outcome.finer = reads.looks_finer(config, work, &planes.luma);
     Ok(outcome)
 }
 
@@ -2650,6 +3034,8 @@ impl Run<'_> {
             attempts: self.attempts,
             kept: self.kept,
             last: self.last,
+            closer: self.closer,
+            finer: None,
         })
     }
 
@@ -4141,6 +4527,8 @@ mod ladder_mutant_kills {
             attempts: 0,
             kept: None,
             last: None,
+            closer: None,
+            finer: None,
             trace: PipelineTrace {
                 stages: Vec::new(),
                 engine_panics: 1,
@@ -7335,13 +7723,14 @@ mod qr_codes_alone {
 mod second_look {
     //! The second look at an image is the last thing a scan does
     //! (07-pipeline property 6), but for the look for a code with a pattern
-    //! out of sight (property 10): what comes before each, which images they
-    //! are at, and what they change.
+    //! out of sight (property 10) and the one for a small or blurred code
+    //! (property 11): what comes before each, which images they are at, and
+    //! what they change.
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
     use crate::rescue::test_symbols::{code_of, inked};
-    use crate::transform::normalize;
+    use crate::transform::{gaussian_blur, normalize};
     use crate::{ImageInput, Limits, ScanReport, Scanner};
 
     fn unbounded() -> ScanConfig {
@@ -7778,6 +8167,174 @@ mod second_look {
         assert_eq!(stages(&first), [walk]);
     }
 
+    /// A code out of focus: no pass of the walk reads it.
+    fn out_of_focus() -> LumaImage {
+        gaussian_blur(&inked(&[(&code_of(b"out of focus", 2), false)], 0), 3.2)
+    }
+
+    /// The look for a small or blurred code comes after everything else, in the
+    /// scan that plans the deep stage and in no other.
+    #[test]
+    fn a_blurred_code_is_looked_for_when_nothing_else_reads() {
+        let blurred = out_of_focus();
+        for (enhance, deep) in [(true, true), (false, true), (true, false), (false, false)] {
+            let config = ScanConfig {
+                enhance,
+                deep,
+                ..unbounded()
+            };
+            let (report, done) = scanned(input(&blurred), config);
+            let what = format!("enhance {enhance}, deep {deep}: {done:?}");
+            if deep {
+                assert_eq!(texts(&report), ["out of focus"], "{what}");
+                assert!(done.ends_with(&["closer", "judge"]), "{what}");
+                assert!(report.score.is_some(), "it is judged");
+                let looks = done.iter().filter(|it| **it == "closer");
+                assert_eq!(looks.count(), 1, "{what}");
+            } else {
+                assert!(texts(&report).is_empty(), "{what}");
+                assert!(!done.contains(&"closer"), "{what}");
+            }
+            // its reads count with the stage that looks at the same image
+            for stage in &report.trace.stages {
+                let reads = u32::from(deep && stage.stage == "direct");
+                assert_eq!(stage.detections_found, reads, "{what}, {}", stage.stage);
+            }
+            assert_eq!(report.trace.budget_exhausted, Some(false));
+        }
+    }
+
+    /// Beside a code that something else reads it is not looked for: neither
+    /// after one that the walk reads, nor after one that the look before does.
+    #[test]
+    fn a_blurred_code_beside_one_read_is_not_looked_for() {
+        let blurred = out_of_focus();
+        for (other, text) in [
+            (
+                inked(&[(&code_of(b"in the shade", 2), false)], 0),
+                "in the shade",
+            ),
+            (inked(&[(&covered(5), false)], 0), "under a sticker"),
+        ] {
+            let (one, two) = (other.width() as usize, blurred.width() as usize);
+            let high = other.height().max(blurred.height());
+            let row = |luma: &LumaImage, y: u32| -> Vec<u8> {
+                let width = luma.width() as usize;
+                let row = luma.data().chunks(width).nth(y as usize);
+                row.map_or_else(|| vec![90; width], <[u8]>::to_vec)
+            };
+            let page = (0..high).flat_map(|y| [row(&other, y), row(&blurred, y)].concat());
+            let width = u32::try_from(one + two).unwrap();
+            let page = LumaImage::new(page.collect(), width, high);
+            let (report, done) = scanned(input(&page), unbounded());
+            assert_eq!(texts(&report), [text]);
+            assert!(!done.contains(&"closer"), "{done:?}");
+        }
+    }
+
+    /// It is one for QR Codes, in a scan that may read them.
+    #[test]
+    fn a_scan_for_barcodes_alone_takes_no_closer_look() {
+        let blurred = out_of_focus();
+        for (formats, reads) in [
+            (vec![], true),
+            (vec![Symbology::Ean13, Symbology::QrCode], true),
+            (vec![Symbology::Ean13], false),
+            (vec![Symbology::MicroQrCode], false),
+        ] {
+            let config = ScanConfig {
+                formats: formats.clone(),
+                ..unbounded()
+            };
+            let (report, done) = scanned(input(&blurred), config);
+            assert_eq!(texts(&report).len(), usize::from(reads), "{formats:?}");
+            assert_eq!(done.contains(&"closer"), reads, "{formats:?}");
+        }
+    }
+
+    /// Past the deadline it does not start, and the report says that a planned
+    /// part of the scan is missing; a cancelled scan gives no report.
+    #[test]
+    fn no_closer_look_starts_past_the_deadline() {
+        let blurred = out_of_focus();
+        let cancel = CancelToken::new();
+        for is_late in [true, false] {
+            let mut outcome = walked(&blurred);
+            assert_eq!(outcome.closer, Some(ScanConfig::full().max_engine_side));
+            DONE.with_borrow_mut(Vec::clear);
+            transform::SCALED.set(0);
+            let deadline = is_late.then(Instant::now);
+            let is_new = outcome.look_closer(&blurred, &cancel, deadline).unwrap();
+            assert_eq!(is_new, !is_late);
+            // nor is the image that it would be at made
+            assert_eq!(transform::SCALED.get(), u32::from(!is_late));
+            assert_eq!(outcome.merged.len(), usize::from(!is_late));
+            assert_eq!(outcome.trace.budget_exhausted, Some(is_late));
+            assert_eq!(DONE.take().len(), usize::from(!is_late));
+            assert!(!outcome.look_closer(&blurred, &cancel, None).unwrap());
+            assert!(DONE.take().is_empty(), "one look at most");
+        }
+        cancel.cancel();
+        let mut outcome = walked(&blurred);
+        transform::SCALED.set(0);
+        let cancelled = outcome.look_closer(&blurred, &cancel, None);
+        assert_eq!(cancelled.unwrap_err().code(), "QRS-005");
+        assert_eq!(transform::SCALED.get(), 0);
+    }
+
+    /// Its time is of the scan and of the stage that looks at the same image,
+    /// the second one here, and of no other.
+    #[test]
+    fn the_time_of_a_closer_look_counts_with_the_direct_stage() {
+        let blurred = out_of_focus();
+        let config = ScanConfig {
+            pyramid_side: 48,
+            ..unbounded()
+        };
+        let cancel = CancelToken::new();
+        let planes = normalize(&input(&blurred), &Limits::default()).unwrap();
+        let mut outcome = run(&planes, &config, &cancel, None).unwrap();
+        let times = |outcome: &LadderOutcome| -> (f64, Vec<(String, f64)>) {
+            let stages = outcome.trace.stages.iter();
+            let stages = stages.map(|one| (one.stage.clone(), one.ms));
+            (outcome.trace.total_ms, stages.collect())
+        };
+        let (total, stages) = times(&outcome);
+        let started = Instant::now();
+        assert!(outcome.look_closer(&blurred, &cancel, None).unwrap());
+        let spent = started.elapsed().as_secs_f64() * 1_000.0;
+        let (total_after, stages_after) = times(&outcome);
+        let took = total_after - total;
+        assert!(took > 0.0 && took <= spent, "{took} ms of {spent}");
+        assert_eq!(stages[0].0, "pyramid");
+        assert_eq!(stages[1].0, "direct");
+        assert_eq!(stages.len(), stages_after.len());
+        for ((stage, before), (_, after)) in stages.iter().zip(stages_after) {
+            let of_the_look = if stage == "direct" { took } else { 0.0 };
+            assert!((after - before - of_the_look).abs() < 1e-6, "{stage}");
+        }
+    }
+
+    /// It is at the image that the readers of the walk see, no larger one, and
+    /// its places are those of the original.
+    #[test]
+    fn a_closer_look_is_at_the_working_plane() {
+        let blurred = out_of_focus();
+        let side = blurred.width().max(blurred.height()) * 2 / 3;
+        let config = ScanConfig {
+            max_engine_side: side,
+            ..unbounded()
+        };
+        let (report, _) = scanned(input(&blurred), config);
+        let half = report.detections[0].corners.unwrap();
+        let (report, _) = scanned(input(&blurred), unbounded());
+        let whole = report.detections[0].corners.unwrap();
+        for (one, other) in half.iter().zip(whole) {
+            let off = (one.x - other.x).hypot(one.y - other.y);
+            assert!(off > 0.0 && off < 8.0, "{half:?}, {whole:?}");
+        }
+    }
+
     /// The image kept has the most pixels, then the most patterns that no code
     /// read holds, then comes first.
     #[test]
@@ -7828,5 +8385,577 @@ mod second_look {
             let last = run.last.iter().flatten().map(|kept| kept.stage);
             assert!(last.eq(first), "{stage}");
         }
+    }
+}
+
+#[cfg(test)]
+#[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
+mod finer_look {
+    //! The look at a picture larger than its working plane (07-pipeline
+    //! property 12): what it reads and where, what comes before it, and what
+    //! bounds it.
+    #![allow(clippy::unwrap_used, clippy::cast_precision_loss)]
+
+    use super::*;
+    use crate::rescue::test_symbols::code_of;
+    use crate::transform::normalize;
+    use crate::{ImageInput, Limits, ScanReport, Scanner};
+
+    /// The pixels of a module too fine for the plane, and where such codes are.
+    const FINE: u32 = 3;
+    const CODE: (u32, u32) = (700, 520);
+    const BARS: (u32, u32) = (503, 303);
+
+    /// The bars and spaces of the EAN-13 4006381333931.
+    const EAN13: &str = "10100011010100111010111101111010001001011001101010100001010000101000010111010010000101100110101";
+
+    /// A light picture.
+    struct Page {
+        data: Vec<u8>,
+        size: (u32, u32),
+    }
+
+    impl Page {
+        fn of(size: (u32, u32)) -> Self {
+            let data = vec![235; size.0 as usize * size.1 as usize];
+            Self { data, size }
+        }
+
+        /// The dark pixels that `drawn` names in the box of the size `of` at
+        /// `at`.
+        fn with(
+            mut self,
+            at: (u32, u32),
+            of: (u32, u32),
+            drawn: impl Fn(u32, u32) -> bool,
+        ) -> Self {
+            for y in 0..of.1 {
+                for x in (0..of.0).filter(|&x| drawn(x, y)) {
+                    self.data[((at.1 + y) * self.size.0 + at.0 + x) as usize] = 40;
+                }
+            }
+            self
+        }
+
+        /// A QR Code of 25 modules a side, `module` pixels each.
+        fn code(self, text: &str, module: u32, at: (u32, u32)) -> Self {
+            let code = code_of(text.as_bytes(), 2);
+            self.with(at, (25 * module, 25 * module), |x, y| {
+                code[(y / module * 25 + x / module) as usize] == qrcode::Color::Dark
+            })
+        }
+
+        /// The bars of [`EAN13`], 100 pixels high.
+        fn bars(self, module: u32, at: (u32, u32), upright: bool) -> Self {
+            let dark = |x: u32| EAN13.as_bytes()[(x / module) as usize] == b'1';
+            let long = 95 * module;
+            if upright {
+                self.with(at, (long, 100), |x, _| dark(x))
+            } else {
+                self.with(at, (100, long), |_, y| dark(y))
+            }
+        }
+
+        /// A finder pattern alone.
+        fn finder(self, module: u32, at: (u32, u32)) -> Self {
+            self.with(at, (7 * module, 7 * module), |x, y| {
+                let far = (x / module).abs_diff(3).max((y / module).abs_diff(3));
+                far < 2 || far == 3
+            })
+        }
+
+        fn luma(&self) -> LumaImage {
+            LumaImage::new(self.data.clone(), self.size.0, self.size.1)
+        }
+
+        fn input(&self) -> ImageInput<'_> {
+            ImageInput::luma8(&self.data, self.size.0, self.size.1)
+        }
+
+        /// The walk alone, as [`config`] has it.
+        fn walked(&self) -> LadderOutcome {
+            let planes = normalize(&self.input(), &Limits::default()).unwrap();
+            run(&planes, &config(), &CancelToken::new(), None).unwrap()
+        }
+
+        /// The report of a scan and what it did, in order.
+        fn scanned(&self, config: ScanConfig) -> (ScanReport, Vec<&'static str>) {
+            DONE.with_borrow_mut(Vec::clear);
+            let scanner = Scanner::builder().profile(ScanProfile::Custom(config));
+            let report = scanner.build().scan(self.input()).unwrap();
+            (report, DONE.take())
+        }
+    }
+
+    /// `full` over a working plane of 700 pixels a side, without a time limit.
+    fn config() -> ScanConfig {
+        ScanConfig {
+            budget_ms: None,
+            max_engine_side: 700,
+            ..ScanConfig::full()
+        }
+    }
+
+    fn texts(report: &ScanReport) -> Vec<&str> {
+        let read = report.detections.iter();
+        read.map(|read| read.content.text.as_str()).collect()
+    }
+
+    /// The reads that the trace counts with the direct stage.
+    fn direct_reads(trace: &PipelineTrace) -> u32 {
+        let stages = trace.stages.iter().filter(|one| one.stage == "direct");
+        stages.map(|one| one.detections_found).sum()
+    }
+
+    fn looks(done: &[&str]) -> usize {
+        done.iter().filter(|&&what| what == "finer").count()
+    }
+
+    /// A large code, and one beside it whose modules take a pixel of the plane.
+    fn a_pair() -> Page {
+        let page = Page::of((1200, 800)).code("large", 8, (60, 60));
+        page.code("small", FINE, CODE)
+    }
+
+    #[test]
+    fn a_code_too_fine_for_the_plane_is_read_in_the_picture() {
+        let page = a_pair();
+        let (report, done) = page.scanned(config());
+        assert_eq!(texts(&report), ["large", "small"]);
+        assert_eq!(looks(&done), 1, "{done:?}");
+        assert!(done.ends_with(&["finer", "attempt"]), "{done:?}");
+        // its place is that of the original
+        let corners = report.detections[1].corners.unwrap();
+        for (own, (x, y)) in corners.iter().zip([(0, 0), (75, 0), (75, 75), (0, 75)]) {
+            let off = (own.x - (CODE.0 + x) as f32).hypot(own.y - (CODE.1 + y) as f32);
+            assert!(off < 2.0 * FINE as f32, "{corners:?}");
+        }
+        // it counts with the direct stage, one read a reader
+        let (without, _) = page.scanned(ScanConfig {
+            deep: false,
+            ..config()
+        });
+        assert_eq!(texts(&without), ["large"]);
+        let reads = [&report, &without].map(|report| direct_reads(&report.trace));
+        assert_eq!(reads[0], reads[1] + 2);
+    }
+
+    #[test]
+    fn bars_too_fine_for_the_plane_are_read_in_the_picture() {
+        for upright in [true, false] {
+            let page = Page::of((1200, 800)).code("large", 8, (60, 60));
+            let page = page.bars(FINE, BARS, upright);
+            let (report, done) = page.scanned(config());
+            assert_eq!(texts(&report), ["large", "4006381333931"], "{upright}");
+            assert_eq!(looks(&done), 1, "{done:?}");
+            let (without, _) = page.scanned(ScanConfig {
+                deep: false,
+                ..config()
+            });
+            assert_eq!(texts(&without), ["large"], "{upright}");
+        }
+    }
+
+    /// Every condition of the plan: the deep stage, the direct one, and a
+    /// picture larger than the plane.
+    #[test]
+    fn the_scan_that_goes_the_farthest_takes_it_at_a_large_picture() {
+        let page = a_pair();
+        let is_planned = |change: fn(&mut ScanConfig)| {
+            let mut config = config();
+            change(&mut config);
+            let (report, done) = page.scanned(config);
+            assert_eq!(texts(&report).len(), 1 + looks(&done), "{done:?}");
+            looks(&done) == 1
+        };
+        assert!(is_planned(|_| {}));
+        assert!(!is_planned(|config| config.deep = false));
+        assert!(!is_planned(|config| config.direct = false));
+        for profile in [ScanProfile::Frame, ScanProfile::Fast] {
+            let config = ScanConfig {
+                budget_ms: None,
+                max_engine_side: 700,
+                ..profile.config()
+            };
+            let (report, done) = page.scanned(config);
+            assert_eq!((texts(&report), looks(&done)), (vec!["large"], 0));
+        }
+        // at its own size the direct stage reads both, and none is planned
+        let planes = |side: u32| {
+            let config = ScanConfig {
+                max_engine_side: side,
+                ..config()
+            };
+            let planes = normalize(&page.input(), &Limits::default()).unwrap();
+            let outcome = run(&planes, &config, &CancelToken::new(), None).unwrap();
+            outcome.finer.map(|own| own.plane.width())
+        };
+        assert_eq!([1199, 1200, 1201].map(planes), [Some(1199), None, None]);
+    }
+
+    /// A place is read for the symbologies that what shows there belongs to,
+    /// among those that the scan may read.
+    #[test]
+    fn it_reads_what_the_scan_is_for() {
+        let page = Page::of((1200, 800)).code("large", 8, (60, 60));
+        let page = page.code("small", FINE, CODE).bars(FINE, BARS, true);
+        for (formats, read) in [
+            (vec![], &["large", "small", "4006381333931"][..]),
+            (vec![Symbology::QrCode], &["large", "small"]),
+            (vec![Symbology::Ean13], &["4006381333931"]),
+            (vec![Symbology::Code39], &[]),
+        ] {
+            let config = ScanConfig {
+                formats: formats.clone(),
+                ..config()
+            };
+            let (report, _) = page.scanned(config);
+            assert_eq!(texts(&report), read, "{formats:?}");
+        }
+    }
+
+    /// A code already read is painted over in the parts that hold it: they
+    /// give the codes on both sides of it, twice each, one read a reader.
+    #[test]
+    fn a_code_already_read_is_not_read_again() {
+        let page = Page::of((1200, 800)).code("read", 4, (363, 101));
+        let mut outcome = page.walked();
+        assert_eq!(outcome.merged.len(), 1);
+        // a walk that would have missed the two others
+        let page = page.code("left", FINE, (274, 101));
+        let page = page.code("right", FINE, (478, 101));
+        outcome.finer = page.walked().finer;
+        let before = direct_reads(&outcome.trace);
+        let is_new = outcome.look_finer(&page.luma(), &CancelToken::new(), None);
+        assert!(!is_new.unwrap(), "the first detection is the same");
+        let mut read: Vec<&str> = outcome.merged.iter().map(|one| &one.text[..]).collect();
+        read[1..].sort_unstable();
+        assert_eq!(read, ["read", "left", "right"]);
+        assert_eq!(direct_reads(&outcome.trace), before + 4);
+    }
+
+    /// The place of a code already read is that of the picture: the plane
+    /// shows it elsewhere, half as far from the corner here, and its finder
+    /// patterns there are its own.
+    #[test]
+    fn a_fine_code_already_read_opens_no_part() {
+        let page = Page::of((2000, 1600)).code("read", 5, (1238, 938));
+        let half = ScanConfig {
+            max_engine_side: 1000,
+            ..config()
+        };
+        let (report, done) = page.scanned(half);
+        assert_eq!(texts(&report), ["read"]);
+        assert_eq!(looks(&done), 0, "{done:?}");
+    }
+
+    /// What it reads is left out when a code published before would be so no
+    /// more: here the last of the sixteen that a report holds.
+    #[test]
+    fn it_takes_no_code_away() {
+        for (others, is_added) in [(14, true), (15, false)] {
+            let page = a_pair();
+            let mut outcome = page.walked();
+            for index in (0..).take(others) {
+                let key = ContentKey {
+                    raw: format!("{index:02}").into_bytes(),
+                    eci: EciEvidence::NoEci,
+                    fnc1: Fnc1::None,
+                };
+                let rank = Rank {
+                    attempt: 0,
+                    source: 0,
+                    index,
+                };
+                let read = Read::new(Symbology::Code39, key, EngineKind::Rxing, rank);
+                outcome.store.collect(read);
+            }
+            let before = direct_reads(&outcome.trace);
+            let is_new = outcome.look_finer(&page.luma(), &CancelToken::new(), None);
+            assert!(!is_new.unwrap());
+            let published = outcome.store.reconcile();
+            assert_eq!(published.len(), 1 + others + usize::from(is_added));
+            let small = published.iter().filter(|own| own.key.raw == b"small");
+            assert_eq!(small.count(), usize::from(is_added));
+            let read = direct_reads(&outcome.trace) - before;
+            assert_eq!(read, if is_added { 2 } else { 0 });
+        }
+    }
+
+    /// The bars of a code read at a place that no reader measured would be taken
+    /// for those of another one.
+    #[test]
+    fn no_bars_are_looked_for_beside_a_code_without_a_place() {
+        let page = Page::of((1200, 800)).code("large", 8, (60, 60));
+        let page = page.bars(FINE, BARS, true);
+        for has_place in [true, false] {
+            let mut outcome = page.walked();
+            if !has_place {
+                let key = ContentKey {
+                    raw: b"4006381333931".to_vec(),
+                    eci: EciEvidence::NoEci,
+                    fnc1: Fnc1::None,
+                };
+                let rank = Rank {
+                    attempt: 0,
+                    source: 0,
+                    index: 0,
+                };
+                let read = Read::new(Symbology::Ean13, key, EngineKind::Rxing, rank);
+                outcome.store.collect(read);
+            }
+            DONE.with_borrow_mut(Vec::clear);
+            outcome
+                .look_finer(&page.luma(), &CancelToken::new(), None)
+                .unwrap();
+            assert_eq!(looks(&DONE.take()), usize::from(has_place));
+        }
+    }
+
+    /// The code that a scan reads first of all is judged then.
+    #[test]
+    fn a_first_detection_is_judged() {
+        let alone = Page::of((1200, 800)).bars(FINE, BARS, true);
+        let (report, done) = alone.scanned(config());
+        assert_eq!(texts(&report), ["4006381333931"]);
+        assert!(done.ends_with(&["finer", "attempt", "judge"]), "{done:?}");
+        assert!(report.score.is_some());
+    }
+
+    /// The parts read hold a count of pixels between them, whatever the image
+    /// shows, and one that is too large leaves room for a smaller one after it.
+    #[test]
+    fn a_count_bounds_the_parts_read() {
+        // ten finder patterns of three pixels a module on the plane, each with
+        // 384 pixels a side around it: seven parts take a megapixel, less 16,384
+        let places = (0..10u32).map(|i| (171 + i % 4 * 420, 171 + i / 4 * 420));
+        let page = places.fold(Page::of((1800, 1300)), |page, at| page.finder(6, at));
+        let half = ScanConfig {
+            max_engine_side: 900,
+            ..config()
+        };
+        let (report, done) = page.scanned(half.clone());
+        assert_eq!(texts(&report), [""; 0]);
+        assert_eq!(looks(&done), 7, "{done:?}");
+        assert_eq!(FINER_PIXELS / (384 * 384), 7);
+        // nine that make one place of 1,104 pixels a side, which is more, and
+        // bars beside them
+        let wall = (0..9u32).map(|i| (171 + i % 3 * 360, 171 + i / 3 * 360));
+        let page = wall.fold(Page::of((1800, 1300)), |page, at| page.finder(6, at));
+        let (_, done) = page.scanned(half.clone());
+        assert_eq!(looks(&done), 0, "{done:?}");
+        let (report, done) = page.bars(FINE, (1301, 801), true).scanned(half);
+        assert_eq!(texts(&report), ["4006381333931"]);
+        assert_eq!(looks(&done), 1, "{done:?}");
+    }
+
+    /// Past the deadline it does not start, and the report says that a planned
+    /// part of the scan is missing; a cancelled scan gives no report.
+    #[test]
+    fn no_look_at_the_picture_starts_past_the_deadline() {
+        let page = a_pair();
+        let (luma, cancel) = (page.luma(), CancelToken::new());
+        for is_late in [true, false] {
+            let mut outcome = page.walked();
+            assert_eq!(outcome.trace.budget_exhausted, Some(false));
+            DONE.with_borrow_mut(Vec::clear);
+            let deadline = is_late.then(Instant::now);
+            assert!(!outcome.look_finer(&luma, &cancel, deadline).unwrap());
+            assert_eq!(outcome.merged.len(), 1 + usize::from(!is_late));
+            assert_eq!(outcome.trace.budget_exhausted, Some(is_late));
+            assert_eq!(looks(&DONE.take()), usize::from(!is_late));
+            assert!(!outcome.look_finer(&luma, &cancel, None).unwrap());
+            assert!(DONE.take().is_empty(), "one look at most");
+        }
+        cancel.cancel();
+        // before a part is read, and before the plane is asked for one
+        for page in [page, Page::of((1200, 800))] {
+            let cancelled = page.walked().look_finer(&page.luma(), &cancel, None);
+            assert_eq!(cancelled.unwrap_err().code(), "QRS-005");
+        }
+    }
+
+    /// Cancelled while it reads its last part, the scan gives no report: one
+    /// without the codes of that part would say that there are none.
+    #[test]
+    fn a_scan_cancelled_in_the_last_part_gives_no_report() {
+        let page = a_pair();
+        ENGINE_PASSES.set(0);
+        let (_, done) = page.scanned(config());
+        assert!(done.ends_with(&["finer", "attempt"]), "{done:?}");
+        let passes = ENGINE_PASSES.take();
+        let profile = ScanProfile::Custom(config());
+        let scanner = Scanner::builder().profile(profile).build();
+        let cancel = CancelToken::new();
+        CANCELLED_IN.set(Some(passes));
+        let ended = scanner.scan_cancellable(page.input(), &cancel);
+        CANCELLED_IN.set(None);
+        assert_eq!(ENGINE_PASSES.get(), passes, "the pass of that part ran");
+        let done = DONE.take();
+        assert!(done.ends_with(&["finer", "attempt"]), "{done:?}");
+        assert_eq!(ended.unwrap_err().code(), "QRS-005");
+    }
+
+    /// The patterns that a walk left on its working plane are places to look
+    /// at, and those of another image of the walk are not.
+    #[test]
+    fn the_patterns_left_on_the_plane_are_looked_around() {
+        let blank = LumaImage::new(vec![255; 700 * 466], 700, 466);
+        for (size, taken) in [((700, 466), 1), ((512, 342), 0)] {
+            let mut outcome = a_pair().walked();
+            let pixels = size.0 as usize * size.1 as usize;
+            outcome.last = Some(vec![Kept {
+                image: LumaImage::new(vec![255; pixels], size.0, size.1),
+                unread: engine::Unread::at(&[(300, 300)], 1),
+                inverts: false,
+                stage: 0,
+            }]);
+            outcome
+                .look_past(&blank, &CancelToken::new(), None)
+                .unwrap();
+            assert_eq!(outcome.finer.unwrap().patterns.len(), taken);
+        }
+    }
+
+    /// The working plane looked at is the one of the walk whose reads the scan
+    /// keeps.
+    #[test]
+    fn it_is_over_the_background_kept() {
+        let (page, white) = (a_pair(), Page::of((1000, 1000)));
+        let tall = |outcome: &LadderOutcome| outcome.finer.as_ref().unwrap().plane.height();
+        let mut first = white.walked();
+        assert!(first.fold_fallback(page.walked()));
+        assert_eq!(tall(&first), 466);
+        let mut first = white.walked();
+        assert!(!first.fold_fallback(Page::of((1200, 800)).walked()));
+        assert_eq!(tall(&first), 700);
+    }
+
+    #[test]
+    fn a_window_is_the_part_of_the_picture_that_a_place_covers() {
+        let place = |low: (f32, f32), high: (f32, f32)| crate::fine::Place {
+            low: Point { x: low.0, y: low.1 },
+            high: Point {
+                x: high.0,
+                y: high.1,
+            },
+            bars: false,
+        };
+        let over = |place| {
+            let own = Window::over(&place, (400, 300), (1000, 750));
+            (own.at, own.size)
+        };
+        // two pixels and a half for one, outwards
+        assert_eq!(
+            over(place((10.0, 20.0), (30.0, 60.0))),
+            ((25, 50), (50, 100))
+        );
+        assert_eq!(
+            over(place((9.0, 21.0), (31.0, 61.0))),
+            ((22, 52), (56, 101))
+        );
+        assert_eq!(
+            over(place((0.0, 0.0), (400.0, 300.0))),
+            ((0, 0), (1000, 750))
+        );
+        assert_eq!(
+            over(place((400.0, 300.0), (400.0, 300.0))),
+            ((999, 749), (1, 1))
+        );
+        // one pixel at least
+        assert_eq!(over(place((10.0, 20.0), (10.0, 20.0))), ((25, 50), (1, 1)));
+
+        let own = Window {
+            at: (2, 1),
+            size: (3, 2),
+        };
+        let luma = LumaImage::new((0..30).collect(), 6, 5);
+        let part = own.of(&luma);
+        assert_eq!((part.width(), part.height()), (3, 2));
+        assert_eq!(part.data(), [8, 9, 10, 14, 15, 16]);
+    }
+
+    /// The rule of the second line takes a part at its own size for the picture
+    /// itself, and a smaller copy of that part for a reduced one.
+    #[test]
+    fn a_part_at_its_own_size_is_no_reduction() {
+        let bars = Page::of((400, 200)).bars(FINE, (40, 50), true).luma();
+        let light = |(width, height)| {
+            let pixels = width as usize * height as usize;
+            LumaImage::new(vec![235; pixels], width, height)
+        };
+        // a read with the same light beside it, and nothing read there
+        let held = |run: &Run<'_>, size: (u32, u32)| {
+            let mut outcome = engine::decode_filtered(&bars, engine::FormatFilter::All);
+            assert_eq!(outcome.detections.len(), 1);
+            outcome.detections[0].second_lines = Some(engine::scan_line::SecondLines::Alike);
+            run.hold_to_second_line(&light(size), &mut outcome)
+        };
+        let (cancel, plane) = (CancelToken::new(), light((800, 600)));
+        let mut run = Run::new(&cancel, None, (4000, 3000), Seed::default());
+        run.plane = Some(&plane);
+        assert_eq!(
+            [(799, 599), (800, 600)].map(|size| held(&run, size)),
+            [1, 0]
+        );
+        for (part, less) in [((400, 200), (399, 199)), ((200, 400), (199, 399))] {
+            run.window = Some(Window {
+                at: (0, 0),
+                size: part,
+            });
+            assert_eq!([less, part].map(|size| held(&run, size)), [1, 0]);
+        }
+    }
+
+    #[test]
+    fn a_part_is_read_at_twice_the_plane_at_most() {
+        let own = Window {
+            at: (0, 0),
+            size: (600, 300),
+        };
+        for (orig, side, pixels) in [
+            ((1500, 1000), 600, 180_000),
+            ((2000, 1500), 600, 180_000),
+            ((4000, 3000), 300, 45_000),
+            ((3000, 8000), 150, 11_250),
+        ] {
+            assert_eq!(own.read_side((1000, 750), orig), side, "{orig:?}");
+            assert_eq!(own.pixels(side), pixels, "{orig:?}");
+        }
+        let thin = Window {
+            at: (0, 0),
+            size: (1, 1),
+        };
+        assert_eq!(thin.read_side((10, 10), (4000, 4000)), 1);
+    }
+
+    /// What an attempt over a part measures is in the pixels of the original
+    /// picture, at the scale of the whole of it.
+    #[test]
+    fn the_geometry_of_a_part_is_that_of_the_picture() {
+        let cancel = CancelToken::new();
+        let mut run = Run::new(&cancel, None, (4000, 3000), Seed::default());
+        let square = |x: f32, y: f32, side: f32| {
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)].map(|(u, v)| Point {
+                x: x + u * side,
+                y: y + v * side,
+            })
+        };
+        let whole = (
+            run.placed(square(10.0, 20.0, 5.0), (2000, 1500)),
+            run.side((2000, 1500)),
+        );
+        assert_eq!(whole, (square(20.0, 40.0, 10.0), 2000));
+        run.window = Some(Window {
+            at: (1000, 500),
+            size: (400, 200),
+        });
+        assert_eq!(run.part(), (400, 200));
+        // an attempt over half of the size of the part
+        let placed = run.placed(square(10.0, 20.0, 5.0), (200, 100));
+        assert_eq!(placed, square(1020.0, 540.0, 10.0));
+        assert_eq!(run.seen(placed, (200, 100)), square(10.0, 20.0, 5.0));
+        assert_eq!(run.side((200, 100)), 2000);
+        assert_eq!(run.side((400, 200)), 4000);
     }
 }

@@ -108,7 +108,7 @@ Osiem [przykładowych obrazów](../assets/scenes/README.md) i dokładne teksty w
 
 ## Instalacja
 
-Każdy pakiet używa tego samego silnika, a raport wszędzie ma tę samą budowę. Dostępna wersja to 0.15.0. Strony pakietów i sklepy z rozszerzeniami są w większości po angielsku.
+Każdy pakiet używa tego samego silnika, a raport wszędzie ma tę samą budowę. Dostępna wersja to 0.16.0. Strony pakietów i sklepy z rozszerzeniami są w większości po angielsku.
 
 ### Wiersz poleceń
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Aplikacje mobilne i inne języki
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Dla | Instalacja |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, w Kotlinie<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS i macOS, w Swifcie<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, w Kotlinie<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS i macOS, w Swifcie<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# i .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Jeśli wolisz wyjść od swojego języka programowania, zajrzyj na polskie stron
 | Gdzie | Co zrobisz |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), a dla podobnych edytorów [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Klikniesz obraz w projekcie prawym przyciskiem i zobaczysz tekst każdego kodu<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/pl/firefox/addon/qr-code-barcode-scanner/) | Odczytasz kod QR lub kod kreskowy ze strony, zrzutu ekranu albo pliku |
+| [Firefox](https://addons.mozilla.org/pl/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Odczytasz kod QR lub kod kreskowy ze strony, zrzutu ekranu albo pliku |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Wstawisz do notatki teksty kodów z obrazu w swoim sejfie |
 | [WordPress](https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Dodasz skaner do strony swojej witryny blokiem lub shortcode’em |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Dodasz moduł skanera do stron witryny |

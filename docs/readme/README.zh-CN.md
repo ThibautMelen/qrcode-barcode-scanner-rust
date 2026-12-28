@@ -110,7 +110,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## 安装
 
-所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.15.0。各软件包和扩展商店的页面大多是英文。
+所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.16.0。各软件包和扩展商店的页面大多是英文。
 
 ### 命令行
 
@@ -217,7 +217,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### 移动应用和其他语言
@@ -225,8 +225,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 适用于 | 安装方式 |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# 和 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -241,7 +241,7 @@ Go 和 PHP 的软件包会调用 `qrscan` 命令，请先安装这个命令。�
 | 在哪里用 | 能做什么 |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)，类似的编辑器请用 [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | 右键点击项目中的图片，就会显示每个码的内容<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/qr-code-barcode-scanner/) | 读取网页、截图或文件中的二维码和条形码 |
+| [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | 读取网页、截图或文件中的二维码和条形码 |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 读取仓库（vault）里图片中的码，把文字插入笔记 |
 | [WordPress](https://cn.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | 用区块或短代码，在网站页面中加入扫描器 |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | 在网站页面中加入扫描器模块 |

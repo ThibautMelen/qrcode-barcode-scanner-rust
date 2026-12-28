@@ -1,4 +1,4 @@
-# 07 · The decode pipeline v7 (normative behavior)
+# 07 · The decode pipeline v8 (normative behavior)
 
 ```
 ImageInput (Encoded | Opened | Rgba8 | Luma8)
@@ -8,7 +8,8 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
     opaque inputs take the historical path bit for bit
   → luma (+ lazy RGB planes): BT.601 weights for Rgba8 pixels and for a
     picture with transparency, BT.709 weights for an opaque picture file
-  → cap to max_engine_side (engines never see larger; corners rescale back)
+  → cap to max_engine_side (engines never see larger, but for the parts of
+    the picture that property 12 bounds; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
   → S2 direct    full-resolution luma; where S1 read codes, only what may
                  stand beside them, and once more around the QR Codes
@@ -213,7 +214,7 @@ Normative properties:
      these patterns, then the first. The `frame` profile keeps none: the
      next picture of a camera is its second look. The last thing a scan
      does, after the walks, the score and the envelope and before nothing but
-     the look of property 10, is a second look at
+     the looks of properties 10 and 11, is a second look at
      it, when one of its patterns still lies in no QR-family symbol read. A
      pixel is dark there under 95 % of the mean of the square of 21 pixels a
      side around it, or of the part of that square inside the image, and the
@@ -490,15 +491,15 @@ Normative properties:
    14 of 126 such pictures, another margin for 30).
 
 10. **A QR Code with one of its three finder patterns out of sight is read
-   from the two others, last of all.** A sticker, a torn corner, a reflection
-   or the edge of the picture hides one, and three are what a grid is found
-   by. A scan that plans S4 (`deep` on: the `full` profile) looks for these
-   codes once everything else is done, the second look of property 6 and the
-   score after it among the rest. It looks at two images at most, each of a
-   pass that left finder patterns in no QR Code read (property 6): the first
-   that a second look could have been at, then the one that it is at. In
-   each, it goes on when two of these patterns or more still lie in no
-   QR-family symbol read. `qr_grid` takes them in the bitmap of the first
+   from the two others, after everything else.** A sticker, a torn corner, a
+   reflection or the edge of the picture hides one, and three are what a grid
+   is found by. A scan that plans S4 (`deep` on: the `full` profile) looks for
+   these codes once everything else is done but the looks of properties 11 and 12, the
+   second look of property 6 and the score after it among the rest. It looks
+   at two images at most, each of a pass that left finder patterns in no QR
+   Code read (property 6): the first that a second look could have been at,
+   then the one that it is at. In each, it goes on when two of these patterns
+   or more still lie in no QR-family symbol read. `qr_grid` takes them in the bitmap of the first
    threshold (property 6), the 8 largest at most, and tries them two by two,
    the third one at the corner, beside it or below it.
 
@@ -540,6 +541,106 @@ Normative properties:
    The report is that of any read of `qr_grid`: the four `corners` are those
    of the whole grid, the corner out of sight included, which can lie past
    the edge of the image.
+
+11. **A QR Code too small or too blurred to be cut in black and white is read
+   from its light, when nothing else was.** Every other reader paints an
+   image black and white, then looks for a symbol in it. Where a module takes
+   a pixel or two, or where its light runs into the modules around it, many
+   modules have no pixel of their own color left, and no threshold gives it
+   back. A scan that plans S4 (`deep` on: the `full` profile), that may read
+   QR Codes and that has read nothing at all looks for these codes last, at
+   the working plane, whose light it keeps. A scan with a read pays nothing
+   for it, and leaves such a code beside the one it read.
+
+   This look too takes the time that is left, does not start past the
+   deadline and ends there, or when the scan is cancelled. In a transparent
+   picture it is at the image over the first background, the one that a scan
+   without a read keeps. What it tries is
+   counted, whatever the image shows, in the working plane and in each copy
+   of it half as large as the one before, down to 20 pixels:
+   - *finder patterns*, 64 at most, the first ones from the top. Along a row,
+     the light turns at distances of about 1:1:3:1:1, and along the column
+     through the middle of these too, with modules of about the same size. Each turn is placed in fractions of a pixel, where the light
+     passes halfway to the next one. A module takes 0.8 to 4 pixels: a code
+     of larger ones is found in a copy. Around the middle the light line is
+     lighter than the middle in seven of eight directions;
+   - *codes*, 64 at most: three patterns alike, two of them as far from the
+     third and at about a right angle. The two timing patterns say which of
+     three sizes the code has. At least 60 % of their modules must stand out
+     from their neighbors the right way;
+   - *places*: the grid is laid where the modules with the same color in every
+     code of that size stand best, the finder, timing and alignment patterns.
+     The light of these modules must follow their color (a correlation of 0.5
+     or more). The look at a copy ends with the eighth grid that does not;
+   - *reads*: these modules say what the blur did to the light, so how to undo
+     it. The weights that give each its color back, from its light and that
+     of the 24 modules around it (least squares), color the others. A grid
+     that does not read is colored once more by the weights that all of its
+     modules give. The look at a copy ends with the fourth grid that reads
+     neither time.
+
+   A grid reads as any other of `qr_grid`: its codewords verify, with a
+   correction margin of zero or more (§ Acceptance, rule 1), and it holds one
+   byte at least. One that fails gives no read, no refusal and nothing to S5.
+   The look ends with the first copy where a grid reads, and reads the other
+   codes of that copy too; a finder pattern is of one code only.
+
+   The scan is scored after this look when it reads, for the first time then.
+   Its time and its reads count with the direct stage of the first walk in
+   `trace.stages[]`, the one that sees the same image. The small copy
+   (property 9), the confirmations and the probes do not look for these
+   codes, so one read this way often scores low. A light code on a dark ground
+   is not looked for, nor is one bent far from a plane.
+
+12. **A code too fine for the working plane of a large picture is read in the
+   picture itself, where the plane shows it.** Every stage reads the image at
+   `max_engine_side` pixels a side at most. A small code in a large photograph
+   can have modules of a pixel and a half there: the plane still shows that a
+   code is drawn, and no longer what it says. A scan that plans S2 and S4
+   (`direct` and `deep` on: the `full` profile), at an image larger than its
+   working plane, takes one more look when everything else is done, that of
+   property 11 included. It names places on the plane, outside the codes read:
+   - *around a finder pattern* of modules of 3 pixels of the plane at most, 32
+     of its modules on each side of its middle: one that `qr_grid` found in the
+     working plane and left in no code read (property 6), or one that a row in
+     two crosses as property 2 has it. They are read for the QR family;
+   - *bars*, as property 2 tells them from print, of 12 changes of light or
+     more in 64 pixels of the plane, with 64 pixels of ground at both ends. They
+     are read for the other symbologies. No bars are looked for where a code was
+     read at a place that no reader measured.
+
+   Places of one kind that meet are one. Each is read once, those around finder
+   patterns first and the smallest first in each kind, in the pixels of the
+   image, with the QR-family symbols already read painted over. Where the image
+   is more than twice as large as the plane, the part is reduced to twice the
+   plane's scale. The parts read hold 1,048,576 pixels between them at most, and
+   one that would take more than what is left is not read, so a large sheet of
+   small codes close together, which is one place, gains nothing. That count
+   bounds the look whatever the image shows; it does not start past the deadline
+   either, no part is read after it, and a scan cancelled while a part is read
+   gives no report. The `formats` option holds for both kinds.
+
+   A read of a part is one of any attempt: the same refusals, the same
+   acceptance, and geometry in the pixels of the original image. The look has
+   four confirmation decodes of its own at most (§ Acceptance), each at three
+   quarters of the size of its part, which that count leaves out. A piece of an
+   ITF can be published from a part as from any other image (§ Acceptance,
+   rule 3). The look adds codes, copies of a code already read, the place of one
+   that had none, and readers of one; when what it reads would withhold a content
+   that was published, all of it is left out. The scan is scored after it only
+   when its first detection becomes another one. Its time and its reads count
+   with the direct stage in `trace.stages[]`, or with the first stage of a walk
+   that had none. A scan at an image no larger than the plane has no such look,
+   and one whose plane shows no such place pays for the question alone.
+
+   What the plane does not show is not looked for: a Data Matrix, an Aztec or a
+   MaxiCode symbol too fine for it, bars that no row and no column of the plane
+   crosses from end to end, a QR Code whose finder patterns the plane blurs,
+   which happens more and more often under a pixel and a half a module. The
+   rows look for finder patterns that are dark on light: beside a code that was
+   read, a light QR Code on a dark ground opens no part. A QR Code of version 14
+   or more, 73 modules a side and up, is wider than the part around each of its
+   finder patterns, and these parts do not meet: it is rarely read this way.
 
 ## Acceptance
 
@@ -679,7 +780,7 @@ protects reads it agrees with.
    Blurred, compressed and noisy captures were not measured with these
    renders; the pages measured below hold them.
 
-   Four more things belong to the rule.
+   Six more things belong to the rule.
 
    **Small bars.** Under three pixels a module, a row often reads by the
    luck of where its pixels fall, and no row beside it does. When none of
@@ -737,6 +838,63 @@ protects reads it agrees with.
    variation unexplained: eight digits found in the middle of a longer
    symbol, or in the bars of a DataBar, which give the same ones on every
    row and at every size. The other number is not published.
+
+   **The bars beside a short symbol.** The readers ask for three modules
+   of light past a guard, and the spaces of a UPC-A are up to four wide:
+   eight of its digits can lie between two such spaces and have a right
+   check digit, with all of the light of an EAN-8. Where the UPC-A is
+   whole it is read, and holds them. Where the picture cuts it, only the
+   bars beside them tell. An EAN-8 or a UPC-E is refused when its row
+   shows other bars less than six modules past one of its ends and no
+   light six modules wide from there to the edge of the picture, or such
+   bars at one end and a quiet zone at neither. Bars that a quiet zone
+   parts from the edge refuse nothing when the other end has its own: a
+   line drawn beside a label is no part of its symbol. A quiet zone found
+   at one end alone must hold on the two rows three modules beside too,
+   for a row that runs off the ends of the bars of a UPC-A finds light
+   past the last bar it crosses; and then the read is refused when its
+   own modules leave more than 10 % of its row's variation unexplained,
+   for up to the first bars of its ninth digit a UPC-A has as many bars,
+   spaces and modules as an EAN-8. So is one with a quiet zone at neither
+   end. Known losses: an EAN-8 or a UPC-E printed that near to other bars
+   at both ends, or at one end when those bars reach the edge of the
+   picture without a light six modules wide.
+
+   **A symbol cropped to its bars.** The readers of an EAN-13, a UPC-A, an
+   EAN-8 and a UPC-E ask for light before the first bar and past the last,
+   which a picture cropped to the bars does not hold. A row of the whole
+   picture, or of its quarter turn, that gives no read the rule keeps is
+   read once more with light added, where the edge of the picture cuts the
+   quiet zone of one whole symbol and nowhere else. From an edge with less
+   than six modules of light before the first bar to the first light six
+   modules wide, or to the other edge, the row holds as many bars and
+   spaces as the symbol does: 59 for an EAN-13 or a UPC-A, 43 for an
+   EAN-8, 33 for a UPC-E. Six is a module less than the narrowest quiet
+   zone of the family, for bars printed wide, and two more than its widest
+   space. With one bar fewer or one more nothing is added: a reader given
+   light around what is left of a symbol the picture cuts looks for the
+   guards further along the row, past the bars it has no use for, and what
+   is left of a UPC-A can be eight digits with a right check digit. Two
+   symbols cut at the right place still have the very bars of another, and
+   those are not read:
+   - an EAN-8 and a UPC-E need a quiet zone of their own, six modules of
+     light, at one end at least. The bars of both are found inside a longer
+     symbol that the picture cuts at both ends; an EAN-13 and a UPC-A, the
+     longest of the family, read with an edge at each end;
+   - a UPC-E of number system 1 is not read without both quiet zones: up to
+     the first bar past its middle guard, an EAN-13 has the bars of one.
+
+   Such a read is held to the rule as the others are, with three
+   differences. Its second lines are given the same light, and only a line
+   read that way agrees with it. They are the two bands: a row that runs
+   off the ends of the bars has light past its last bar that is no quiet
+   zone, and so has a line turned beside it, while a row parallel to the
+   first and three modules from it leaves them six modules or more further
+   along, past a space of four at most. And it is refused when its own
+   modules leave more than 10 % of its row's variation unexplained, for
+   the four symbologies. Known losses: an EAN-8 or a UPC-E cropped at both
+   ends, and a cropped symbol in a picture that also holds a code of
+   another kind, whose regions are parts of the picture.
 
    **What it was measured on.** Synthetic pages in random settings (one or
    two linear symbols of the symbologies above but Telepen, 1.25 to 6 px

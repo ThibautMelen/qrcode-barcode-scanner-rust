@@ -108,7 +108,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## Инсталиране
 
-Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.15.0. Страниците на пакетите и магазините за разширения са предимно на английски.
+Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.16.0. Страниците на пакетите и магазините за разширения са предимно на английски.
 
 ### Команден ред
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Мобилни приложения и други езици
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Платформа | Инсталиране |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS и macOS, на Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS и macOS, на Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# и .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Къде | Какво можете да правите |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), а за подобни редактори [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Щраквате с десния бутон върху изображение в проекта и виждате текста на всеки код<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (на английски) | Четете QR код или баркод от уеб страница, екранна снимка или файл |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (на английски)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Четете QR код или баркод от уеб страница, екранна снимка или файл |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Вмъквате в бележката текста на кодовете от изображение в хранилището Ви |
 | [WordPress](https://bg.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Поставяте скенер на страница от сайта си с блок или кратък код |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Добавяте модул със скенер в страниците на сайта |

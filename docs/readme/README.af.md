@@ -108,7 +108,7 @@ Die agt [voorbeeldprente](../assets/scenes/README.md) en die presiese teks van e
 
 ## Installering
 
-Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.15.0. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
+Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.16.0. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
 
 ### Opdragreël
 
@@ -215,7 +215,7 @@ Die [openbare Docker-beeld](https://github.com/qrcode-ai-com/qrcode-barcode-scan
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobiele toepassings en ander tale
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installering |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Begin jy liewer by jou programmeertaal? Die Afrikaanse bladsye oor die [SDK vir 
 | Waar | Wat jy kan doen |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), en [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) vir soortgelyke redigeerders | Regskliek op 'n beeld in die projek en sien die teks van elke kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (in Engels) | Lees 'n QR-kode of strepieskode van 'n webblad, 'n skermskoot of 'n lêer |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (in Engels)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lees 'n QR-kode of strepieskode van 'n webblad, 'n skermskoot of 'n lêer |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Voeg die teks van die kodes in 'n beeld uit jou kluis in 'n nota in |
 | [WordPress](https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sit 'n skandeerder op 'n bladsy van jou webwerf met 'n blok of 'n kortkode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Voeg 'n skandeerdermodule by die bladsye van die webwerf |

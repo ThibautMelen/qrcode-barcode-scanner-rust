@@ -108,7 +108,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## Uppsetning
 
-Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.15.0. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
+Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.16.0. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
 
 ### Skipanalína
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Farsímaforrit og önnur forritunarmál
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Kerfi | Uppsetning |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Viltu frekar byrja á forritunarmálinu þínu? Íslensku síðurnar um [SDK fyr
 | Hvar | Hvað þú getur gert |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), og [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) fyrir svipaða ritla | Hægrismella á mynd í verkefninu og sjá textann í hverjum kóða<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (á ensku) | Lesa QR-kóða eða strikamerki af vefsíðu, skjámynd eða úr skrá |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (á ensku)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lesa QR-kóða eða strikamerki af vefsíðu, skjámynd eða úr skrá |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Setja textann úr kóðum á mynd í hvelfingunni þinni inn í minnispunkt |
 | [WordPress](https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Setja skanna á síðu á vefnum þínum með blokk eða stuttkóða |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Bæta skannaeiningu við síður vefsins |

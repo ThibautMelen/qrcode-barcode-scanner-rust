@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.15.0.json"
+manifest = "v0.16.0.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -66,6 +66,10 @@ paths = ["distribution/docker/v0.14.2/**"]
 [[frozen]]
 why = "The recipe and record of the 0.15.0 container image: its inputs, labels and receipts pin the 0.15.0 release by hash, and its release BOM pins the recipe files."
 paths = ["distribution/docker/v0.15.0/**"]
+
+[[frozen]]
+why = "The recipe and record of the 0.16.0 container image: its inputs, labels and receipts pin the 0.16.0 release by hash, and its release BOM pins the recipe files."
+paths = ["distribution/docker/v0.16.0/**"]
 
 [[frozen]]
 why = "Written by its package manager. Regenerate it with that tool."
@@ -249,7 +253,7 @@ paths = [
 
 [[file]]
 held = "the publisher site: its pages state the licences of the published releases and move when the owner reviews them again"
-paths = ["distribution/publisher/**", "scripts/stage-publisher-site.py", ".github/workflows/publisher-site.yml"]
+paths = ["distribution/publisher/**", "scripts/joomla_demo.py", "scripts/stage-publisher-site.py", ".github/workflows/publisher-site.yml"]
 
 [[file]]
 held = "the Python host kit: the engine the Python hosts under integrations/ and examples/ run, moved with them"
@@ -299,7 +303,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of a release tag and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -441,9 +445,14 @@ paths = ["README.md", "distribution/README.md", "docs/guides/choosing-a-surface.
 match = '^\| \[Wasmer registry\]|wasmer run --volume .* qrcode-ai-com/qrcode-barcode-scanner@'
 
 [[line]]
-held = "the Termux User Repository, whose maintainers merge each version"
+held = "the Ubuntu archive, uploaded by the owner with their signing key after the release: moved once Launchpad serves it"
 paths = ["distribution/README.md"]
-match = '\[merged: \S+ in TUR\]'
+match = '^\| \[Ubuntu PPA\]|^\| Ubuntu PPA \|'
+
+[[line]]
+held = "the Termux User Repository, whose own job builds each version after the release: moved once its index serves it"
+paths = ["distribution/README.md"]
+match = '\[public: \S+ in TUR\]'
 
 [[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
@@ -451,7 +460,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of a release tag and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native|^on every image\. Like that source, it is licensed .* Version \S+ is on the$'
 
@@ -546,7 +555,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx", "docs/readme/*.md"]
-match = '`QRCodeBarcodeScanner` 0\.15\.0|swift-v0\.15\.0|qrcode-barcode-scanner-swift\.git", from: "0\.15\.0"|tag `0\.15\.0`|Swift package 0\.15\.0|SwiftPM, 0\.15\.0'
+match = '`QRCodeBarcodeScanner` 0\.16\.0|swift-v0\.16\.0|qrcode-barcode-scanner-swift\.git", from: "0\.16\.0"|tag `0\.16\.0`|Swift package 0\.16\.0|SwiftPM, 0\.16\.0'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 
@@ -574,7 +583,7 @@ match = '\bqrcode 0\.14\.1 supplies'
 
 [[line]]
 keep = "What a version brought or ended."
-match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0|[Ff]rom (version )?0\.15\.0|[Bb]efore version 0\.15\.0|joined them in 0\.15\.0|[Uu]p to 0\.15\.0|0\.14\.2 or newer'
+match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0|[Ff]rom (version )?0\.15\.0|[Bb]efore version 0\.15\.0|[Ff]rom (version )?0\.16\.0|joined them in 0\.15\.0|[Uu]p to 0\.15\.0|0\.14\.2 or newer'
 
 [[line]]
 keep = "The licence that published archives retain."
@@ -594,6 +603,11 @@ match = '0\.11\.0|Engine source remains'
 keep = "The dated record of a published skill, container image or service image: it names the engine or the tag of its own day, whatever the current version."
 paths = ["RELEASING.md"]
 match = '^skill 0\.2\.7, released alone, uses the published scanner|`\) under the tag `0\.1[2-9]\.\d+`\.$|^engine 0\.1[2-9]\.\d+\. A signed-out read of `'
+
+[[line]]
+keep = "The dated record of the OCI 0.15.0 image: the first tag that pushed nothing, and the second tag that published the image."
+paths = ["RELEASING.md"]
+match = '^The tag `oci-v0\.15\.0` stopped before it pushed anything|from the second tag: the `oci-v0\.15\.0-r2`$'
 
 [[line]]
 keep = "The runbook records which Artifact Hub tag was still missing on the day an image was published."
@@ -865,3 +879,42 @@ match = '^INTEGRITY = "(sha512-[A-Za-z0-9+/]{86}==)"$'
 fact = "npm > @qrcode-ai-com/qrcode-barcode-scanner-wasm > files > qrcode-barcode-scanner_bg.wasm > sha256"
 paths = ["distribution/jsr/stage-jsr-package.py"]
 match = '^WASM_SHA256 = "([0-9a-f]{64})"$'
+
+# ------------------------------------------------------------------ the commit of a release, in files that move alone
+
+# These files belong to destinations with their own publication, so `render` never writes them. Each one says which
+# engine release it holds and which commit that is: the two must be those of one manifest.
+
+[[commit]]
+paths = [
+  "distribution/http/LICENSE-NOTES.md",
+  "distribution/wasmer/LICENSE-NOTES.md",
+  "distribution/wasmer/LISTING.md",
+  "distribution/wasmer/README.md",
+  "integrations/apify/LICENSE-NOTES.md",
+  "integrations/browser-extension/SOURCE.md",
+  "integrations/jupyterlab/LICENSE-NOTES.md",
+  "integrations/replicate/LICENSE-NOTES.md",
+  "integrations/zapier/LICENSE-NOTES.md",
+]
+match = 'v(?P<version>\d+\.\d+\.\d+)[^0-9]{0,60}?(?:commit|revision|HEAD)[\s`#]*(?P<commit>[0-9a-f]{40})'
+
+[[commit]]
+paths = [
+  "integrations/adobe-express/LICENSE-NOTES.md",
+  "integrations/canva/LICENSE-NOTES.md",
+  "integrations/photoshop-uxp/LICENSE-NOTES.md",
+]
+match = 'revision\s`(?P<commit>[0-9a-f]{40})` \(tag `v(?P<version>\d+\.\d+\.\d+)`\)'
+
+[[commit]]
+paths = ["distribution/wasmer/package.py", "scripts/build-mcpb-bundle.py"]
+match = 'ENGINE_(?:TAG|VERSION) = "v?(?P<version>\d+\.\d+\.\d+)"\nENGINE_COMMIT = "(?P<commit>[0-9a-f]{40})"'
+
+[[commit]]
+paths = [".github/workflows/wasmer.yml"]
+match = 'tag v(?P<version>\d+\.\d+\.\d+), never a branch\.\n +ENGINE_COMMIT: (?P<commit>[0-9a-f]{40})'
+
+[[commit]]
+paths = [".github/workflows/integration-browser-extension.yml"]
+match = 'ref: v(?P<version>\d+\.\d+\.\d+)\n(?:.*\n){1,3}? +run: test "\$\(git rev-parse HEAD\)" = (?P<commit>[0-9a-f]{40})'

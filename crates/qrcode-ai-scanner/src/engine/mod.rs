@@ -9,6 +9,8 @@
 pub(crate) mod charset;
 pub(crate) mod content;
 #[cfg(feature = "engine-rxing")]
+mod cropped;
+#[cfg(feature = "engine-rxing")]
 mod databar_expanded;
 pub(crate) mod identifier;
 pub(crate) mod light;
@@ -18,6 +20,8 @@ pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
 pub(crate) mod occurrence;
+#[cfg(feature = "engine-qr-grid")]
+mod qr_blurred;
 #[cfg(feature = "engine-qr-grid")]
 mod qr_grid_engine;
 #[cfg(feature = "engine-qr-grid")]
@@ -71,6 +75,8 @@ pub(crate) mod fuzz_api {
         let image = super::qr_grids::Bitmap::new(width, black);
         super::qr_grids::fuzz_api::count(image);
         super::qr_grid_engine::read_all(image);
+        let drawn = super::qr_grids::fuzz_api::drawn(image);
+        super::qr_grid_engine::read_blurred(&drawn, super::Ends::NEVER);
     }
 
     #[cfg(not(feature = "engine-qr-grid"))]
@@ -189,6 +195,11 @@ pub(crate) struct RawDetection {
     /// Read on the inverted view of the attempt's image: light bars on a dark
     /// ground. Its second lines are read on that view too (`scan_line`).
     pub inverted: bool,
+    /// Read out of a row whose bars start or end on the edge of the image,
+    /// with light added there (`cropped`). It is held to more: its second
+    /// lines are given the same light, and its own light is asked more of
+    /// (`light`).
+    pub cropped: bool,
     /// What the pass that made the read was told by its second lines
     /// (`scan_line::Judge`); `None` when nothing asked them.
     pub second_lines: Option<SecondLines>,
@@ -327,6 +338,12 @@ impl Unread {
         self.patterns.len()
     }
 
+    /// The middle of each and the pixels of its modules.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    pub(crate) fn measured(&self) -> impl Iterator<Item = (Point, f32)> + '_ {
+        self.patterns.iter().map(Pattern::measured)
+    }
+
     /// Whether `least` of them or more lie outside the codes with the corners
     /// `read`.
     #[cfg(feature = "engine-qr-grid")]
@@ -368,6 +385,14 @@ pub(crate) fn look_past(
 ) -> EngineOutcome {
     let patterns = || unread.outside(read).copied().collect();
     looked(|| qr_grid_engine::read_hidden(luma, patterns(), ends))
+}
+
+/// The look for the codes too small or too blurred for a threshold
+/// ([`qr_grid_engine::read_blurred`]), until `ends` ends the scan. It reads the
+/// light of the image itself, whatever a pass left in it.
+#[cfg(feature = "engine-qr-grid")]
+pub(crate) fn look_closer(luma: &LumaImage, ends: Ends<'_>) -> EngineOutcome {
+    looked(|| qr_grid_engine::read_blurred(luma, ends))
 }
 
 /// What one of the looks at the end of a scan gives: its reads, and whether the
@@ -463,6 +488,7 @@ impl RawDetection {
             footprint: occurrence::Footprint::unavailable(),
             line: None,
             inverted: false,
+            cropped: false,
             second_lines: None,
             locate: None,
             needs_confirmation: false,
@@ -889,18 +915,17 @@ pub(crate) fn probe(
     }
 }
 
-/// What the rows of `band` read as symbols of `symbology`, a linear one,
-/// beside a read that carries `raw`: from their end toward their start when
-/// `backward`, as light bars on a dark ground when `inverted`. A decoder
+/// What the rows of `band` read in the symbology of the linear read `beside`
+/// which they lie, the way it was read: from their end toward their start when
+/// `backward`, as light bars on a dark ground when it is `inverted`, with
+/// light added where they leave the picture when it is `cropped`. A decoder
 /// panic is caught and added to `panics`, and the band reads nothing; so does
 /// every band in a build without rxing, whose linear readers are the
 /// scanner's only ones.
 pub(crate) fn rows_read(
     band: &LumaImage,
-    symbology: Symbology,
+    beside: &RawDetection,
     backward: bool,
-    inverted: bool,
-    raw: &[u8],
     panics: &mut u8,
 ) -> SecondLines {
     #[cfg(feature = "engine-rxing")]
@@ -908,15 +933,15 @@ pub(crate) fn rows_read(
         let mut caught = 0u8;
         let read = run_engine(&mut caught, || {
             #[cfg(test)]
-            inject_probe_panic(FormatFilter::Only(symbology));
-            rxing_engine::rows_read(band, symbology, backward, inverted, raw)
+            inject_probe_panic(FormatFilter::Only(beside.symbology));
+            rxing_engine::rows_read(band, beside, backward)
         });
         *panics = panics.saturating_add(caught);
         read.unwrap_or(SecondLines::Nothing)
     }
     #[cfg(not(feature = "engine-rxing"))]
     {
-        let _ = (band, symbology, backward, inverted, raw, panics);
+        let _ = (band, beside, backward, panics);
         SecondLines::Nothing
     }
 }

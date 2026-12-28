@@ -108,7 +108,7 @@ Tám [ảnh thử nghiệm](../assets/scenes/README.md) cùng nội dung chính 
 
 ## Cài đặt
 
-Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.15.0. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
+Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.16.0. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
 
 ### Dòng lệnh
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Ứng dụng di động và ngôn ngữ khác
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Dành cho | Cài đặt |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C# và .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Nếu muốn bắt đầu từ ngôn ngữ lập trình của mình, hãy xem tr
 | Ở đâu | Bạn làm được gì |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), và [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) cho các trình soạn thảo tương tự | Nhấp chuột phải vào ảnh trong dự án: nội dung của từng mã sẽ hiện ra<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/) | Đọc mã QR hoặc mã vạch trên trang web, trong ảnh chụp màn hình hoặc trong tệp |
+| [Firefox](https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Đọc mã QR hoặc mã vạch trên trang web, trong ảnh chụp màn hình hoặc trong tệp |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Chèn vào ghi chú nội dung các mã trong một ảnh của vault |
 | [WordPress](https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Thêm trình quét vào một trang của website bằng khối hoặc shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Thêm mô-đun trình quét vào các trang của website |

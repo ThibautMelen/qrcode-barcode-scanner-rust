@@ -15,11 +15,11 @@ under them. From 0.11.0 the packages carry the `qrcode-barcode-scanner` family
 names: `qrcode-barcode-scanner` and `qrcode-barcode-scanner-cli` on crates.io,
 `qrcode-barcode-scanner` on PyPI, and `@qrcode-ai-com/qrcode-barcode-scanner`,
 its six platform packages and `@qrcode-ai-com/qrcode-barcode-scanner-wasm` on
-npm. These five runtime entry points are public in 0.15.0, as are the prebuilt
-CLI archives in the [v0.15.0 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0).
+npm. These five runtime entry points are public in 0.16.0, as are the prebuilt
+CLI archives in the [v0.16.0 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.16.0).
 The six native npm platform packages are automatic optional dependencies of the
 Node parent, not six additional SDKs. The browser package ships one portable
-WASM module. No 0.15.0 package uses a former name or an alias/wrapper package;
+WASM module. No 0.16.0 package uses a former name or an alias/wrapper package;
 `qrscan` remains the CLI command.
 
 The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner)
@@ -33,9 +33,9 @@ simulator. The Android library is on JitPack as
 Android project installed it from there and scanned on two Android emulators.
 Neither package has a recorded scan on a physical device.
 
-The Swift package `QRCodeBarcodeScanner` 0.15.0 is public from its own repository,
+The Swift package `QRCodeBarcodeScanner` 0.16.0 is public from its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
-whose tag `0.15.0` pins the xcframework of the release `swift-v0.15.0` by its
+whose tag `0.16.0` pins the xcframework of the release `swift-v0.16.0` by its
 checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that tag
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
 listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
@@ -47,7 +47,7 @@ agent skill and the OpenClaw bundle on ClawHub, the MCP Bundle on the releases o
 this repository, and the plugin for coding agents in
 [`qrcode-ai-com/qrcode-barcode-scanner-plugin`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin).
 Each has its own version and runs the published npm engine. GHCR distributes the
-CLI 0.15.0, and Homebrew the CLI 0.15.0. See the
+CLI 0.16.0, and Homebrew the CLI 0.16.0. See the
 [distribution guide](distribution/README.md) for coordinates, versions and
 platform evidence. The initial engine npm uploads were manual. The uploads of the
 MCP server since 0.3.1 and the PyPI uploads have their own trusted publishing

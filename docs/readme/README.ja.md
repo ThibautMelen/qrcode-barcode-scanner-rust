@@ -108,7 +108,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## インストール
 
-どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.15.0です。
+どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.16.0です。
 
 ### コマンドライン
 
@@ -215,7 +215,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### モバイルアプリとその他の言語
@@ -223,8 +223,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 用途 | インストール |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS、macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
+| iOS、macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")` |
 | C#、.NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ GoとPHPのパッケージは`qrscan`コマンドを呼び出すため、先に�
 | 使う場所 | できること |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)、互換エディタ用の[Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | プロジェクト内の画像を右クリックして、コードの文字列を表示する<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
+| [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 保管庫にある画像のコードを読み取り、文字列をノートに挿入する |
 | [WordPress](https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | ブロックかショートコードで、サイトのページにスキャナーを置く |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | サイトのページにスキャナーのモジュールを置く |
