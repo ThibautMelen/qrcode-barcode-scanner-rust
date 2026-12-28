@@ -4,6 +4,47 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Added
+
+- **The `full` profile reads small codes in large photographs.** A picture of
+  more than 2,048 pixels a side is made smaller before the readers see it, and a
+  small code in a photograph of 12 megapixels could lose its modules there. The
+  scanner now goes back to the pixels of the picture where the smaller image
+  shows a corner pattern or bars that nothing read. There is no option to set.
+  For a caller:
+  - of 220 photographs larger than that, without a time budget, `full` read 405
+    codes and now reads 417. No code that it read is lost, and 1,019 large
+    photographs without a code still give none;
+  - it does so last of all, in the time that its budget has left. A scan whose
+    budget ends before that says so in `trace.budget_exhausted`;
+  - `fast` and `frame` do not, and read the same codes as before. A
+    `ScanProfile::Custom` does when it sets `deep` and `direct`;
+  - there is an end to it: the parts read hold 1,048,576 pixels between them at
+    most, and a picture of more than 4,096 pixels a side is read at 4,096. These
+    parts are the only images larger than 2,048 pixels a side that the readers
+    see;
+  - some codes stay out of its reach (spec/07 property 12): a Data Matrix, an
+    Aztec or a MaxiCode symbol too small for the smaller image; a QR Code of
+    version 14 or more, 73 modules a side and up, which it rarely reads; a small
+    light QR Code on a dark ground beside a code that was read; and a large sheet
+    of small codes close together, which is one part with too many pixels;
+  - like the rest of the scanner, it can give a piece of an ITF barcode for the
+    whole one: the reader checks no digit that would tell them apart;
+  - the reads count with the `direct` stage in the trace, and the places are
+    those of the original picture. A code read before can gain one or more
+    copies, a place where it had none, or a second reader.
+
+### Changed
+
+- **`versions.pipeline` is 8: the `full` profile does not read as the one
+  before.** The entry above says what changes. The fields of the report keep
+  their names and their meaning, and the score its contract, 6. A program that
+  compares `versions.pipeline` with 7 has to accept 8, and
+  `spec/scan-report.schema.json` asks for 8: check a report you stored with the
+  schema of the version that wrote it.
+
 ## 0.16.0 — 2026-12-28
 
 ### Added
