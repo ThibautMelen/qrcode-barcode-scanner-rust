@@ -733,6 +733,13 @@ const STEP: f32 = 2.0;
 /// and the light between them ends the walk before.
 const SAME_BARS: f32 = 0.6;
 
+/// Where the bars of a UPC-E start and end along its line, whose points are the
+/// middle of its start guard and that of its end pattern: `end` modules before
+/// the end of its last bar.
+fn bars_between((first, last): (f32, f32), module: f32, end: f32) -> (f32, f32) {
+    (first - 1.5 * module, last + end * module)
+}
+
 /// Whether the bars of `hit`, a UPC-E of number system 1 read on `line`, are
 /// the left half of an EAN-13: whether others stand past its last one, `end`
 /// modules after the middle of its end pattern, on the rows beside.
@@ -761,8 +768,7 @@ fn goes_on_beside(img: &LumaImage, hit: &RawDetection, line: &ScanLine, end: f32
         let (pixels, _) = line.laid(img);
         pixels.iter().map(|pixel| f32::from(pixel ^ dark)).collect()
     };
-    let (_, (first, last)) = line.laid(img);
-    let (from, to) = (first - 1.5 * line.module, last + end * line.module);
+    let (from, to) = bars_between(line.laid(img).1, line.module, end);
     let cut = |row: &[f32], from: f32, to: f32| -> Vec<f32> {
         let at = |x: f32| (x.max(0.0) as usize).min(row.len());
         row[at(from)..at(to)].to_vec()
@@ -1318,6 +1324,43 @@ mod tests {
         assert_eq!(judge.sealed(elsewhere).second_lines, None);
     }
 
+    /// Forty rows apart, the bars slide by twenty pixels at most, and the ends
+    /// of a line by two modules more, of two pixels or of four.
+    #[test]
+    fn two_lines_cross_the_same_bars_when_both_ends_are_near() {
+        let bars = Bars {
+            span: 95.0,
+            reach: 0.0,
+        };
+        let row = |first: f32, last: f32, y: f32| {
+            ScanLine::through(Point { x: first, y }, Point { x: last, y }, bars).unwrap()
+        };
+        for (module, y) in [(2.0, 60.0), (2.0, 140.0), (4.0, 60.0), (4.0, 140.0)] {
+            let (end, most) = (100.0 + 95.0 * module, 20.0 + 2.0 * module);
+            let line = row(100.0, end, 100.0);
+            for (first, last, crosses) in [
+                (0.0, 0.0, true),
+                (most, most, true),
+                (-most, -most, true),
+                (most + 1.0, 0.0, false),
+                (-most - 1.0, 0.0, false),
+                (0.0, most + 1.0, false),
+                (0.0, -most - 1.0, false),
+            ] {
+                let other = row(100.0 + first, end + last, y);
+                let case = format!("{first} and {last}, row {y}, {module} pixels a module");
+                assert_eq!(line.crosses_the_bars_of(&other), crosses, "{case}");
+            }
+        }
+        let line = row(100.0, 290.0, 100.0);
+        let column = ScanLine::through(
+            Point { x: 100.0, y: 100.0 },
+            Point { x: 100.0, y: 290.0 },
+            bars,
+        );
+        assert!(!line.crosses_the_bars_of(&column.unwrap()));
+    }
+
     #[test]
     fn two_rows_read_beside_each_other_agree_only_from_three_modules_apart() {
         // one row of bars: nothing reads beside it
@@ -1493,6 +1536,92 @@ mod tests {
         let rows = (0..ROWS.cast_signed()).map(|y| if whole(y - 400) { &all } else { &half });
         let data = rows.flatten().copied().collect();
         (LumaImage::new(data, 115 * 4, ROWS), hit)
+    }
+
+    #[test]
+    fn the_bars_of_a_upce_go_from_its_first_guard_to_its_last_bar() {
+        let (from, to) = bars_between((46.0, 232.0), 4.0, 3.0);
+        assert_eq!(
+            [from, to].map(f32::to_bits),
+            [40.0f32, 244.0].map(f32::to_bits)
+        );
+    }
+
+    /// The bars of the UPC-E `19458076` on the first row of a picture, 4 px a
+    /// module. `beside` says of each row asked under it, eight pixels from one to
+    /// the next: how many pixels its bars are slid, and the light of the modules
+    /// past them. Its first six pixels are a speck, darker than a bar.
+    fn follows(beside: impl Fn(i32) -> (i32, &'static str)) -> bool {
+        const MODULES: &str = "101000101100111010111001000100100011010111011010101";
+        const WIDTH: i32 = 90 * 4;
+        let tone = |mark: u8| match mark {
+            b'#' => 40,
+            b'o' => 120,
+            b'+' => 130,
+            b'-' => 190,
+            _ => 220,
+        };
+        let pixels = (0..12 * 8 * WIDTH).map(|at| {
+            let (x, asked) = (at % WIDTH, (at / WIDTH + 4) / 8);
+            let (slid, past) = beside(asked);
+            let from_the_first = x - 40 - slid;
+            if (0..6).contains(&from_the_first) {
+                return 0;
+            }
+            let module = from_the_first.div_euclid(4);
+            let Ok(module) = usize::try_from(module) else {
+                return 220;
+            };
+            match MODULES.as_bytes().get(module) {
+                Some(b'1') => 40,
+                Some(_) => 220,
+                None => past
+                    .as_bytes()
+                    .get(module - 51)
+                    .map_or(220, |&mark| tone(mark)),
+            }
+        });
+        let plane = LumaImage::new(pixels.collect(), WIDTH.unsigned_abs(), 12 * 8);
+        let (_, hit) = a_upce_out_of(|_| false);
+        let bars = Bars {
+            span: 46.5,
+            reach: 0.0,
+        };
+        let (first, last) = (Point { x: 46.0, y: 0.0 }, Point { x: 232.0, y: 0.0 });
+        let line = ScanLine::through(first, last, bars).unwrap();
+        goes_on_beside(&plane, &hit, &line, 3.0)
+    }
+
+    #[test]
+    fn a_bar_past_a_upce_shows_at_one_place_on_two_rows() {
+        assert!(follows(|_| (0, "....#.##")));
+        assert!(!follows(|asked| (
+            0,
+            if asked == 3 { "....#.##" } else { "" }
+        )));
+        let moving = |asked| if asked % 2 == 0 { "..#" } else { "....#" };
+        assert!(!follows(|asked| (0, moving(asked))));
+        // further than the light around a symbol is asked, it is another's
+        assert!(follows(|_| (0, ".....##")));
+        assert!(!follows(|_| (0, "......##")));
+        // a shadow is no bar, nor what is as light as the middle of the tones,
+        // of which a speck is none
+        assert!(follows(|_| (0, "..o..o..")));
+        assert!(!follows(|_| (0, "...-----")));
+        assert!(!follows(|_| (0, "..+..+..")));
+    }
+
+    /// The bars of a turned label are followed as far as one module slid from a
+    /// row to the next, and what stands past them with them.
+    #[test]
+    fn the_bars_of_a_upce_are_followed_as_far_as_they_slide() {
+        for (slid, followed) in [(0, true), (3, true), (4, true), (5, false), (8, false)] {
+            for side in [-1, 1] {
+                let past = |asked| if asked >= 6 { "....#.##" } else { "" };
+                let turned = |asked| (side * slid * asked, past(asked));
+                assert_eq!(follows(turned), followed, "{slid} px to the side {side}");
+            }
+        }
     }
 
     #[test]
@@ -2064,9 +2193,53 @@ mod tests {
         let above = line.mean_beside(&plane, false).expect("a band");
         assert!(below.0 > 0.99);
         assert_eq!(above.0, 0.0, "a band of one light is like nothing");
-        // no band left in the image
-        let edge = ScanLine { line: 99.0, ..line };
-        assert!(edge.mean_beside(&plane, true).is_none());
+        // the mean of rows that are alike is one of them
+        let (start, end, _) = line.extent(&plane);
+        let own = cropped(&plane, (start, 50), (end, 51));
+        assert_eq!(below.1.data(), own.data());
+        // and so is it in an image that ends where the quiet zone does, of a
+        // row and of a column
+        let cut = cropped(&plane, (0, 0), (484, 100));
+        let own = cropped(&cut, (start, 50), (484, 51));
+        let column = ScanLine::through(
+            Point { x: 50.0, y: 106.0 },
+            Point { x: 50.0, y: 474.0 },
+            EAN13,
+        )
+        .expect("a column");
+        for (line, image) in [(&line, cut.clone()), (&column, transposed(&cut))] {
+            assert_eq!(line.extent(&image), (start, 484, 100));
+            let (_, mean) = line.mean_beside(&image, true).expect("a band");
+            assert_eq!(mean.data(), own.data());
+        }
+        // a line is held to its band from ten modules before its first bar to
+        // as many past the last, four pixels each: a mark of its own is seen
+        // there, and not farther away
+        let marked = |from: usize| {
+            let mut pixels = plane.data().to_vec();
+            let row = 50 * plane.width() as usize;
+            pixels[row + from..row + from + 8].fill(20);
+            let marked = LumaImage::new(pixels, plane.width(), plane.height());
+            line.mean_beside(&marked, true).expect("a band").0
+        };
+        for (within, past) in [(72, 52), (492, 528)] {
+            assert_eq!(marked(past), below.0, "from {past}");
+            let near = marked(within);
+            assert!(near < below.0 - 0.01, "{near} from {within}, {below:?}");
+        }
+        // two lines of the band are enough, and one is not, nor none
+        for (at, after, is_one) in [
+            (86.0, true, true),
+            (87.0, true, false),
+            (99.0, true, false),
+            (13.0, false, true),
+            (12.0, false, false),
+        ] {
+            let edge = ScanLine { line: at, ..line };
+            let band = edge.band(100, after);
+            let mean = edge.mean_beside(&plane, after);
+            assert_eq!(mean.is_some(), is_one, "line {at}, {band:?}");
+        }
     }
 
     #[test]
