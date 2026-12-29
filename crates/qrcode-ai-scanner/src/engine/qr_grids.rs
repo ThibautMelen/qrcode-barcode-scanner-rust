@@ -555,7 +555,7 @@ pub(super) struct Work<'e> {
 
 impl<'e> Work<'e> {
     /// The work an image of so many pixels may take, until `ends` ends it.
-    fn of(pixels: usize, ends: Ends<'e>) -> Self {
+    pub(super) fn of(pixels: usize, ends: Ends<'e>) -> Self {
         Self {
             done: 0,
             most: WORK_A_PIXEL.saturating_mul(pixels as u64),
@@ -1836,7 +1836,7 @@ mod tests {
 
     use super::{
         Bitmap, FAR, FOLLOWED_SMALL, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs,
-        Point, Search, Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
+        Point, Search, Stone, Three, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
         WORK_ANYWAY, Work, charge, find, find_again, is_within, reading, settling, steps_inside,
         whole,
     };
@@ -2395,6 +2395,37 @@ mod tests {
         assert!(some.iter().all(|grid| grid.flat));
     }
 
+    /// And the pass says so: once the scan told it to end, a code it did not
+    /// read is unknown, not absent, wherever it stood.
+    #[test]
+    fn a_pass_that_ends_among_the_bent_codes_says_it_was_cut() {
+        let page = luma(&waved(&sheet_of_361_codes(), 12.0));
+        let asked = Cell::new(0_u64);
+        let until = |question: u64| {
+            asked.set(0);
+            let late = || {
+                asked.set(asked.get() + 1);
+                asked.get() >= question
+            };
+            let ends = Ends {
+                late: &late,
+                ..Ends::NEVER
+            };
+            let only = super::super::FormatFilter::Only(crate::report::Symbology::QrCode);
+            let pass = super::super::decode_narrowed(&page, only, ends, |_| None);
+            (pass.detections.len(), pass.cut, pass.unread.is_some())
+        };
+        let (all, cut, _) = until(u64::MAX);
+        assert!(!cut);
+        let last = asked.get();
+        // among the bent grids, then after the last of them
+        for question in [last - 40, last] {
+            let (some, cut, unread) = until(question);
+            assert!(cut && !unread, "question {question} of {last}");
+            assert_eq!(some < all, question < last, "{some} of {all} codes");
+        }
+    }
+
     /// A region that is refused, flooded or not while it was looked at, is
     /// left aside, and the walk goes on to the next one.
     #[test]
@@ -2853,6 +2884,21 @@ mod tests {
             // the last part looked at may pass it
             assert!(done < most + 2 * pixels, "{name}: {done} of {most}");
         }
+    }
+
+    /// So a page that took its whole share leaves nothing to look at again,
+    /// for all the patterns it still shows.
+    #[test]
+    fn a_page_that_took_its_share_is_not_looked_at_again() {
+        let page = page_of_patterns();
+        let image = Bitmap::new(page.width, &page.black);
+        let (_, left) = qr_grid_engine::read_flat(image, Ends::NEVER);
+        let (_, rest) = qr_grid_engine::read_bent(left, &[]);
+        assert_eq!((rest.cut, rest.work()), (false, 0));
+        assert!(!rest.patterns.is_empty());
+        let only = super::super::FormatFilter::Only(crate::report::Symbology::QrCode);
+        let pass = super::super::decode_narrowed(&luma(&page), only, Ends::NEVER, |_| None);
+        assert!(!pass.cut && pass.unread.is_none());
     }
 
     /// A second look at a page takes what the look for bent codes left of its
@@ -3410,6 +3456,86 @@ mod tests {
             assert_eq!(pass.found.len() + pass.rescue.len(), 1, "{name}");
             assert_eq!(MAPPED.get() - placed, fit.size * fit.size, "{name}");
         }
+    }
+
+    /// Of two grids on the same three patterns, the one whose alignment
+    /// patterns lie better is taken, where the finder and the timing patterns
+    /// say nothing between them or say the other.
+    #[test]
+    fn the_alignment_patterns_say_which_grid_lies_best() {
+        for (seed, by_sides) in [(1_809, false), (3_237, true)] {
+            let mut page = Page::new(400, 400, seed);
+            let side = 49.0 * page.between(2.5, 4.0);
+            let mut near = |x: f64, y: f64| {
+                let mut off = || page.between(-side / 9.0, side / 9.0).max(-28.0);
+                (30.0 + x * side + off(), 30.0 + y * side + off())
+            };
+            let corners = [
+                near(0.0, 0.0),
+                near(1.0, 0.0),
+                near(1.0, 1.0),
+                near(0.0, 1.0),
+            ];
+            page.code(8, corners);
+            let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+            let stones = search.finder_patterns();
+            let groups = search.groups(&stones);
+            assert_eq!(groups.len(), 1, "{seed}");
+            let three = Three::of(&groups[0]).unwrap();
+            let sides = search.fit_by_sides(&three, 49).unwrap().place;
+            let patterns = search.fit_by_patterns(&three, 49).unwrap().place;
+            let (best, other) = if by_sides {
+                (sides, patterns)
+            } else {
+                (patterns, sides)
+            };
+            let lies = |place, centers| search.fitness(place, 49, centers, None);
+            assert!(lies(&best, &[]) <= lies(&other, &[]), "{seed}");
+            assert!(lies(&best, &[6, 24, 42]) > lies(&other, &[6, 24, 42]));
+            assert_eq!(search.fit(&groups[0]).unwrap().place.0, best.0, "{seed}");
+        }
+    }
+
+    /// Two sizes answer to these three patterns, 69 and 61 modules a side: the
+    /// alignment patterns of each are looked for where that size has them.
+    #[test]
+    fn each_size_is_judged_by_its_own_alignment_patterns() {
+        let mut page = Page::new(400, 400, 29);
+        let side = 65.0 * page.between(2.5, 4.0);
+        let mut near = |x: f64, y: f64| {
+            let mut off = || page.between(-side / 9.0, side / 9.0).max(-28.0);
+            (30.0 + x * side + off(), 30.0 + y * side + off())
+        };
+        let corners = [
+            near(0.0, 0.0),
+            near(1.0, 0.0),
+            near(1.0, 1.0),
+            near(0.0, 1.0),
+        ];
+        page.code(12, corners);
+        let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+        let stones = search.finder_patterns();
+        let groups = search.groups(&stones);
+        let three = Three::of(&groups[0]).unwrap();
+        assert_eq!(search.sizes_between(&three), [69, 61]);
+        assert_eq!(search.fit(&groups[0]).unwrap().size, 69);
+    }
+
+    /// Of two grids that lie as well, the first is kept: the one the sides
+    /// give. The same image gives the same places in every version.
+    #[test]
+    fn of_two_grids_that_lie_as_well_the_first_is_kept() {
+        let page = alone(7, 2);
+        let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+        let stones = search.finder_patterns();
+        let groups = search.groups(&stones);
+        let three = Three::of(&groups[0]).unwrap();
+        let sides = search.fit_by_sides(&three, 45).unwrap().place;
+        let patterns = search.fit_by_patterns(&three, 45).unwrap().place;
+        let lies = |place| search.fitness(place, 45, &[6, 22, 38], None);
+        assert_eq!(lies(&sides), lies(&patterns));
+        assert_ne!(sides.0, patterns.0);
+        assert_eq!(search.fit(&groups[0]).unwrap().place.0, sides.0);
     }
 
     #[test]
