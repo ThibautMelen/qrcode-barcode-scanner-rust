@@ -763,10 +763,14 @@ not given when `quiet_zone` is clear for two modules on every side
   first mark, in halves of a module, or all of `seen` when there is none. A
   mark covers a whole module of the side, and has gone three quarters of the
   way from the ground's tone to the other one, by the two tones the symbol has
-  beside that place. A thinner line, a mark in a corner between two sides, and
-  one that touches the symbol where its own outer modules have that tone may be
-  missed; at one or two pixels a module, one that touches the symbol may be
-  told a module out. What lies outside the picture is not clear: it was not seen.
+  beside that place. A line is a mark however thin it is, where the pixels along
+  it have gone that far, twice as far from the ground as the grain of the picture
+  goes. On a ribbed or a ruled ground, a rib as dark as the ink is a line too. A
+  line as thin as a pixel that lies across two, each half as dark, may be missed.
+  So may a mark in a corner between two sides, and one that touches the symbol
+  where its own outer modules have that tone; at one or two pixels a module, one
+  that touches the symbol may be told a module out. What lies outside the picture
+  is not clear: it was not seen.
 - *Shadows.* What darkens little by little on the way out is light that falls,
   and no mark. What darkens at once, past about halfway between the two tones,
   and does not go three quarters of the way, may be a shadow or a pale print, and
@@ -836,6 +840,16 @@ or that the count of what is compared to find one was reached (07-pipeline.md
 property 14): the count of copies is then the least there can be. Where the
 deadline ended that search and no such code was seen, `trace.budget_exhausted`
 alone says so.
+
+One limit has no flag. The readers of the symbols that are not QR Codes go from
+one symbol to the regions left of, above, right of and below it, four of them one
+inside the other, so they meet five symbols at most in one row, and fewer in each
+row where there are several. A wider sheet of labels can hold a copy, or a content,
+that the report lacks. Of 30 drawn sheets of 1 to 16 equal EAN-13, `fast` lacks a
+label on five: one row of six, two rows of five or six, three of five, four of four.
+`full` lacks one on three of these five. A program that counts the barcodes of such
+a sheet compares the count with the one it expects. QR Codes have a reader of their
+own, without that limit.
 
 Stage names are stable identifiers, and new ones can appear: `small` (the
 small copy a walk without a matrix code reads last, 07-pipeline.md property
