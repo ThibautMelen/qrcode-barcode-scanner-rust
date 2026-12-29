@@ -158,7 +158,7 @@ settle a stage, stop S5 or be published:
   from noise — wait for a second read of the same symbology and bytes
   from a plane at least 1.25× larger or smaller; right after the first
   read the scanner decodes that symbology once on the plane at three
-  quarters of its size. The pinned decoder (`qrcode-ai-rxing` 0.10.2, like
+  quarters of its size. The pinned decoder (`qrcode-ai-rxing` 0.10.4, like
   rxing 0.9.4) enables this for small DataBar images too. A read still waiting when the walk ends is refused.
 - **A second scan line.** A UPC-E, EAN-8, EAN-13, UPC-A, ITF, Codabar,
   Code 128 or Telepen read, or that of a short Code 39 or Code 93, is kept
@@ -195,6 +195,12 @@ settle a stage, stop S5 or be published:
   to the light of the picture. The other number is not published. A Code 128
   is asked the same about its characters: small bars can give others, with a
   right check character.
+- **The left half of an EAN-13.** The left half of one EAN-13 in ten has the
+  bars of a whole UPC-E whose first digit is 1. Where a tag or a finger hides a
+  right corner of a label, some rows hold that half alone. Such a UPC-E is
+  followed up and down along its bars, and refused when others stand beside it:
+  the walk then goes on to the EAN-13. Where the right half is hidden on every
+  row, nothing tells, and the UPC-E is published.
 - **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
   (fourteen digits; the decoder takes the linkage flag of a symbol linked
   to a composite component off its value); a plain port read whose bytes

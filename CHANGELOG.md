@@ -35,14 +35,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - the reads count with the `direct` stage in the trace, and the places are
     those of the original picture. A code read before can gain one or more
     copies, a place where it had none, or a second reader.
+- **A Data Matrix on a bottle or a tube is read when it turns aside.** On a
+  round pack its sides bend and its modules narrow to one end, and the reader
+  laid a straight grid over it. When that grid reads nothing, it now follows the
+  bent sides and the modules of the two timing sides, in every profile. The
+  pinned decoder draws such symbols in its tests, 10 to 32 modules a side, on 15
+  to 60 degrees of a cylinder and turned 30 to 60 degrees aside: upright, all of
+  them read, and leaning towards the camera, more than three out of four. The
+  damaged ones it draws give their text or nothing. A flat symbol is read as
+  before.
 
 ### Changed
 
 - **`versions.pipeline` is 8: the scanner does not read as the one before.**
-  The entry above says what changes in the `full` profile, and the entries
-  under Fixed what changes in every one. The fields of the report keep their
-  names and their meaning, and the score its contract, 6. A program that
-  compares `versions.pipeline` with 7 has to accept 8, and
+  The first entry above changes the `full` profile only, the others of this
+  version change every one. The fields of the report keep their names and their
+  meaning, and the score its contract, 6. A program that compares
+  `versions.pipeline` with 7 has to accept 8, and
   `spec/scan-report.schema.json` asks for 8: check a report you stored with the
   schema of the version that wrote it.
 
@@ -62,6 +71,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     a scan can also end later than before, because an attempt that has begun
     can go on past the budget (spec/02);
   - there is no option to set and no new field.
+- **The decoder is `qrcode-ai-rxing` 0.10.4.** Besides the bent Data Matrix, it
+  asks more of an EAN or UPC number: the guards in the middle and at the end
+  must start where the digit before them ends, and be as wide as its modules
+  say. It used to take the next ones on the row, so a row that left a turned
+  barcode by a corner could join two halves of two barcodes. In return it reads
+  a last guard that blur has closed into one bar, or that a speck has cut, by
+  its place: it still ends three modules after the last digit, with light after
+  it. For a caller:
+  - on drawn pages of two labels a little turned, `fast` and `full` read many
+    more right numbers than they lose, and `fast` gives fewer wrong texts;
+  - a number is lost when its bars are at the limit of blur, or because the
+    scanner looks at the rest of the picture around the first barcode it reads:
+    when that barcode now has its true place, the rest is cut elsewhere.
 
 ### Fixed
 
@@ -94,6 +116,27 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     texts and gave 148;
   - no rule proves a number right: bars of little more than one pixel a module
     can still be read as another one;
+  - there is no option to set and no new field, and `versions.pipeline` is 8.
+
+- **A label with a hidden corner gives the number printed on it.** The left half
+  of one EAN-13 in ten has the bars of a whole UPC-E whose first digit is 1.
+  Where a price tag, a finger or a tear hides the right half of some rows, these
+  rows gave that UPC-E: beside the EAN-13 when the other rows gave it, and in
+  its place when the scan stopped there. Such a UPC-E is now followed up and
+  down along its bars, and refused when others stand beside it (spec/07
+  § Acceptance). The scan then goes on to the EAN-13. For a caller:
+  - of 2,917 drawn labels with a hidden right corner, 2,157 gave the UPC-E in
+    `full` and one does now. 2,521 gave the EAN-13 and 2,751 do now. No EAN-13
+    that was read is lost;
+  - of 1,000 drawn UPC-E whose first digit is 1, turned up to 20 degrees, 943
+    are read, before and after;
+  - its digits, printed under the bars or five modules away from them, change
+    nothing: of 2,000 such drawings the same 1,680 are read. With a digit nearer
+    than that beside the bars, where GS1 asks for light, 803 are read of 823;
+  - such a UPC-E with other bars less than six modules past its last one, on the
+    rows above or below, is no longer read;
+  - where every row of the label is hidden so, nothing in the picture says that
+    the UPC-E is half of another number, and it is still given;
   - there is no option to set and no new field, and `versions.pipeline` is 8.
 
 ## 0.16.0 — 2026-12-28
