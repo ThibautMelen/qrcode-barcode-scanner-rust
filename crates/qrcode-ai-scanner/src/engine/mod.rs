@@ -286,6 +286,10 @@ pub(crate) fn reread(img: &LumaImage, hint: &LocateHint, payload: &[u8]) -> Loca
 pub(crate) struct EngineOutcome {
     /// Every detection from every engine (deduplication is the ladder's job).
     pub detections: Vec<RawDetection>,
+    /// The QR Codes that `qr_grid` read by the light rings of their finder
+    /// patterns alone (07-pipeline property 1). Nothing asks for them before the
+    /// end of the scan: it reads what it would without them.
+    pub aside: Vec<RawDetection>,
     /// Grids found and NOT read (their format information reads, no way
     /// round error-corrects), and those read past the Annex B reserve — the
     /// S5 rescue inputs. Corners are in ATTEMPT space here.
@@ -374,7 +378,15 @@ pub(crate) fn look_again(
     read: &[[Point; 4]],
     ends: Ends<'_>,
 ) -> EngineOutcome {
-    looked(|| qr_grid_engine::read_near(luma, unread.work, &unread.patterns, read, ends))
+    let mut aside = Vec::new();
+    let mut outcome = looked(|| {
+        let (found, by_light_rings, cut) =
+            qr_grid_engine::read_near(luma, unread.work, &unread.patterns, read, ends);
+        aside = by_light_rings;
+        (found, cut)
+    });
+    outcome.aside = aside;
+    outcome
 }
 
 /// The look for the codes with a finder pattern out of sight in an image that a
@@ -741,7 +753,7 @@ fn decode_lying(
     #[cfg(feature = "engine-qr-grid")]
     let black = std::cell::OnceCell::new();
     #[cfg(feature = "engine-qr-grid")]
-    let mut left_over = None;
+    let (mut left_over, mut late) = (None, false);
     #[cfg(feature = "engine-qr-grid")]
     if (matches!(
         filter,
@@ -750,14 +762,16 @@ fn decode_lying(
         && let Some((pass, left)) = run_engine(&mut outcome.panics, || {
             let black = black.get_or_init(|| qr_grid_engine::binarize(luma));
             let image = qr_grids::Bitmap::new(luma.width() as usize, black);
-            qr_grid_engine::read_flat(image, ends)
+            qr_grid_engine::read_flat(image.with(luma.data()), ends)
         })
     {
         left_over = bent.then_some(left);
         outcome.detections.extend(pass.found);
+        outcome.aside.extend(pass.aside);
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
         outcome.cut = pass.cut;
+        late = pass.late;
     }
     #[cfg(not(feature = "engine-qr-grid"))]
     let _ = (filter, bent);
@@ -811,6 +825,12 @@ fn decode_lying(
             let is_some = !rest.cut && !unread.patterns.is_empty() && unread.work > 0;
             outcome.unread = is_some.then_some(unread);
         }
+    }
+    // the look for the codes with no margin on a dark ground is one more: the
+    // others are not left out because it was
+    #[cfg(feature = "engine-qr-grid")]
+    {
+        outcome.cut |= late;
     }
 
     outcome
@@ -888,10 +908,11 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// probe asks, which keeps nothing else of the pass. Over
 /// [`probe_readers`] the answer is that of
 /// `decode_filtered(luma, FormatFilter::Only(symbology))` for a code that
-/// lies flat: a read one of them makes is accepted or none is. The grid
-/// reader follows no curved surface here: a cell asks how far a code is from
-/// being lost to a reader of flat grids, and what is recovered past that
-/// point is no margin of the code. Only the work differs: the caller
+/// lies flat, in a light margin: a read one of them makes is accepted or none
+/// is. The grid reader follows no curved surface here, and looks for no
+/// finder pattern by its light ring alone: a cell asks how far a code is from
+/// being lost to a reader of flat grids in their margin, and what is recovered
+/// past that point is no margin of the code. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, rxing's pass ends
 /// at that read, and either where `ends` ends it. A reader the build lacks, or
 /// one that does not read `symbology`, accepts nothing; a decoder panic is
