@@ -46,6 +46,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     together;
   - the reads count with the `direct` stage in the trace. A code read before can
     gain a copy.
+- **A QR Code printed to the edge of a dark ground is read.** A QR Code needs a
+  light margin, four modules wide, and many printed ones have none: a code on a
+  black card or a dark label, its outer squares melted into the ground. The
+  scanner did not see those squares, and said that the picture held no code. It
+  now finds them by the light ring inside them. There is no option to set. For a
+  caller:
+  - of 366 drawn codes without a margin, on grounds from black to dark gray, even,
+    shaded or grainy, turned, seen from the side and blurred, `frame` read 69 and
+    now reads 306, `fast` 74 and 333, `full` 189 and 360. No other text came out;
+  - what was read before is still read, first, with the same score. A scan does
+    all that it did, then adds such a code at the end of its report, after the
+    barcodes too, as far as the 16 places of a report go. One whose content was
+    read already is not added, so it is no other copy in `occurrences`. Like any
+    other, a GS1 one that is added counts for the packs of the `retail` option;
+  - where the picture holds nothing else, the code is judged. The score says how a
+    code reads without this, as before, so it is low, down to 0 on a black ground,
+    because another reader may not read it. Where the missing margin can be
+    measured, `quiet_zone_ok` is false and the hint `restore_quiet_zone` comes
+    with it;
+  - the outline of the code is the one of its modules, as for any other.
 - **The `full` profile reads small codes in large photographs.** A picture of
   more than 2,048 pixels a side is made smaller before the readers see it, and a
   small code in a photograph of 12 megapixels could lose its modules there. The

@@ -137,6 +137,9 @@ Semantics that bite:
 - **Detections are ordered QR-family first** (stable within each group) —
   the scored "primary" (`detections[0]`) is contract, not detector
   iteration order. On a flyer with a QR + a retail barcode, the QR leads.
+  Only a QR Code that the look for light rings read, as one without its light
+  margin (07-pipeline.md property 1), comes after all the others, barcodes
+  included, and leads where nothing else was read.
 - **EXIF orientation is NOT applied**: decode is rotation-robust anyway
   (pinned by tests), but `corners` are in STORED pixel space — a browser
   that displays the JPEG EXIF-rotated will disagree with them.
@@ -935,7 +938,8 @@ of that sampling, not necessarily of the read that decoded the symbol.
 
 `score` evaluates the PRIMARY detection, `detections[0]`: QR family
 first, then the detection whose earliest read came first (07-pipeline.md
-property 6) — not detector iteration order.
+property 6) — not detector iteration order — and a QR Code read without its
+light margin only where nothing else was read (07-pipeline.md property 1).
 
 ## `score: null`
 
@@ -1005,7 +1009,8 @@ Semantics, normative:
 - **`auto`** (the default): content with alpha-weighted mean luma < 128
   flattens over white, else over black — the design is measured on its
   intended placement. A zero-detection scan, or one that read nothing but
-  barcodes on a slant (07-pipeline.md property 13), re-flattens over the opposite
+  barcodes on a slant (07-pipeline.md property 13) and QR Codes with no light
+  margin on a dark ground (property 1), re-flattens over the opposite
   background and walks the ladder once more within the same budget
   (`fallback_used: true` when that walk produced a detection). Forced
   modes (`white` · `black` · `#rrggbb`) never retry: the host's declared

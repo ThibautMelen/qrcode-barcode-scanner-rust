@@ -857,6 +857,10 @@ pub(crate) struct LadderOutcome {
     /// planned for a scan that has read nothing is left out for them.
     found: bool,
     aside: Vec<Read>,
+    /// The QR Codes read by the light rings of their patterns alone, which
+    /// nothing asks for before the last step
+    /// ([`LadderOutcome::add_without_margin`]).
+    without_margin: ReadStore,
     /// The image a second look would be at ([`LadderOutcome::look_again`]).
     kept: Option<Kept>,
     /// The images of the last look, two at most ([`LadderOutcome::look_past`]);
@@ -1051,6 +1055,7 @@ impl LadderOutcome {
             self.merged = fallback.merged;
             self.contents = fallback.contents;
             self.found = fallback.found;
+            self.without_margin = fallback.without_margin;
             let after = |kept: Kept| Kept {
                 stage: kept.stage + stages,
                 ..kept
@@ -1229,6 +1234,69 @@ impl LadderOutcome {
         })
     }
 
+    /// The last step of a scan: the QR Codes that its passes read by the light
+    /// rings of their patterns alone (07-pipeline property 1) come after all that
+    /// it read, as far as there is room, but for those whose content it read too.
+    /// Everything before is what it would be without them. They are read already,
+    /// so the deadline ends nothing here but the outlines still to be laid, and
+    /// they count with the direct stage. Returns whether one of them is the first
+    /// detection.
+    pub(crate) fn add_without_margin(
+        &mut self,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+    ) -> Result<bool> {
+        let store = std::mem::take(&mut self.without_margin);
+        if !store.found() {
+            return Ok(false);
+        }
+        let started = Instant::now();
+        let run = Run {
+            store,
+            ..Run::new(
+                cancel,
+                deadline,
+                (luma.width(), luma.height()),
+                Seed::default(),
+            )
+        };
+        let read = run.published(luma)?;
+        let is_first = self.merged.is_empty();
+        let (mut added, mut left_out) = (0_u32, false);
+        for (one, content) in read.merged.into_iter().zip(read.contents) {
+            let mut own = self.merged.iter().zip(&self.contents);
+            if own.any(|(own, (key, _))| own.symbology == one.symbology && key.agrees(&content.0)) {
+                continue;
+            }
+            if self.merged.len() >= engine::reconcile::MAX_DETECTIONS {
+                left_out = true;
+                break;
+            }
+            self.merged.push(one);
+            self.contents.push(content);
+            added += 1;
+        }
+        let trace = &mut self.trace;
+        let ms = started.elapsed().as_secs_f64() * 1_000.0;
+        trace.total_ms += ms;
+        let mut stages = trace.stages.iter_mut();
+        if let Some(stage) = stages.find(|stage| stage.stage == "direct") {
+            stage.ms += ms;
+            stage.detections_found = stage.detections_found.saturating_add(added);
+        }
+        if added > 0 && read.late {
+            trace.budget_exhausted = Some(true);
+        }
+        let own = trace.saturation.unwrap_or_default();
+        trace.saturation = Some(Saturation {
+            reads: own.reads || read.saturation.reads,
+            detections: own.detections || left_out || read.saturation.detections,
+            occurrences: own.occurrences || (added > 0 && read.saturation.occurrences),
+        });
+        Ok(is_first && added > 0)
+    }
+
     /// One look (`what`) at an image of the stage in this place of the trace,
     /// and what it reads published after what was read before. Returns whether
     /// the first detection is another one now.
@@ -1243,6 +1311,7 @@ impl LadderOutcome {
         let started = Instant::now();
         let mut run = Run {
             store: std::mem::take(&mut self.store),
+            without_margin: std::mem::take(&mut self.without_margin),
             attempts: self.attempts,
             ..Run::new(
                 cancel,
@@ -1265,10 +1334,11 @@ impl LadderOutcome {
             stage.detections_found = stage.detections_found.saturating_add(found);
         }
         if found == 0 {
-            self.store = run.store;
+            (self.store, self.without_margin) = (run.store, run.without_margin);
             return Ok(false);
         }
         let outcome = run.finish(Vec::new(), started, luma, None)?;
+        self.without_margin = outcome.without_margin;
         if outcome.trace.budget_exhausted == Some(true) {
             trace.budget_exhausted = Some(true);
         }
@@ -1309,6 +1379,9 @@ struct Run<'a> {
     orig: (u32, u32),
     /// The walk's reads and refusals.
     store: ReadStore,
+    /// What it reads by the light rings of finder patterns alone, and asks for
+    /// nowhere ([`LadderOutcome::add_without_margin`]).
+    without_margin: ReadStore,
     /// Grids found but not read (their format information reads), and those
     /// read past the Annex B reserve — the S5 inputs. Corners already
     /// rescaled to original space; capped to bound cost.
@@ -1432,6 +1505,7 @@ impl<'a> Run<'a> {
             deadline,
             orig,
             store: ReadStore::seeded(seed),
+            without_margin: ReadStore::default(),
             rescue_candidates: Vec::new(),
             attempts: 0,
             rereads,
@@ -1792,8 +1866,10 @@ impl Run<'_> {
     }
 
     /// One attempt's engine pass, collected: its refusals recorded, the
-    /// re-reads (which record their own), then the reads.
-    /// Returns the reads the adapters delivered — what the trace counts.
+    /// re-reads (which record their own), then the reads. Those of codes with no
+    /// light margin are kept apart.
+    /// Returns the reads the adapters delivered — what the trace counts — without
+    /// these.
     fn collect_attempt(
         &mut self,
         img: &LumaImage,
@@ -1805,6 +1881,15 @@ impl Run<'_> {
         let delivered = u32::try_from(outcome.detections.len()).unwrap_or(u32::MAX);
         let dims = (img.width(), img.height());
         let index = self.next_attempt();
+        for (i, hit) in outcome.aside.into_iter().enumerate() {
+            let rank = Rank {
+                attempt: index,
+                source: source::QR_GRID,
+                index: u32::try_from(i).unwrap_or(u32::MAX),
+            };
+            let (read, _) = self.read_of(hit, rank, dims, inverts);
+            self.without_margin.collect(read);
+        }
         let mut reads: Vec<(Read, Option<LocateHint>)> = outcome
             .detections
             .into_iter()
@@ -3601,6 +3686,7 @@ impl Run<'_> {
             attempts: self.attempts,
             found,
             aside,
+            without_margin: self.without_margin,
             kept: self.kept,
             last: self.last,
             closer: self.closer,
@@ -5174,6 +5260,7 @@ mod ladder_mutant_kills {
             attempts: 0,
             found: false,
             aside: Vec::new(),
+            without_margin: ReadStore::default(),
             kept: None,
             last: None,
             closer: None,
@@ -8831,6 +8918,81 @@ mod second_look {
         assert!(read.eq(["in the shade", "beside a lamp"]));
     }
 
+    /// The codes read by their light rings alone come after what a scan read, as
+    /// far as there is room, and change nothing before them. One whose content was
+    /// read is none more. They are the first ones only where nothing was read.
+    #[test]
+    fn codes_without_a_margin_come_last() {
+        let page = inked(&[(&code_of(b"in its margin", 8), true)], 0);
+        let blank = LumaImage::new(vec![255; 200 * 200], 200, 200);
+        let without = |names: &[String]| {
+            let mut store = ReadStore::default();
+            for (name, attempt) in names.iter().zip(0..) {
+                let key = ContentKey {
+                    raw: name.clone().into_bytes(),
+                    eci: EciEvidence::NoEci,
+                    fnc1: Fnc1::None,
+                };
+                let rank = Rank {
+                    attempt,
+                    ..Rank::default()
+                };
+                store.collect(Read::new(Symbology::QrCode, key, EngineKind::QrGrid, rank));
+            }
+            store
+        };
+        let names = |count: u32| (0..count).map(|n| format!("bare {n}")).collect::<Vec<_>>();
+        let max = u32::try_from(engine::reconcile::MAX_DETECTIONS).unwrap();
+        let read = "in its margin".to_owned();
+        let known = vec![read.clone()];
+        let past = Some(Instant::now());
+        for (image, bare, added, is_full) in [
+            (&page, vec![], 0, false),
+            (&page, known.clone(), 0, false),
+            (&page, [known, names(2)].concat(), 2, false),
+            (&page, names(max - 1), max - 1, false),
+            (&page, names(max), max - 1, true),
+            (&blank, vec![], 0, false),
+            (&blank, names(2), 2, false),
+        ] {
+            let mut outcome = walked(image);
+            let before: Vec<_> = outcome.merged.iter().map(|one| one.text.clone()).collect();
+            let direct = |outcome: &LadderOutcome| {
+                let mut stages = outcome.trace.stages.iter();
+                let direct = stages.find(|one| one.stage == "direct");
+                direct.map(|stage| stage.detections_found)
+            };
+            let found = direct(&outcome).unwrap();
+            outcome.without_margin = without(&bare);
+            // they are read already: the time that has passed ends nothing
+            let is_new = outcome.add_without_margin(image, &CancelToken::new(), past);
+            assert_eq!(is_new.unwrap(), before.is_empty() && added > 0);
+            let bare = bare.into_iter().filter(|name| *name != read);
+            let want = before.iter().cloned().chain(bare.take(added as usize));
+            let now: Vec<_> = outcome.merged.iter().map(|one| one.text.clone()).collect();
+            assert_eq!(now, want.collect::<Vec<_>>());
+            let told = outcome.contents.iter().map(|(key, _)| &key.raw[..]);
+            assert!(told.eq(now.iter().map(String::as_bytes)));
+            assert_eq!(direct(&outcome), Some(found + added));
+            assert_eq!(outcome.trace.saturation.unwrap().detections, is_full);
+            // the same bytes in another character set are another content
+            let key = ContentKey {
+                raw: read.clone().into_bytes(),
+                eci: EciEvidence::Signalled,
+                fnc1: Fnc1::None,
+            };
+            let other = Read::new(Symbology::QrCode, key, EngineKind::QrGrid, Rank::default());
+            let mut with_other = walked(image);
+            with_other.without_margin.collect(other);
+            let is_new = with_other.add_without_margin(image, &CancelToken::new(), None);
+            assert_eq!(is_new.unwrap(), before.is_empty());
+            assert_eq!(with_other.merged.len(), before.len() + 1);
+            // once
+            let again = outcome.add_without_margin(image, &CancelToken::new(), None);
+            assert!(!again.unwrap() && outcome.merged.len() == now.len());
+        }
+    }
+
     /// The walk over the opposite background publishes what this one had set
     /// aside too. That alone is no read of it: this walk stays the one of the
     /// scan, with what its small copy read.
@@ -9434,12 +9596,13 @@ mod second_look {
             let (report, _) = scanned(input(&page), config);
             assert_eq!(report.trace.saturation, Some(Saturation::default()));
         }
-        // nor does one that read nothing: there is no count to be short
+        // nor does one that read nothing, here on a label so dark that its light
+        // rings do not show: there is no count to be short
         let config = ScanConfig {
             budget_ms: None,
             ..frame
         };
-        let (report, _) = scanned(input(&on_labels(&[(b"one", 112)])), config);
+        let (report, _) = scanned(input(&on_labels(&[(b"one", 64)])), config);
         assert_eq!(texts(&report), [] as [&str; 0]);
         assert_eq!(report.trace.saturation, Some(Saturation::default()));
     }
